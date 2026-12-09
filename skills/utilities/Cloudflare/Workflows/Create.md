@@ -30,6 +30,8 @@ MCP_SERVER_VERSION = "1.0.0"
 
 ## Deployment
 
+Ask the principal before deploying (Guards in `../SKILL.md`): deploy only after an explicit yes. With no answer, stop and report what is built.
+
 ```bash
 # CRITICAL: Must unset environment variables that interfere
 cd workers/mcp-server-name

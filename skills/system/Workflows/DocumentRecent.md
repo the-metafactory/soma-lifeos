@@ -88,10 +88,10 @@ If the gap includes multiple significant changes:
 
 ### Step 6: Git Push
 
-After all catch-up documentation is created:
+Ask the principal whether to push the catch-up entries. Invoke GitPush only after an explicit yes. With no answer, or anything short of yes, stop: report the files created and leave them unpushed.
 
 ```
-DocumentRecent (this) → GitPush
+DocumentRecent (this) → ask → GitPush on a yes
 ```
 
 ---
@@ -105,7 +105,7 @@ DocumentRecent (this) → GitPush
 4. categorize_changes(files_changed)
 5. for each category with significant changes:
      generate_documentation_entry()
-6. push_to_kai()
+6. ask_principal_then_push()   # push only on an explicit yes
 ```
 
 ---
@@ -139,5 +139,5 @@ Skip documentation for:
 ## Related Workflows
 
 - `DocumentSession.md` - For current session documentation
-- `GitPush.md` - Always follows this
+- `GitPush.md` - Follows this after the principal's explicit yes
 - `IntegrityCheck.md` - Consider running after catch-up

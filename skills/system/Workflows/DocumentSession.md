@@ -97,10 +97,10 @@ echo '{
 
 ### Step 6: Git Push
 
-After documentation is created, automatically invoke GitPush:
+Ask the principal whether to push the new entry. Invoke GitPush only after an explicit yes. With no answer, or anything short of yes, stop: report the files created and leave them unpushed.
 
 ```
-DocumentSession (this) → GitPush
+DocumentSession (this) → ask → GitPush on a yes
 ```
 
 ---
@@ -130,4 +130,4 @@ DocumentSession (this) → GitPush
 
 - `IntegrityCheck.md` - Often precedes this
 - `DocumentRecent.md` - For catch-up documentation
-- `GitPush.md` - Always follows this
+- `GitPush.md` - Follows this after the principal's explicit yes

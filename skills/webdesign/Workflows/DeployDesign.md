@@ -35,7 +35,11 @@ bun run build
 
 Verify `dist/` (or `.vercel/output/`, `.netlify/`) is populated.
 
-### 3. Deploy — host-specific
+### 3. Ask Before Deploying
+
+Show the principal the host, the project, preview or production, and the exact deploy command, and ask. Deploy only after an explicit yes. A request that names this deploy and its target is that yes, and it covers one deploy. Production needs its own yes, even after a yes for the preview. No answer, or anything short of yes, means no deploy: stop and report the build output path.
+
+### 4. Deploy — host-specific
 
 **Cloudflare Pages:**
 ```bash
@@ -62,7 +66,7 @@ gh workflow run pages.yml  # assumes a configured workflow
 aws s3 sync dist "s3://$BUCKET" --delete
 ```
 
-### 4. Verify Live
+### 5. Verify Live
 
 Post-deploy, hit the URL and screenshot:
 
@@ -72,7 +76,7 @@ bun ~/.soma/skills/webdesign/Tools/VerifyDesign.ts "https://$DEPLOYED_URL" "$OUT
 
 Compare against `$OUT/preview.png` — the live site should match within visual tolerance.
 
-### 5. Accessibility + Performance Probe
+### 6. Accessibility + Performance Probe
 
 ```bash
 bun ~/.soma/skills/webdesign/Tools/VerifyDesign.ts --a11y --lighthouse "https://$DEPLOYED_URL" "$OUT/live-quality"
@@ -82,7 +86,7 @@ Output includes:
 - axe-core a11y scan results
 - Lighthouse scores (performance, accessibility, best-practices, SEO)
 
-### 6. Report
+### 7. Report
 
 Return:
 - Deployed URL
@@ -98,7 +102,7 @@ Always deploy to preview first for non-trivial changes:
 # Preview
 Skill("webdesign") → Workflows/DeployDesign.md --preview
 # Review preview URL
-# Only then deploy to production
+# Ask; only after an explicit yes, deploy to production
 Skill("webdesign") → Workflows/DeployDesign.md --production
 ```
 
@@ -112,7 +116,7 @@ Skill("webdesign") → Workflows/DeployDesign.md --production
 
 ## Rollback
 
-Each host has a rollback mechanism:
+A rollback is a deploy: it needs the same explicit yes. Each host has a rollback mechanism:
 
 - **Cloudflare Pages**: `wrangler pages deployment list` → pick previous → promote
 - **Vercel**: `vercel ls` → `vercel promote <old-deployment>`

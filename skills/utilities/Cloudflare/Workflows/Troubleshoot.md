@@ -23,7 +23,7 @@ This command implements a recursive test-fix-verify loop:
 3. **Test with Chrome MCP**: Verify the deployed site actually works
 4. **Identify Issues**: Analyze console errors, network failures, visual problems
 5. **Apply Fixes**: Make corrections based on identified issues
-6. **Re-deploy**: Push fixes to trigger new deployment
+6. **Re-deploy**: Ask the principal. After an explicit yes, push fixes to trigger a new deployment. With no answer, stop and report the fixes unpushed
 7. **Repeat**: Loop until deployment succeeds AND site works correctly
 
 **🚨 CRITICAL**: This command uses Chrome MCP tools (PRIMARY) to ACTUALLY TEST the deployed site, not just check if the deployment succeeded!
@@ -281,7 +281,7 @@ async function main() {
         console.log("   → Analyze the logs above");
         console.log("   → Identify the root cause");
         console.log("   → Apply fixes to the codebase");
-        console.log("   → Commit and push fixes");
+        console.log("   → Ask the principal; commit and push fixes only after an explicit yes");
         console.log("   → Re-run this command to verify");
       } else {
         console.log("\n⚠️ No obvious issues found in logs");
@@ -328,7 +328,7 @@ async function main() {
       console.log("   → Review issues above");
       console.log("   → Fix problems in codebase");
       console.log("   → Test locally first!");
-      console.log("   → Commit and push fixes");
+      console.log("   → Ask the principal; commit and push fixes only after an explicit yes");
       console.log("   → Re-run this command to verify");
 
       process.exit(1);
@@ -451,7 +451,7 @@ if (errors.length > 0 || failedReqs.length > 0) {
 **Fix**:
 - Run `bun run build` locally to see errors
 - Fix compilation/build errors
-- Commit and push
+- Commit, then push after the principal's explicit yes
 
 ### Missing Dependencies
 **Issue**: Module not found errors
@@ -518,7 +518,7 @@ if (errors.length > 0 || failedReqs.length > 0) {
    → Analyze the logs above
    → Identify the root cause
    → Apply fixes to the codebase
-   → Commit and push fixes
+   → Ask the principal; commit and push fixes only after an explicit yes
    → Re-run this command to verify
 ```
 

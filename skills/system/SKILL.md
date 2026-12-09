@@ -28,7 +28,9 @@ This skill runs in the foreground so you can see all output, progress, and hear 
 
 ---
 
----
+## Guards
+
+- **Ask before every push.** Before `git push`, show the principal the repository, the branch and the commits to push, and ask. Push only after an explicit yes. A request to push this change is that yes, and it covers one push. No answer, or anything short of yes, means no push: stop and report what is committed locally.
 
 ## Workflow Routing
 
@@ -39,12 +41,12 @@ This skill runs in the foreground so you can see all output, progress, and hear 
 | **IntegrityCheck** | "integrity check", "audit system", "check references", "system health" | Find and fix broken references across the system | `Workflows/IntegrityCheck.md` |
 | **DocumentSession** | "document session", "document today", "document this session", "log session" | Document current session's work from transcript | `Workflows/DocumentSession.md` |
 | **DocumentRecent** | "document recent", "catch up docs", "what's undocumented", "document since last update" | Catch-up documentation for changes since last documented update | `Workflows/DocumentRecent.md` |
-| **GitPush** | "git push", "commit and push", "push changes", "push to repo" | Git commit + push to private PAI repo | `Workflows/GitPush.md` |
+| **GitPush** | "git push", "commit and push", "push changes", "push to repo" | Git commit, then push after the principal's explicit yes (see Guards) | `Workflows/GitPush.md` |
 
 **Composition Rules:**
-- Integrity Check → may produce fixes → Document Session → Git Push
-- After any session → Document Session → Git Push
-- Periodic catch-up → Document Recent → Git Push
+- Integrity Check → may produce fixes → Document Session → ask → Git Push on a yes
+- After any session → Document Session → ask → Git Push on a yes
+- Periodic catch-up → Document Recent → ask → Git Push on a yes
 
 ### Security Workflows
 
@@ -84,7 +86,7 @@ User: "Document this session"
 → Reads current session transcript
 → Uses AI to extract what changed and why
 → Creates entry in MEMORY/PAISYSTEMUPDATES/
-→ Automatically calls GitPush
+→ Asks whether to push; calls GitPush only on an explicit yes
 ```
 
 **Example 3: Catch-up Documentation**
@@ -94,7 +96,7 @@ User: "What's undocumented? Catch up the docs."
 → Finds last documented update timestamp
 → Compares git history since then
 → Generates documentation for missed changes
-→ Automatically calls GitPush
+→ Asks whether to push; calls GitPush only on an explicit yes
 ```
 
 **Example 4: Git Push**
@@ -102,7 +104,8 @@ User: "What's undocumented? Catch up the docs."
 User: "Git Push"
 → Invokes GitPush workflow
 → Verifies we're in ~/.soma (PRIVATE repo)
-→ git add + commit + push
+→ git add + commit
+→ The request is the yes for this one push → git push
 ```
 
 ### Security Workflows
@@ -144,15 +147,15 @@ User: "We just worked on the status line - why broken again?"
 | **IntegrityCheck** | Codebase scan | List of broken refs found/fixed | ~2-5 min |
 | **DocumentSession** | Session transcript | PAISYSTEMUPDATES entry | ~30s |
 | **DocumentRecent** | Git history since last update | Multiple PAISYSTEMUPDATES entries | ~1-2 min |
-| **GitPush** | PAISYSTEMUPDATES directory | git commit + push | ~10s |
+| **GitPush** | PAISYSTEMUPDATES directory | git commit, push after an explicit yes | ~10s |
 
 ### Composition Patterns
 
 ```
-End of Session:     DocumentSession → GitPush
-After Refactoring:  IntegrityCheck → DocumentSession → GitPush
-Catch-up:           DocumentRecent → GitPush
-Quick Push:         GitPush (if docs already created)
+End of Session:     DocumentSession → ask → GitPush on a yes
+After Refactoring:  IntegrityCheck → DocumentSession → ask → GitPush on a yes
+Catch-up:           DocumentRecent → ask → GitPush on a yes
+Quick Push:         GitPush (if docs already created; the request is the yes)
 ```
 
 ### Security Audits
