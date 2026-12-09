@@ -3,7 +3,7 @@ name: bright-data
 version: 0.2.0
 type: skill
 tier: custom
-description: Scrape URLs and crawl sites with progressive escalation to Bright Data.
+description: Fetch URLs as markdown and crawl site sections through three free, local tiers.
 license: MIT
 author:
   name: The MetaFactory
@@ -24,13 +24,9 @@ capabilities:
       - /tmp/**
       - ~/.soma/memory/SKILLS/bright-data/execution.jsonl
       - ~/.soma/memory/SKILLS/bright-data/execution-*.jsonl
-  # Fixed service hosts; Tools/Fetch.ts and crawls also contact user-selected target hosts
-  # (the page and its /robots.txt).
-  network:
-    - host: api.brightdata.com
-      reason: Trigger crawls and retrieve crawl status and results.
+  # No fixed service hosts. Tools/Fetch.ts and crawls contact only user-selected target
+  # hosts (the page and its /robots.txt).
+  network: []
   bash:
     allowed: true
-  secrets:
-    - BRIGHT_DATA_API_KEY
-    - BRIGHT_DATA_CRAWL_DATASET_ID
+  secrets: []

@@ -1,13 +1,12 @@
 #!/usr/bin/env bun
 /**
- * Fetch: one URL as markdown through the free tiers of the bright-data ladder.
+ * Fetch: one URL as markdown through the bright-data ladder.
  *
  *   bun skills/bright-data/Tools/Fetch.ts <url> [--from 1|2|3] [--max 1|2|3] [--json]
  *
  * Order: robots.txt, the Cloudflare markdown pre-check, Tier 1 (plain request),
  * Tier 2 (declared headers), Tier 3 (Interceptor, real Chrome). The first tier
- * that returns content wins. Tier 4 (Bright Data MCP) is paid and is never run
- * here: the agent calls it after this script fails and the cost is accepted.
+ * that returns content wins; Tier 3 is the last tier.
  *
  * Exit codes: 0 content on stdout, first line the tier label; 1 every tier
  * failed, each tier's error on stderr; 2 usage error; 3 the site refused
@@ -44,8 +43,6 @@ const MIN_TEXT_CHARS = 100;
 const SHORT_PAGE_CHARS = 1_500;
 const CHALLENGE_SCAN_CHARS = 3_000;
 
-export const TIER4_NOTE =
-  "Tier 4 (Bright Data MCP, paid): not run by this script. Call mcp__Brightdata__scrape_as_markdown only for a page that needs JavaScript or a region and only once the cost is accepted.";
 
 /** Markers that live in challenge scripts and attributes, read from the raw body. */
 const SCRIPT_MARKERS = [/cf-chl|challenge-platform|cf_chl_opt/i, /captcha-delivery\.com/i];
@@ -78,7 +75,7 @@ export async function runLadder(url: string, tiers: Tier[], robots: RobotsCheck)
     if (outcome.kind === "content") {
       const last = errors.at(-1);
       const why = last ? last.name + ": " + last.error : "started at this tier on request";
-      const label = tierLabel(url, tier.id, tier.id === 3 || tier.id === 4 ? oneLine(why) : undefined);
+      const label = tierLabel(url, tier.id, tier.id === 3 ? oneLine(why) : undefined);
       return { status: "ok", tier: tier.id, label, markdown: outcome.markdown, errors };
     }
     if (outcome.kind === "refused") return { status: "refused", at: tier.id, reason: outcome.reason, errors };
@@ -334,7 +331,7 @@ export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers(), 
   let tiers = deps.tiers;
   if (fromAt >= 0) {
     const from = Number(argv[fromAt + 1]);
-    if (![1, 2, 3].includes(from)) return { code: 2, stdout: "", stderr: "--from takes 1, 2 or 3 (Tier 4 is the MCP call)\n" + USAGE };
+    if (![1, 2, 3].includes(from)) return { code: 2, stdout: "", stderr: "--from takes 1, 2 or 3\n" + USAGE };
     tiers = tiers.filter(tier => typeof tier.id === "number" && tier.id >= from);
   }
   if (maxAt >= 0) {
@@ -353,7 +350,7 @@ export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers(), 
     const where = result.at === "robots" ? "robots.txt" : result.at === "precheck" ? "the pre-check" : "Tier " + result.at;
     return { code, stdout: "", stderr: [...errorLines, "refused at " + where + ": " + result.reason + ". The retrieval ends; report it with the URL."].join("\n") };
   }
-  return { code, stdout: "", stderr: ["every free tier failed for " + url + ":", ...errorLines, TIER4_NOTE].join("\n") };
+  return { code, stdout: "", stderr: ["every tier failed for " + url + ":", ...errorLines].join("\n") };
 }
 
 if (import.meta.main) {

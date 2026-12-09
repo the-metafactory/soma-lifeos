@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { classifyResponse, cli, htmlToMarkdown, requestTiers, runLadder, TIER4_NOTE, type Outcome, type RobotsCheck, type Tier } from "../skills/bright-data/Tools/Fetch";
+import { classifyResponse, cli, htmlToMarkdown, requestTiers, runLadder, type Outcome, type RobotsCheck, type Tier } from "../skills/bright-data/Tools/Fetch";
 import { detectMarkdown, robotsAllows } from "../skills/bright-data/Tools/MarkdownPreCheck";
 
 const skill = resolve(import.meta.dir, "..", "skills", "bright-data");
@@ -38,7 +38,8 @@ describe("bright-data fetch ladder", () => {
     for (const error of ["no markdown signal (HTTP 200)", "HTTP 500", "empty body (12 visible characters; JavaScript shell?)", "interceptor exit 1: no browser"]) {
       expect(result.stderr).toContain(error);
     }
-    expect(result.stderr).toContain(TIER4_NOTE);
+    expect(result.stderr).toStartWith("every tier failed for https://example.com/:");
+    expect(result.stderr).not.toMatch(/Tier 4|Bright ?Data|mcp__/i);
     expect(calls).toEqual(["precheck", "1", "2", "3"]);
   });
 
@@ -68,7 +69,7 @@ describe("bright-data fetch ladder", () => {
     );
   });
 
-  test("--from skips the cheaper tiers and refuses Tier 4", async () => {
+  test("--from skips the cheaper tiers and accepts no tier above 3", async () => {
     const calls: string[] = [];
     const tiers = [stub("precheck", { kind: "failed", error: "x" }, calls), stub(1, { kind: "failed", error: "x" }, calls), stub(3, { kind: "content", markdown: page }, calls)];
     expect((await cli(["https://example.com/", "--from", "3"], { tiers, robots: allow })).code).toBe(0);
@@ -182,4 +183,15 @@ test("the bright-data skill describes the tier ladder once", () => {
     expect(text, path).not.toMatch(/^#+ .*Tier [1-4]\b/m);
   }
   expect(readFileSync(join(skill, "SKILL.md"), "utf8")).toContain("bun Tools/Fetch.ts <url>");
+});
+
+test("the bright-data skill has no paid tier and declares no Bright Data service", () => {
+  for (const path of [...markdownFiles(skill).filter(path => !path.endsWith("/SKILL.md")), join(skill, "Tools", "Fetch.ts"), join(skill, "Tools", "MarkdownPreCheck.ts")]) {
+    expect(readFileSync(path, "utf8"), path).not.toMatch(/Tier 4|mcp__Brightdata|api\.brightdata\.com|BRIGHT_?DATA_|scrape_batch/i);
+  }
+  const skillText = readFileSync(join(skill, "SKILL.md"), "utf8");
+  expect(skillText).not.toMatch(/Tier 4|mcp__Brightdata|api\.brightdata\.com|BRIGHT_?DATA_|scrape_batch|\| 4 \|/);
+  const manifest = readFileSync(join(skill, "arc-manifest.yaml"), "utf8");
+  expect(manifest).toContain("  network: []");
+  expect(manifest).toContain("  secrets: []");
 });

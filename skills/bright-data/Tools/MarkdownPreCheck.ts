@@ -4,7 +4,7 @@
  * tier label for the bright-data ladder, as code so both have fixture tests.
  *
  *   bun skills/bright-data/Tools/MarkdownPreCheck.ts check <url> [--json]
- *   bun skills/bright-data/Tools/MarkdownPreCheck.ts label <url> <precheck|1|2|3|4> [--why "<reason>"]
+ *   bun skills/bright-data/Tools/MarkdownPreCheck.ts label <url> <precheck|1|2|3> [--why "<reason>"]
  *   bun skills/bright-data/Tools/MarkdownPreCheck.ts robots <url>
  *
  * Exit codes: 0 markdown detected (check), label printed, or robots.txt allows
@@ -22,7 +22,7 @@ export interface PreCheckResult {
   tokens: number | null;
 }
 
-export type TierSource = "precheck" | 1 | 2 | 3 | 4;
+export type TierSource = "precheck" | 1 | 2 | 3;
 
 function lowerHeaders(headers: Headers | Record<string, string>): Map<string, string> {
   const out = new Map<string, string>();
@@ -70,18 +70,18 @@ export function detectMarkdown(input: {
 
 /**
  * The first line of the delivered output (the tier label).
- * Tier 3 and Tier 4 must say why escalation was needed.
+ * Tier 3 must say why escalation was needed.
  */
 export function tierLabel(url: string, source: TierSource, why?: string): string {
   if (!url.trim()) throw new Error("tierLabel: url is required");
-  if (source !== "precheck" && ![1, 2, 3, 4].includes(source)) {
+  if (source !== "precheck" && ![1, 2, 3].includes(source)) {
     throw new Error(`tierLabel: unknown tier ${String(source)}`);
   }
   if (source === "precheck") {
     return `Successfully retrieved content from ${url} using the Cloudflare markdown pre-check (no tier needed)`;
   }
   const base = `Successfully retrieved content from ${url} using Tier ${source}`;
-  if (source === 3 || source === 4) {
+  if (source === 3) {
     const reason = (why ?? "").trim();
     if (!reason) throw new Error(`tierLabel: Tier ${source} needs a one-line reason for escalating`);
     if (/\n/.test(reason)) throw new Error("tierLabel: the escalation reason must be one line");
@@ -186,7 +186,7 @@ export async function robotsVerdict(url: string): Promise<RobotsVerdict> {
 function parseSource(raw: string): TierSource | null {
   if (raw === "precheck") return "precheck";
   const n = Number(raw);
-  return n === 1 || n === 2 || n === 3 || n === 4 ? n : null;
+  return n === 1 || n === 2 || n === 3 ? n : null;
 }
 
 async function main(argv: string[]): Promise<number> {
@@ -234,7 +234,7 @@ async function main(argv: string[]): Promise<number> {
     const [url, rawTier] = positional;
     const source = rawTier ? parseSource(rawTier) : null;
     if (!url || source === null) {
-      console.error('usage: MarkdownPreCheck.ts label <url> <precheck|1|2|3|4> [--why "<reason>"]');
+      console.error('usage: MarkdownPreCheck.ts label <url> <precheck|1|2|3> [--why "<reason>"]');
       return 2;
     }
     try {
