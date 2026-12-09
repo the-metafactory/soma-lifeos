@@ -1,6 +1,6 @@
 schema: arc/v1
 name: bright-data
-version: 0.1.0
+version: 0.2.0
 type: skill
 tier: custom
 description: Scrape URLs and crawl sites with progressive escalation to Bright Data.
@@ -10,8 +10,8 @@ author:
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/BrightData/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/BrightData
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
@@ -24,7 +24,8 @@ capabilities:
       - /tmp/**
       - ~/.soma/memory/SKILLS/bright-data/execution.jsonl
       - ~/.soma/memory/SKILLS/bright-data/execution-*.jsonl
-  # Fixed service hosts; browsing and scraping also contact user-selected target hosts.
+  # Fixed service hosts; Tools/Fetch.ts and crawls also contact user-selected target hosts
+  # (the page and its /robots.txt).
   network:
     - host: api.brightdata.com
       reason: Trigger crawls and retrieve crawl status and results.
@@ -32,4 +33,4 @@ capabilities:
     allowed: true
   secrets:
     - BRIGHT_DATA_API_KEY
-    - BRIGHTDATA_API_KEY
+    - BRIGHT_DATA_CRAWL_DATASET_ID

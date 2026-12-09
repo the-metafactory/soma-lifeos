@@ -19,5 +19,5 @@ Report any fallback used in the result.
 
 | Request Pattern | Route To |
 |---|---|
-| Bright Data, scrape URL, proxy, crawl, progressive scraping, Chrome headers | `../bright-data/SKILL.md` |
+| Bright Data, scrape URL, page as markdown, crawl, progressive scraping | `../bright-data/SKILL.md` |
 | Twitter, Instagram, LinkedIn, TikTok, YouTube, Facebook, Google Maps, Amazon scraping, Apify | `../apify/SKILL.md` |
