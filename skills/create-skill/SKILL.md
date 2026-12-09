@@ -1,81 +1,46 @@
 ---
 name: create-skill
-description: "PAI skill development lifecycle on two tracks: structure (scaffold, validate, canonicalize) and effectiveness (test with-skill vs baseline, improve instructions, tune trigger accuracy). Use to create, validate, test or improve a skill, including one that under- or over-triggers. NOT FOR TypeScript CLI generation (use CreateCLI)."
-effort: medium
+description: "Skill development lifecycle on two tracks: structure (scaffold, update, validate, canonicalize to the skill contract) and effectiveness (test against a no-skill baseline, improve instructions, tune trigger accuracy). Use to create, validate, test or improve a skill, including one that under- or over-triggers. NOT FOR TypeScript CLI generation (use create-cli)."
 ---
 
-# CreateSkill
+# create-skill
 
-Complete skill development lifecycle: **structure** (create, validate, canonicalize) + **effectiveness** (test, improve, optimize triggers). Structural workflows ensure skills follow PAI conventions. Effectiveness workflows — inspired by Anthropic's skill-creator — ensure skills actually work and trigger reliably.
+Creates, updates, validates, canonicalizes, tests and improves agent skills. A skill holds the five kinds of content in Soma's skill contract: an ideal result, tools, guards, facts and gotchas, and optional route notes for a named model. The contract lives in Soma's [docs/skill-contract.md](https://github.com/the-metafactory/soma/blob/main/docs/skill-contract.md), and `soma skill check` enforces it, so this skill does not restate its rules.
 
-## Authoritative Source
+## Ideal result
 
-**Before creating ANY skill, READ:** `~/.soma/skills/writing-for-agents/SKILL.md`
+- The skill states what good looks like in an `## Ideal result` section whose bullets are specific to it: a reader could point at an output and say which bullet it failed.
+- It carries only what a capable model would get wrong without being told: tool contracts, guards, environment facts, API quirks and observed failures. Anything the model already does right is cut. Specificity matches how fragile the task is: a migration gets exact commands, a review gets the outcome.
+- A procedure that must run the same way every time is a script under `Tools/` or a CLI verb, not prose. Steps written for a weaker model sit under a `Route notes (model: …)` heading that names it.
+- `soma skill check <skill-dir>` exits 0, and the reply shows its output. The frontmatter has `name` equal to the directory name and a single-line `description` that says what the skill does, when to use it and, when a neighbour shares its vocabulary, when not to.
+- A reply that reports a new or changed skill gives its path, the lint result, and offers a baseline test ([references/testing.md](references/testing.md)) and a trigger check ([references/triggering.md](references/triggering.md)).
 
-**Canonical example to follow:** any well-formed public skill in `~/.soma/skills/` (e.g. `research/SKILL.md`, `create-skill/SKILL.md` itself).
+## Tools
 
-## Workflow Routing
+```bash
+bun Tools/Scaffold.ts <skill-dir> --description "<what and when>" --ideal-result "<bullet>" [--ideal-result …] \
+  [--purpose "<paragraph>"] [--tool …] [--guard …] [--fact …] [--route-note "<model>=<text>"]
+soma skill check <skill-dir>
+soma skill check <skill-dir> --dead-paths
+```
 
-### Structure Workflows (scaffolding and conventions)
+- `Tools/Scaffold.ts` (run from this skill's directory) writes `<skill-dir>/SKILL.md`. It refuses with exit 1 an invalid name, a missing description or ideal result, or an existing directory, and never overwrites. `--help` lists the flags.
+- `soma skill check` prints `file:line  kind  detail` per violation and exits 1 on any. `--dead-paths` adds links, paths and shell commands that do not resolve on this machine.
+- Effectiveness: [references/testing.md](references/testing.md) (with and without the skill, then improve) and [references/triggering.md](references/triggering.md) (description accuracy).
 
-| Workflow | Trigger | File |
-|----------|---------|------|
-| **CreateSkill** | "create a new skill" | `Workflows/CreateSkill.md` |
-| **ValidateSkill** | "validate skill", "check skill" | `Workflows/ValidateSkill.md` |
-| **UpdateSkill** | "update skill", "add workflow" | `Workflows/UpdateSkill.md` |
-| **CanonicalizeSkill** | "canonicalize", "fix skill structure" | `Workflows/CanonicalizeSkill.md` |
+## Guards
 
-### Effectiveness Workflows (testing and optimization)
+- No scaffold on a guessed purpose. When the request does not say what a finished result looks like, ask the principal, at most three questions, before any file is written. The scaffold refuses without `--ideal-result` for this reason.
+- Before a new skill, search the installed skills' descriptions (the Soma home's `skills/` directory) for one that already covers the need. Extending that skill is the default; a new one says why the existing ones do not cover it.
+- A skill is not reported as created or fixed while `soma skill check` fails on it.
+- Pack repositories are public. A skill bound for a pack holds no personal names, private domains, tokens, private repository paths or home-path literals; principal data stays in the Soma home and is read by path at run time.
+- Canonicalizing or improving an existing skill keeps every guard, tool contract and verified fact it had. A cut that removes one says which and why in the change.
+- A rewrite of an instruction file ships with evidence that it does not regress: a baseline test or `bun run ablation` ([references/testing.md](references/testing.md)).
 
-| Workflow | Trigger | File |
-|----------|---------|------|
-| **TestSkill** | "test skill", "does this skill work", "skill not working" | `Workflows/TestSkill.md` |
-| **ImproveSkill** | "improve skill", "skill quality", "fix skill instructions" | `Workflows/ImproveSkill.md` |
-| **OptimizeDescription** | "optimize description", "skill not triggering", "trigger accuracy" | `Workflows/OptimizeDescription.md` |
+## Facts and gotchas
 
-## Skill Types (Choose Before Building)
-
-Before creating any skill, identify which of the 9 types it is (from Anthropic's internal skill taxonomy, Thariq Shihipar, Mar 2026). The type shapes structure and testing decisions.
-
-| Type | Focus | Key Structure | Example |
-|------|-------|---------------|---------|
-| 1. Library/API Reference | Gotchas, edge cases Claude gets wrong | Lightweight, gotchas-heavy, reference snippets | HonoReference, D1Reference |
-| 2. Product Validation | Test/verify code works | State assertions, browser automation, output recording | Browser |
-| 3. Data Fetching | Connect to data systems | Credential refs, query patterns, dashboard pointers | USMetrics, _METRICS |
-| 4. Business Process | Automate repetitive workflows | Execution logs, consistency tracking | _CLICKUP, _BROADCAST |
-| 5. Code Scaffolding | Generate framework boilerplate | Template files, project-aware scripts | CreateCLI, CreateSkill |
-| 6. Code Quality | Enforce standards, review | Deterministic scripts, hook integration | /simplify, /code-review |
-| 7. CI/CD & Deployment | Deploy with safety patterns | Pre-deploy checks, smoke tests, rollback | (gap — needs Deploy skill) |
-| 8. Operations Runbooks | Map phenomena to diagnostics | Phenomenon → tool → query → report | _HEALTHCHECK |
-| 9. Infrastructure Ops | Maintenance with safety guardrails | Safety gates, audit logging, orphan detection | _PAI, _DOTFILES |
-
-## Skill Writing Guidance
-
-When writing or improving skill instructions, follow these principles from Anthropic's skill-creator methodology and Thariq Shihipar's "Lessons from Building Claude Code" (Mar 2026):
-
-### Core Principles
-
-- **Don't state the obvious.** Claude is competent at programming and knows codebases. Focus on information that **breaks Claude's default patterns** — things it gets wrong without guidance. Test: "Would Claude do this wrong without being told?" If not, remove it.
-- **Explain the why, not just the what.** Models with good theory of mind + clear reasoning outperform models with rigid constraints. Instead of "ALWAYS use 3 bullets", explain why bullets matter for the audience.
-- **Keep it lean.** The context window is a public good. Remove instructions that don't improve output. If test transcripts show the agent wasting time on unproductive steps, cut them. SKILL.md should be under 500 lines.
-- **Generalize, don't overfit.** Fix underlying patterns, not specific test failures. The skill will be used on many prompts beyond your test set.
-- **Bundle repeated work.** If test agents all independently wrote similar helper scripts, add that script to Tools/ so every future invocation benefits.
-- **Set appropriate degrees of freedom.** Match specificity to task fragility. Database migrations need exact commands; code reviews need general direction.
-- **Don't over-constrain.** Skills are reused heavily. Avoid overly specific instructions. Provide needed information but leave flexibility for different contexts.
-
-### Description Best Practices
-
-- **Descriptions are for models, not humans.** The description is injected into the system prompt. Claude reads it to decide whether to invoke the skill.
-- **Descriptions should be slightly pushy.** Models tend to undertrigger. Name specific scenarios even if the user might not explicitly mention the skill.
-- **Include negative triggers for confusable skills.** Add "NOT FOR" clauses when skills share vocabulary: `"NOT FOR web pentesting (use WebAssessment)"`.
-- **Undertriggering signals:** Skill doesn't load when it should, users manually invoking it.
-- **Overtriggering signals:** Skill loads for irrelevant queries, users disabling it.
-
-## References
-
-Read on demand; each file states which trigger it serves.
-
-- `references/naming-and-release.md` — read when naming a new skill, deciding public vs private, or before shipping or modifying a public (`TitleCase`) skill.
-- `references/structure.md` — read when laying out a skill's folders, or when a SKILL.md grows past ~100 lines and needs context files.
-- `references/writing-guidance.md` — read when writing or improving a skill body: gotchas section, BPE check, progressive disclosure levels, testing levels, on-demand hooks.
-- `references/examples.md` — read when unsure which workflow a request maps to, and after finishing any workflow to append the execution log entry.
+- `soma skill check` arrived with the-metafactory/soma#1225 (December 2026). An older install answers `Unknown command: skill`; run `bun src/cli.ts skill check <dir>` from an up-to-date Soma checkout instead.
+- The lint reads headings: a numbered list under a neutral heading passes it. Judge whether the prose prescribes method the model would choose anyway.
+- A pack member (soma-pstack, soma-lifeos) also needs an `arc-manifest.yaml`, a lowercase-hyphenated directory name and the pack's own check (`bun scripts/check-pack.ts`); copy the manifest shape from a sibling member.
+- Rewriting several files of one skill in parallel breaks their cross-file pointers. Rewrite `SKILL.md` first, then the reference files, then read the whole skill once for consistency (upstream LifeOS CreateSkill, 8.761.0).
+- Provenance and what was left out of the LifeOS port: [references/port.md](references/port.md).

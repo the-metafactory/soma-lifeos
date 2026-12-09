@@ -39,8 +39,20 @@ jobs:
 
       - run: arc --version
 
+      # test/create-skill.test.ts lints scaffolded skills with `soma skill check`
+      # (soma#1225), read through SOMA_CLI. Pinned to a soma main commit that has it.
+      - uses: actions/checkout@v4
+        with:
+          repository: the-metafactory/soma
+          ref: 3993bd07f78edb2acc3fbcc21444be49d74104ca
+          path: .soma
+
+      - name: Install soma
+        run: cd .soma && bun install --frozen-lockfile
 
       # Scoped to test/: a bare `bun test` would also run arc's suite in .arc/.
       - run: bun test test/
+        env:
+          SOMA_CLI: ${{ github.workspace }}/.soma/src/cli.ts
 
       - run: bun scripts/check-pack.ts

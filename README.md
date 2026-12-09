@@ -24,6 +24,8 @@ bun test test/
 bun scripts/check-pack.ts
 ```
 
+`test/create-skill.test.ts` lints scaffolded skills with `soma skill check`. When the installed `soma` predates that command, set `SOMA_CLI` to an up-to-date Soma checkout's `src/cli.ts`; with neither, those tests are skipped.
+
 `check-pack.ts` checks the library manifest, that every member is `type: skill` with an `upstream:` pin to `danielmiessler/PAI` at a 40-hex commit, that each `SKILL.md` has a matching `name` and a description, and that `arc validate` passes on it.
 
 ## Execution logs
