@@ -97,7 +97,7 @@ echo '{
 
 ### Step 6: Git Push
 
-Ask the principal whether to push the new entry. Invoke GitPush only after an explicit yes. With no answer, or anything short of yes, stop: report the files created and leave them unpushed.
+Ask before pushing the new entry (Guards in `../SKILL.md`): invoke GitPush only after an explicit yes. With no answer, stop: report the files created and leave them unpushed.
 
 ```
 DocumentSession (this) → ask → GitPush on a yes

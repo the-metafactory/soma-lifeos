@@ -69,7 +69,8 @@ Running the **WorkflowName** workflow in the **Cloudflare** skill to ACTION...
 ```
 User: "deploy the MCP server to Cloudflare"
 → Invokes CREATE workflow
-→ Unsets env tokens, runs wrangler deploy
+→ The request names this deploy, so it is the yes
+→ Unsets env tokens, runs wrangler deploy (yes given above)
 → "Deployed to https://mcp-server.[subdomain].workers.dev"
 ```
 
@@ -77,7 +78,8 @@ User: "deploy the MCP server to Cloudflare"
 ```
 User: "deploy my-app to Cloudflare"
 → Builds dist/, unsets tokens
-→ Runs wrangler pages deploy
+→ The request names this deploy, so it is the yes
+→ Runs wrangler pages deploy (yes given above)
 → "Deployed my-app to Cloudflare Pages"
 ```
 

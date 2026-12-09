@@ -88,7 +88,7 @@ If the gap includes multiple significant changes:
 
 ### Step 6: Git Push
 
-Ask the principal whether to push the catch-up entries. Invoke GitPush only after an explicit yes. With no answer, or anything short of yes, stop: report the files created and leave them unpushed.
+Ask before pushing the catch-up entries (Guards in `../SKILL.md`): invoke GitPush only after an explicit yes. With no answer, stop: report the files created and leave them unpushed.
 
 ```
 DocumentRecent (this) → ask → GitPush on a yes

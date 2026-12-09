@@ -102,10 +102,9 @@ User: "What's undocumented? Catch up the docs."
 **Example 4: Git Push**
 ```
 User: "Git Push"
-→ Invokes GitPush workflow
+→ Invokes GitPush workflow; the request is the yes for this one push
 → Verifies we're in ~/.soma (PRIVATE repo)
-→ git add + commit
-→ The request is the yes for this one push → git push
+→ git add + commit + push
 ```
 
 ### Security Workflows
