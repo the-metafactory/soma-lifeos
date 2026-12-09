@@ -32,6 +32,10 @@ Running the **WorkflowName** workflow in the **Cloudflare** skill to ACTION...
 - **Account ID:** Set via `CF_ACCOUNT_ID` environment variable
 - **Worker URL format:** `https://[worker-name].[your-subdomain].workers.dev`
 
+## Guards
+
+- **Ask before every deploy.** Before `wrangler deploy` or `wrangler pages deploy`, show the principal the project, the environment and the exact command, and ask. Deploy only after an explicit yes. A request that names this deploy and its target is that yes, and it covers one deploy; a redeploy after a fix needs a new yes. No answer, or anything short of yes, means no deploy: stop and report what is built.
+
 ## Deployment Commands
 
 ### Workers Deployment
@@ -65,7 +69,8 @@ Running the **WorkflowName** workflow in the **Cloudflare** skill to ACTION...
 ```
 User: "deploy the MCP server to Cloudflare"
 → Invokes CREATE workflow
-→ Unsets env tokens, runs wrangler deploy
+→ The request names this deploy, so it is the yes
+→ Unsets env tokens, runs wrangler deploy (yes given above)
 → "Deployed to https://mcp-server.[subdomain].workers.dev"
 ```
 
@@ -73,7 +78,8 @@ User: "deploy the MCP server to Cloudflare"
 ```
 User: "deploy my-app to Cloudflare"
 → Builds dist/, unsets tokens
-→ Runs wrangler pages deploy
+→ The request names this deploy, so it is the yes
+→ Runs wrangler pages deploy (yes given above)
 → "Deployed my-app to Cloudflare Pages"
 ```
 
@@ -82,5 +88,6 @@ User: "deploy my-app to Cloudflare"
 User: "Cloudflare deploy is failing with auth error"
 → Invokes TROUBLESHOOT workflow
 → Identifies token interference
+→ Asks before redeploying; redeploys only on an explicit yes
 → "Fixed - tokens were overriding OAuth. Redeployed successfully."
 ```

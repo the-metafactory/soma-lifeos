@@ -116,9 +116,9 @@ After agents complete:
 
 ## Next Steps After Integrity Check
 
-If changes were made during the check:
+If changes were made during the check, push only after the principal's explicit yes. With no answer, stop and leave the changes unpushed.
 ```
-IntegrityCheck (this) → DocumentSession → GitPush
+IntegrityCheck (this) → DocumentSession → ask → GitPush on a yes
 ```
 
 ---
