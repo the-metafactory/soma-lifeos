@@ -50,6 +50,12 @@ export function validate(spec: SkillSpec): void {
   }
 }
 
+const OPTIONAL_SECTIONS = [
+  ["Tools", (spec: SkillSpec) => spec.tools],
+  ["Guards", (spec: SkillSpec) => spec.guards],
+  ["Facts and gotchas", (spec: SkillSpec) => spec.facts],
+] as const;
+
 export function render(spec: SkillSpec): string {
   validate(spec);
   const sections = [
@@ -57,9 +63,9 @@ export function render(spec: SkillSpec): string {
     spec.purpose?.trim() ? `# ${spec.name}\n\n${spec.purpose.trim()}` : `# ${spec.name}`,
     `## Ideal result\n\n${bullets(spec.idealResult.filter((item) => item.trim()))}`,
   ];
-  if (spec.tools.length) sections.push(`## Tools\n\n${bullets(spec.tools)}`);
-  if (spec.guards.length) sections.push(`## Guards\n\n${bullets(spec.guards)}`);
-  if (spec.facts.length) sections.push(`## Facts and gotchas\n\n${bullets(spec.facts)}`);
+  for (const [heading, items] of OPTIONAL_SECTIONS) {
+    if (items(spec).length) sections.push(`## ${heading}\n\n${bullets(items(spec))}`);
+  }
   const models = [...new Set(spec.routeNotes.map((note) => note.model))];
   for (const model of models) {
     const notes = spec.routeNotes.filter((note) => note.model === model).map((note) => note.text);
@@ -69,12 +75,10 @@ export function render(spec: SkillSpec): string {
 }
 
 export function omittedSections(spec: SkillSpec): string[] {
-  const omitted: string[] = [];
-  if (!spec.tools.length) omitted.push("Tools");
-  if (!spec.guards.length) omitted.push("Guards");
-  if (!spec.facts.length) omitted.push("Facts and gotchas");
-  return omitted;
+  return OPTIONAL_SECTIONS.filter(([, items]) => !items(spec).length).map(([heading]) => heading);
 }
+
+const nonBlank = (items: string[] | undefined): string[] => (items ?? []).filter((item) => item.trim());
 
 function parseRouteNote(value: string): { model: string; text: string } {
   const split = value.indexOf("=");
@@ -111,11 +115,11 @@ export function parse(argv: string[]): { dir: string; spec: SkillSpec } | "help"
     spec: {
       name: basename(dir),
       description: values.description ?? "",
-      idealResult: values["ideal-result"] ?? [],
+      idealResult: nonBlank(values["ideal-result"]),
       purpose: values.purpose,
-      tools: values.tool ?? [],
-      guards: values.guard ?? [],
-      facts: values.fact ?? [],
+      tools: nonBlank(values.tool),
+      guards: nonBlank(values.guard),
+      facts: nonBlank(values.fact),
       routeNotes: (values["route-note"] ?? []).map(parseRouteNote),
     },
   };

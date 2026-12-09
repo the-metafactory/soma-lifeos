@@ -25,6 +25,7 @@ function scaffold(args: string[]) {
 // that knows `skill check` is used, and the lint tests are skipped when neither exists.
 function somaCommand(): string[] | null {
   if (process.env.SOMA_CLI) return [process.execPath, process.env.SOMA_CLI];
+  if (!Bun.which("soma")) return null;
   const probe = Bun.spawnSync(["soma", "skill", "check", "--help"], { stdout: "pipe", stderr: "pipe" });
   return probe.exitCode === 0 ? ["soma"] : null;
 }
@@ -74,6 +75,14 @@ test.skipIf(!soma)("a scaffolded skill passes soma skill check", () => {
     expect(lint.out).toContain("0 violations");
     expect(lint.code).toBe(0);
   }
+});
+
+test("blank section values write no empty section", () => {
+  const root = temporary();
+  const result = scaffold([join(root, "blank"), "--description", "Do one thing. Use when asked.", "--ideal-result", "Done.", "--tool", " ", "--guard", ""]);
+  expect(result.code).toBe(0);
+  expect(readFileSync(join(root, "blank", "SKILL.md"), "utf8")).not.toContain("## Tools");
+  expect(result.out).toContain("no content given for: Tools, Guards, Facts and gotchas");
 });
 
 test("a scaffold without an ideal result is refused and asks for one", () => {
