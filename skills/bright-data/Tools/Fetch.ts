@@ -14,7 +14,7 @@
  * (robots.txt disallows the URL or cannot be read, a block page, a CAPTCHA or a
  * login wall), so the retrieval ends.
  */
-import { ROBOTS_AGENT, detectMarkdown, robotsVerdict, tierLabel, type RobotsVerdict, type TierSource } from "./MarkdownPreCheck";
+import { FETCH_TIMEOUT_MS, USER_AGENT, detectMarkdown, robotsVerdict, tierLabel, type RobotsVerdict, type TierSource } from "./MarkdownPreCheck";
 
 export type Outcome =
   | { kind: "content"; markdown: string }
@@ -40,8 +40,6 @@ export type LadderResult =
 
 export type RobotsCheck = (url: string) => Promise<RobotsVerdict>;
 
-export const USER_AGENT = ROBOTS_AGENT + "/1.0";
-const TIMEOUT_MS = 20_000;
 const MIN_TEXT_CHARS = 100;
 const SHORT_PAGE_CHARS = 1_500;
 const CHALLENGE_SCAN_CHARS = 3_000;
@@ -49,9 +47,12 @@ const CHALLENGE_SCAN_CHARS = 3_000;
 export const TIER4_NOTE =
   "Tier 4 (Bright Data MCP, paid): not run by this script. Call mcp__Brightdata__scrape_as_markdown only for a page that needs JavaScript or a region and only once the cost is accepted.";
 
-const CHALLENGE_MARKERS = [
+/** Markers that live in challenge scripts and attributes, read from the raw body. */
+const SCRIPT_MARKERS = [/cf-chl|challenge-platform|cf_chl_opt/i, /captcha-delivery\.com/i];
+
+/** Markers in the text a visitor sees, read from the rendered page. */
+const TEXT_MARKERS = [
   /just a moment\.\.\./i,
-  /cf-chl|challenge-platform|cf_chl_opt/i,
   /attention required! \| cloudflare/i,
   /captcha/i,
   /verify (?:that )?you are (?:a )?human/i,
@@ -162,10 +163,14 @@ function visibleChars(markdown: string): number {
   return markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, "").length;
 }
 
-function challengeIn(text: string): string | null {
+function challengeIn(text: string, markers: RegExp[]): string | null {
   const head = text.slice(0, CHALLENGE_SCAN_CHARS);
-  const hit = CHALLENGE_MARKERS.find(marker => marker.test(head));
+  const hit = markers.find(marker => marker.test(head));
   return hit ? hit.source : null;
+}
+
+function challengeInBody(body: string): string | null {
+  return challengeIn(body, [...SCRIPT_MARKERS, ...TEXT_MARKERS]);
 }
 
 /**
@@ -177,7 +182,10 @@ export function classifyResponse(input: { status: number; finalUrl: string; body
   const markdown = htmlToMarkdown(input.body);
   const visible = visibleChars(markdown);
   const short = visible < SHORT_PAGE_CHARS;
-  const challenge = input.status >= 400 ? challengeIn(input.body) : short ? challengeIn(markdown) : null;
+  const challenge =
+    input.status >= 400 ? challengeInBody(input.body)
+    : short ? challengeIn(input.body, SCRIPT_MARKERS) ?? challengeIn(markdown, TEXT_MARKERS)
+    : null;
   if (challenge) return { kind: "refused", reason: "HTTP " + input.status + ": bot challenge or block page (" + challenge + ")" };
   if (input.status === 401) return { kind: "refused", reason: "HTTP 401: login required" };
   const path = safePath(input.finalUrl);
@@ -198,7 +206,7 @@ function safePath(url: string): string | null {
 }
 
 async function httpGet(url: string, headers: Record<string, string>): Promise<HttpResponse> {
-  const res = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   return { status: res.status, finalUrl: res.url || url, body: await res.text(), headers: res.headers };
 }
 
@@ -279,7 +287,7 @@ export const tier3: Tier = {
       return { kind: "failed", error: "interceptor output is not JSON: " + oneLine(out) };
     }
     const visible = visibleChars(text);
-    const challenge = visible < SHORT_PAGE_CHARS ? challengeIn(text) : null;
+    const challenge = visible < SHORT_PAGE_CHARS ? challengeIn(text, TEXT_MARKERS) : null;
     if (challenge) return { kind: "refused", reason: "bot challenge or block page in the rendered page (" + challenge + ")" };
     if (visible < MIN_TEXT_CHARS) return { kind: "failed", error: "rendered page is empty" };
     return { kind: "content", markdown: text.trim() };

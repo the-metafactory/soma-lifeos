@@ -136,6 +136,11 @@ describe("bright-data response reading", () => {
     expect(classifyResponse({ status: 200, finalUrl: "https://x.test/contact", body, refuseOn: [] }).kind).toBe("content");
   });
 
+  test("a short 2xx interstitial whose only marker is a challenge script is a refusal", () => {
+    const body = "<html><head><script>window._cf_chl_opt={cType:'managed'}</script></head><body><div>One moment while we check your browser before you continue to the site you asked for.</div></body></html>";
+    expect(classifyResponse({ status: 200, finalUrl: "https://x.test/", body, refuseOn: [] }).kind).toBe("refused");
+  });
+
   test("a challenge page is a refusal, an empty shell escalates, a real page is content", () => {
     const challenge = "<html><body><h1>Just a moment...</h1><script src=/cdn-cgi/challenge-platform/x.js></script></body></html>";
     expect(classifyResponse({ status: 403, finalUrl: "https://x.test/", body: challenge, refuseOn: [] }).kind).toBe("refused");

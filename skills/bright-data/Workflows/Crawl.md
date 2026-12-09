@@ -16,6 +16,7 @@ Multiple pages of a website crawled by following links, with their content and a
 ## Anti-criteria
 
 - No Light Crawl exceeding 20 pages and no Full Crawl (it involves Bright Data API costs) starts without the user's confirmation first.
+- No Light Crawl page goes to Tier 4 without the user's yes, asked after the free pass with the number of held pages and their cost.
 - No Light Crawl goes past its hard cap of 50 pages (cost/time control).
 - Never crawls anchors (#), mailto:, tel:, javascript:, or static assets (.css, .js, .png, .jpg, .svg, .pdf).
 
@@ -52,7 +53,7 @@ The confirmations under Anti-criteria are the gate; quote these costs when askin
 
 ### Light Crawl (Agent-Driven)
 
-Every page goes through `bun Tools/Fetch.ts "<url>"` (robots.txt check first, then cheapest tier first), with iterative link discovery. Discovered links run with `--max 2`, so no link taken from page content opens in the user's signed-in browser. Exit 3 marks the page refused; it is listed, not retried. Pages that fail Tiers 1-3 are held and fetched together through MCP `scrape_batch` (up to 10 URLs per call), so the paid tier runs only for the pages that need it.
+Every page goes through `bun Tools/Fetch.ts "<url>"` (robots.txt check first, then cheapest tier first), with iterative link discovery. Discovered links run with `--max 2`, so no link taken from page content opens in the user's signed-in browser. Exit 3 marks the page refused; it is listed, not retried. Pages that exit 1 are held. After the free pass, the user is asked whether to fetch them through MCP `scrape_batch` (up to 10 URLs per call) at ~$0.006 per page; without a yes they are listed as failed.
 
 ### Light Crawl: seed page
 
@@ -62,7 +63,7 @@ Deduplicate URLs by normalizing trailing slashes and query params.
 
 ### Light Crawl: batch loop
 
-Fetch queued pages with `bun Tools/Fetch.ts "<url>" --max 2`, then send the pages that exit 1 to `mcp__Brightdata__scrape_as_markdown` or `scrape_batch` in batches of up to 10, adding each fetched page's new internal links to the queue. Without the MCP server, those pages are logged as failed and the crawl continues.
+Fetch queued pages with `bun Tools/Fetch.ts "<url>" --max 2`, and hold the pages that exit 1, adding each fetched page's new internal links to the queue. Once the user says yes to the held pages, send them to `mcp__Brightdata__scrape_as_markdown` or `scrape_batch` in batches of up to 10. Without the MCP server or the yes, those pages are logged as failed.
 
 **Limits:** the starting URL is depth 0 and each link hop adds one; default max depth 3 (override with user preference). Default page limit 20, the most a Light Crawl may reach without confirmation; the user can ask for more ("crawl up to 40 pages"), which needs their confirmation under Anti-criteria and stops at the 50-page cap.
 

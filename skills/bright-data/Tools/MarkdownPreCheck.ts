@@ -92,6 +92,8 @@ export function tierLabel(url: string, source: TierSource, why?: string): string
 
 /** The user agent the request tiers declare. */
 export const ROBOTS_AGENT = "LifeOS-BrightData";
+export const USER_AGENT = ROBOTS_AGENT + "/1.0";
+export const FETCH_TIMEOUT_MS = 20_000;
 
 interface RobotsRule {
   allow: boolean;
@@ -166,9 +168,9 @@ export async function robotsVerdict(url: string): Promise<RobotsVerdict> {
   let txt = "";
   try {
     const res = await fetch(new URL("/robots.txt", target.origin), {
-      headers: { "User-Agent": ROBOTS_AGENT + "/1.0" },
+      headers: { "User-Agent": USER_AGENT },
       redirect: "follow",
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     if (res.status >= 500) return { allowed: false, reason: "robots.txt unreachable (HTTP " + res.status + "): treated as disallow for " + url };
     if (res.ok) txt = await res.text();

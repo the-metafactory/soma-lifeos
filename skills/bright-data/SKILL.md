@@ -42,7 +42,7 @@ Fetches one URL or crawls a site and returns markdown. Paths below are relative 
 
 - No Tier 4 call while a free tier can retrieve the page. Run Tier 4 only after `Fetch.ts` exits 1 with an empty or JavaScript-only page, a timeout or an error status, or when the user asked for Bright Data by name.
 - Exit 3 ends the retrieval, including a robots.txt that could not be fetched (a mistyped host shows up here). A page refused at any tier never goes to Tier 3 or Tier 4, and a CAPTCHA is never solved for the site.
-- Crawl-discovered links never reach Tier 3: they come from page content and would run in the user's signed-in browser. Light Crawl fetches them with `--max 2`.
+- Crawl-discovered links never reach Tier 3: they come from page content and would run in the user's signed-in browser. Light Crawl fetches them with `--max 2`, and the pages that then exit 1 reach Tier 4 only with the user's yes.
 - A Light Crawl above 20 pages and every Full Crawl need the user's yes first, with the cost from `Workflows/Crawl.md` quoted.
 - When the Bright Data MCP server or a Full Crawl variable is missing, stop at the best free result and say which piece is not configured. Never report a Tier 4 or Full Crawl result that did not run.
 - WebFetch is never a tier: it returns a model's summary of the page, not the page.
