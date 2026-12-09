@@ -154,6 +154,33 @@ export function robotsAllows(robotsTxt: string, path: string, agent: string = RO
   return best ? best.allow : true;
 }
 
+export type RobotsVerdict = { allowed: true } | { allowed: false; reason: string };
+
+/**
+ * Fetches /robots.txt for the URL's origin once and applies robotsAllows. A 4xx
+ * means no robots.txt, so everything is allowed. A 5xx or a failed fetch means
+ * the site cannot tell us, so it reads as a refusal (RFC 9309).
+ */
+export async function robotsVerdict(url: string): Promise<RobotsVerdict> {
+  const target = new URL(url);
+  let txt = "";
+  try {
+    const res = await fetch(new URL("/robots.txt", target.origin), {
+      headers: { "User-Agent": ROBOTS_AGENT + "/1.0" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.status >= 500) return { allowed: false, reason: "robots.txt unreachable (HTTP " + res.status + "): treated as disallow for " + url };
+    if (res.ok) txt = await res.text();
+  } catch (err) {
+    return { allowed: false, reason: "robots.txt fetch failed: " + (err as Error).message + ": treated as disallow for " + url };
+  }
+  if (!robotsAllows(txt, target.pathname + target.search)) {
+    return { allowed: false, reason: "robots.txt disallows " + url + " for " + ROBOTS_AGENT };
+  }
+  return { allowed: true };
+}
+
 function parseSource(raw: string): TierSource | null {
   if (raw === "precheck") return "precheck";
   const n = Number(raw);
@@ -226,25 +253,9 @@ async function main(argv: string[]): Promise<number> {
       console.error("usage: MarkdownPreCheck.ts robots <url>");
       return 2;
     }
-    let txt = "";
-    try {
-      const res = await fetch(new URL("/robots.txt", target.origin), {
-        headers: { "User-Agent": ROBOTS_AGENT + "/1.0" },
-        redirect: "follow",
-      });
-      // 4xx means no robots.txt, so everything is allowed. A 5xx means the site
-      // cannot tell us, so treat it as a refusal (RFC 9309).
-      if (res.status >= 500) {
-        console.error("robots.txt unreachable (HTTP " + res.status + "): treated as disallow for " + url);
-        return 3;
-      }
-      if (res.ok) txt = await res.text();
-    } catch (err) {
-      console.error("robots.txt fetch failed: " + (err as Error).message + ": treated as disallow for " + url);
-      return 3;
-    }
-    if (!robotsAllows(txt, target.pathname + target.search)) {
-      console.error("robots.txt disallows " + url + " for " + ROBOTS_AGENT + ": end the retrieval and report it");
+    const verdict = await robotsVerdict(target.href);
+    if (!verdict.allowed) {
+      console.error(verdict.reason + ": end the retrieval and report it");
       return 3;
     }
     console.log("robots.txt allows " + url);

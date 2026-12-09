@@ -24,16 +24,16 @@ Fetches one URL or crawls a site and returns markdown. Paths below are relative 
 | 3 | Interceptor (real Chrome, tab group `bright-data`) | JavaScript-rendered pages | free · ~10-20s |
 | 4 | Bright Data MCP `mcp__Brightdata__scrape_as_markdown` | managed rendering, region-specific fetches | Bright Data credits · ~5-15s |
 
-`bun Tools/Fetch.ts <url> [--from 1|2|3] [--json]` checks robots.txt, then walks the pre-check and Tiers 1 to 3 and stops at the first content or refusal. It never runs Tier 4.
+`bun Tools/Fetch.ts <url> [--from 1|2|3] [--max 1|2|3] [--json]` checks robots.txt, then walks the pre-check and Tiers 1 to 3 and stops at the first content or refusal. It never runs Tier 4.
 
 | Exit | Meaning | Output |
 |------|---------|--------|
 | 0 | content | stdout: the tier label line, a blank line, the markdown |
-| 1 | every free tier failed, or the host is unreachable | stderr: one line per tier with its error |
+| 1 | every free tier failed | stderr: one line per tier with its error |
 | 2 | usage error | stderr: usage |
-| 3 | refused | stderr: where and why; the retrieval ends |
+| 3 | refused, or robots.txt could not be read | stderr: where and why; the retrieval ends |
 
-- `--from 3` when the user says "use browser"; `--from 2` for a domain whose Tier 1 already failed with an empty body or a timeout. `--json` prints one object with `status`, `tier`, `label`, `markdown` and `errors`.
+- `--from 3` when the user says "use browser"; `--from 2` for a domain whose Tier 1 already failed with an empty body or a timeout. `--max 2` stops before Interceptor. `--json` prints one object with `status`, `tier`, `label`, `markdown` and `errors`.
 - Tier 4 is the MCP call itself. Its label line comes from `bun Tools/MarkdownPreCheck.ts label "<url>" 4 --why "<reason>"`.
 - `bun Tools/MarkdownPreCheck.ts robots "<url>"` checks one URL against robots.txt (exit 3 when disallowed); Light Crawl runs it per URL.
 - Crawling a site: `Workflows/Crawl.md` (Light Crawl through `Tools/Fetch.ts` per page, or the Bright Data Crawl API).
@@ -41,7 +41,8 @@ Fetches one URL or crawls a site and returns markdown. Paths below are relative 
 ## Guards
 
 - No Tier 4 call while a free tier can retrieve the page. Run Tier 4 only after `Fetch.ts` exits 1 with an empty or JavaScript-only page, a timeout or an error status, or when the user asked for Bright Data by name.
-- Exit 3 ends the retrieval. A page refused at any tier never goes to Tier 3 or Tier 4, and a CAPTCHA is never solved for the site.
+- Exit 3 ends the retrieval, including a robots.txt that could not be fetched (a mistyped host shows up here). A page refused at any tier never goes to Tier 3 or Tier 4, and a CAPTCHA is never solved for the site.
+- Crawl-discovered links never reach Tier 3: they come from page content and would run in the user's signed-in browser. Light Crawl fetches them with `--max 2`.
 - A Light Crawl above 20 pages and every Full Crawl need the user's yes first, with the cost from `Workflows/Crawl.md` quoted.
 - When the Bright Data MCP server or a Full Crawl variable is missing, stop at the best free result and say which piece is not configured. Never report a Tier 4 or Full Crawl result that did not run.
 - WebFetch is never a tier: it returns a model's summary of the page, not the page.

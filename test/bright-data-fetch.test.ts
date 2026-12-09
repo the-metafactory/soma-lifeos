@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { classifyResponse, cli, htmlToMarkdown, runLadder, TIER4_NOTE, type Outcome, type RobotsCheck, type Tier } from "../skills/bright-data/Tools/Fetch";
+import { classifyResponse, cli, htmlToMarkdown, requestTiers, runLadder, TIER4_NOTE, type Outcome, type RobotsCheck, type Tier } from "../skills/bright-data/Tools/Fetch";
 import { detectMarkdown, robotsAllows } from "../skills/bright-data/Tools/MarkdownPreCheck";
 
 const skill = resolve(import.meta.dir, "..", "skills", "bright-data");
@@ -77,6 +77,31 @@ describe("bright-data fetch ladder", () => {
     expect((await cli(["file:///etc/passwd"], { tiers, robots: allow })).code).toBe(2);
   });
 
+  test("--max keeps the tiers at or below it, so a crawl never reaches Tier 3", async () => {
+    const calls: string[] = [];
+    const tiers = [stub("precheck", { kind: "failed", error: "x" }, calls), stub(1, { kind: "failed", error: "x" }, calls), stub(2, { kind: "failed", error: "x" }, calls), stub(3, { kind: "content", markdown: page }, calls)];
+    const result = await cli(["https://example.com/", "--max", "2"], { tiers, robots: allow });
+    expect(result.code).toBe(1);
+    expect(calls).toEqual(["precheck", "1", "2"]);
+    expect((await cli(["https://example.com/", "--from", "3", "--max", "2"], { tiers, robots: allow })).code).toBe(2);
+  });
+
+  test("Tier 1 reads the pre-check's response instead of fetching the page again", async () => {
+    let pageHits = 0;
+    const html = "<html><body><main><h1>Docs</h1>" + "<p>Real page text that is long enough to count.</p>".repeat(4) + "</main></body></html>";
+    const server = Bun.serve({ port: 0, fetch: () => { pageHits++; return new Response(html, { headers: { "content-type": "text/html" } }); } });
+    try {
+      const url = `http://localhost:${server.port}/docs`;
+      const result = await runLadder(url, requestTiers(), allow);
+      expect(result.status).toBe("ok");
+      expect(result.status === "ok" && result.tier).toBe(1);
+      expect(result.status === "ok" && result.markdown).toContain("# Docs");
+      expect(pageHits).toBe(1);
+    } finally {
+      server.stop(true);
+    }
+  });
+
   test("--json reports the status, the tier and every error", async () => {
     const calls: string[] = [];
     const tiers = [stub(1, { kind: "failed", error: "HTTP 502" }, calls), stub(2, { kind: "content", markdown: page }, calls)];
@@ -100,6 +125,15 @@ describe("bright-data response reading", () => {
     expect(md).toContain("bun add x");
     expect(md).not.toContain("var x=1");
     expect(md).not.toContain("menu");
+  });
+
+  test("entities are decoded once", () => {
+    expect(htmlToMarkdown("<body><h2>a &amp;lt; b</h2><p>x &amp;amp; y</p></body>")).toBe("## a &lt; b\n\nx &amp; y");
+  });
+
+  test("a reCAPTCHA script on a short 2xx page is not read as a refusal", () => {
+    const body = "<html><head><script src=\"https://www.google.com/recaptcha/api.js\"></script></head><body><main><h1>Contact</h1><p>Write to us with the form below and we answer within a day or two. The form asks for your name, your mail address and your question.</p></main></body></html>";
+    expect(classifyResponse({ status: 200, finalUrl: "https://x.test/contact", body, refuseOn: [] }).kind).toBe("content");
   });
 
   test("a challenge page is a refusal, an empty shell escalates, a real page is content", () => {

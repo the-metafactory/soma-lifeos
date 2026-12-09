@@ -52,7 +52,7 @@ The confirmations under Anti-criteria are the gate; quote these costs when askin
 
 ### Light Crawl (Agent-Driven)
 
-Every page goes through `bun Tools/Fetch.ts "<url>"` (robots.txt check first, then cheapest tier first), with iterative link discovery. Exit 3 marks the page refused; it is listed, not retried. Pages that fail Tiers 1-3 are held and fetched together through MCP `scrape_batch` (up to 10 URLs per call), so the paid tier runs only for the pages that need it.
+Every page goes through `bun Tools/Fetch.ts "<url>"` (robots.txt check first, then cheapest tier first), with iterative link discovery. Discovered links run with `--max 2`, so no link taken from page content opens in the user's signed-in browser. Exit 3 marks the page refused; it is listed, not retried. Pages that fail Tiers 1-3 are held and fetched together through MCP `scrape_batch` (up to 10 URLs per call), so the paid tier runs only for the pages that need it.
 
 ### Light Crawl: seed page
 
@@ -62,7 +62,7 @@ Deduplicate URLs by normalizing trailing slashes and query params.
 
 ### Light Crawl: batch loop
 
-Fetch queued pages with `Tools/Fetch.ts`, then send the pages that exit 1 to `mcp__Brightdata__scrape_as_markdown` or `scrape_batch` in batches of up to 10, adding each fetched page's new internal links to the queue. Without the MCP server, those pages are logged as failed and the crawl continues.
+Fetch queued pages with `bun Tools/Fetch.ts "<url>" --max 2`, then send the pages that exit 1 to `mcp__Brightdata__scrape_as_markdown` or `scrape_batch` in batches of up to 10, adding each fetched page's new internal links to the queue. Without the MCP server, those pages are logged as failed and the crawl continues.
 
 **Limits:** the starting URL is depth 0 and each link hop adds one; default max depth 3 (override with user preference). Default page limit 20, the most a Light Crawl may reach without confirmation; the user can ask for more ("crawl up to 40 pages"), which needs their confirmation under Anti-criteria and stops at the 50-page cap.
 

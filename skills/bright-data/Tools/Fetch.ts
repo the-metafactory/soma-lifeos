@@ -2,7 +2,7 @@
 /**
  * Fetch: one URL as markdown through the free tiers of the bright-data ladder.
  *
- *   bun skills/bright-data/Tools/Fetch.ts <url> [--from 1|2|3] [--json]
+ *   bun skills/bright-data/Tools/Fetch.ts <url> [--from 1|2|3] [--max 1|2|3] [--json]
  *
  * Order: robots.txt, the Cloudflare markdown pre-check, Tier 1 (plain request),
  * Tier 2 (declared headers), Tier 3 (Interceptor, real Chrome). The first tier
@@ -11,9 +11,10 @@
  *
  * Exit codes: 0 content on stdout, first line the tier label; 1 every tier
  * failed, each tier's error on stderr; 2 usage error; 3 the site refused
- * (robots.txt, a block page, a CAPTCHA or a login wall), so the retrieval ends.
+ * (robots.txt disallows the URL or cannot be read, a block page, a CAPTCHA or a
+ * login wall), so the retrieval ends.
  */
-import { ROBOTS_AGENT, detectMarkdown, robotsAllows, tierLabel, type TierSource } from "./MarkdownPreCheck";
+import { ROBOTS_AGENT, detectMarkdown, robotsVerdict, tierLabel, type RobotsVerdict, type TierSource } from "./MarkdownPreCheck";
 
 export type Outcome =
   | { kind: "content"; markdown: string }
@@ -27,7 +28,7 @@ export interface Tier {
 }
 
 export interface TierError {
-  tier: TierSource | "robots";
+  tier: TierSource;
   name: string;
   error: string;
 }
@@ -36,11 +37,6 @@ export type LadderResult =
   | { status: "ok"; tier: TierSource; label: string; markdown: string; errors: TierError[] }
   | { status: "refused"; at: TierSource | "robots"; reason: string; errors: TierError[] }
   | { status: "failed"; errors: TierError[] };
-
-export type RobotsVerdict =
-  | { allowed: true }
-  | { allowed: false; reason: string }
-  | { unreachable: true; error: string };
 
 export type RobotsCheck = (url: string) => Promise<RobotsVerdict>;
 
@@ -69,7 +65,6 @@ const LOGIN_PATH = /\/(?:login|log-in|signin|sign-in|sso|auth)(?:[/?#.]|$)/i;
 /** Walks the tiers in order and stops at the first content or refusal. */
 export async function runLadder(url: string, tiers: Tier[], robots: RobotsCheck): Promise<LadderResult> {
   const verdict = await robots(url);
-  if ("unreachable" in verdict) return { status: "failed", errors: [{ tier: "robots", name: "robots.txt", error: verdict.error }] };
   if (!verdict.allowed) return { status: "refused", at: "robots", reason: verdict.reason, errors: [] };
   const errors: TierError[] = [];
   for (const tier of tiers) {
@@ -115,8 +110,12 @@ function decodeEntities(text: string): string {
   });
 }
 
+function tagText(html: string): string {
+  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+
 function stripTags(html: string): string {
-  return decodeEntities(html.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+  return decodeEntities(tagText(html));
 }
 
 const FENCE = "```";
@@ -137,14 +136,14 @@ export function htmlToMarkdown(html: string): string {
     return SLOT + (blocks.length - 1) + SLOT;
   });
   const md = body
-    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_m, level: string, inner: string) => "\n\n" + "#".repeat(Number(level)) + " " + stripTags(inner) + "\n\n")
+    .replace(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi, (_m, level: string, inner: string) => "\n\n" + "#".repeat(Number(level)) + " " + tagText(inner) + "\n\n")
     .replace(/<a\b[^>]*?href\s*=\s*["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (_m, href: string, inner: string) => {
-      const text = stripTags(inner);
-      return text ? "[" + text + "](" + decodeEntities(href) + ")" : "";
+      const text = tagText(inner);
+      return text ? "[" + text + "](" + href + ")" : "";
     })
-    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner: string) => "**" + stripTags(inner) + "**")
-    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner: string) => "*" + stripTags(inner) + "*")
-    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_m, inner: string) => "`" + stripTags(inner) + "`")
+    .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner: string) => "**" + tagText(inner) + "**")
+    .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_m, _t, inner: string) => "*" + tagText(inner) + "*")
+    .replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_m, inner: string) => "`" + tagText(inner) + "`")
     .replace(/<li\b[^>]*>/gi, "\n- ")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/?(p|div|section|ul|ol|table|tr|blockquote|header|footer|nav|aside|form|figure|dl|dt|dd)\b[^>]*>/gi, "\n\n")
@@ -178,7 +177,7 @@ export function classifyResponse(input: { status: number; finalUrl: string; body
   const markdown = htmlToMarkdown(input.body);
   const visible = visibleChars(markdown);
   const short = visible < SHORT_PAGE_CHARS;
-  const challenge = short || input.status >= 400 ? challengeIn(input.body) : null;
+  const challenge = input.status >= 400 ? challengeIn(input.body) : short ? challengeIn(markdown) : null;
   if (challenge) return { kind: "refused", reason: "HTTP " + input.status + ": bot challenge or block page (" + challenge + ")" };
   if (input.status === 401) return { kind: "refused", reason: "HTTP 401: login required" };
   const path = safePath(input.finalUrl);
@@ -198,44 +197,60 @@ function safePath(url: string): string | null {
   }
 }
 
-async function httpGet(url: string, headers: Record<string, string>): Promise<{ status: number; finalUrl: string; body: string; headers: Headers }> {
+async function httpGet(url: string, headers: Record<string, string>): Promise<HttpResponse> {
   const res = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
   return { status: res.status, finalUrl: res.url || url, body: await res.text(), headers: res.headers };
 }
 
-export const precheckTier: Tier = {
-  id: "precheck",
-  name: "pre-check (Accept: text/markdown)",
-  async run(url) {
-    const res = await httpGet(url, { "User-Agent": USER_AGENT, Accept: "text/markdown" });
-    const result = detectMarkdown({ headers: res.headers, body: res.body, status: res.status });
-    if (!result.markdown) return { kind: "failed", error: "no markdown signal (HTTP " + res.status + ")" };
-    const tokens = result.tokens === null ? "" : "x-markdown-tokens: " + result.tokens + "\n\n";
-    return { kind: "content", markdown: tokens + res.body.trim() };
-  },
-};
+interface HttpResponse {
+  status: number;
+  finalUrl: string;
+  body: string;
+  headers: Headers;
+}
 
-export const tier1: Tier = {
-  id: 1,
-  name: "Tier 1 (plain request)",
-  async run(url) {
-    const res = await httpGet(url, { "User-Agent": USER_AGENT });
-    return classifyResponse({ status: res.status, finalUrl: res.finalUrl, body: res.body, refuseOn: [407, 451] });
-  },
-};
-
-export const tier2: Tier = {
-  id: 2,
-  name: "Tier 2 (declared headers)",
-  async run(url) {
-    const res = await httpGet(url, {
-      "User-Agent": USER_AGENT,
-      Accept: "text/markdown, text/html;q=0.9, application/xhtml+xml;q=0.8, */*;q=0.7",
-      "Accept-Language": "en-US,en;q=0.9",
-    });
-    return classifyResponse({ status: res.status, finalUrl: res.finalUrl, body: res.body, refuseOn: [403, 407, 429, 451] });
-  },
-};
+/**
+ * The request tiers of one run. The pre-check keeps its 2xx response so Tier 1
+ * reads that body instead of fetching the page a second time.
+ */
+export function requestTiers(): Tier[] {
+  const precheckResponses = new Map<string, HttpResponse>();
+  const precheck: Tier = {
+    id: "precheck",
+    name: "pre-check (Accept: text/markdown)",
+    async run(url) {
+      const res = await httpGet(url, { "User-Agent": USER_AGENT, Accept: "text/markdown" });
+      const result = detectMarkdown({ headers: res.headers, body: res.body, status: res.status });
+      if (!result.markdown) {
+        if (res.status >= 200 && res.status <= 299) precheckResponses.set(url, res);
+        return { kind: "failed", error: "no markdown signal (HTTP " + res.status + ")" };
+      }
+      const tokens = result.tokens === null ? "" : "x-markdown-tokens: " + result.tokens + "\n\n";
+      return { kind: "content", markdown: tokens + res.body.trim() };
+    },
+  };
+  const plain: Tier = {
+    id: 1,
+    name: "Tier 1 (plain request)",
+    async run(url) {
+      const res = precheckResponses.get(url) ?? (await httpGet(url, { "User-Agent": USER_AGENT }));
+      return classifyResponse({ status: res.status, finalUrl: res.finalUrl, body: res.body, refuseOn: [407, 451] });
+    },
+  };
+  const declared: Tier = {
+    id: 2,
+    name: "Tier 2 (declared headers)",
+    async run(url) {
+      const res = await httpGet(url, {
+        "User-Agent": USER_AGENT,
+        Accept: "text/markdown, text/html;q=0.9, application/xhtml+xml;q=0.8, */*;q=0.7",
+        "Accept-Language": "en-US,en;q=0.9",
+      });
+      return classifyResponse({ status: res.status, finalUrl: res.finalUrl, body: res.body, refuseOn: [403, 407, 429, 451] });
+    },
+  };
+  return [precheck, plain, declared];
+}
 
 async function closeTab(tabId: number): Promise<void> {
   const proc = Bun.spawn(["interceptor", "tab", "close", String(tabId)], { stdout: "ignore", stderr: "ignore", timeout: 10_000 });
@@ -271,26 +286,11 @@ export const tier3: Tier = {
   },
 };
 
-export const freeTiers: Tier[] = [precheckTier, tier1, tier2, tier3];
+export function freeTiers(): Tier[] {
+  return [...requestTiers(), tier3];
+}
 
-export const robotsCheck: RobotsCheck = async url => {
-  const target = new URL(url);
-  let res: Response;
-  try {
-    res = await fetch(new URL("/robots.txt", target.origin), {
-      headers: { "User-Agent": USER_AGENT },
-      redirect: "follow",
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    });
-  } catch (error) {
-    return { unreachable: true, error: "host unreachable: " + (error instanceof Error ? error.message : String(error)) };
-  }
-  if (res.status >= 500) return { allowed: false, reason: "robots.txt unreachable (HTTP " + res.status + "): treated as disallow" };
-  const txt = res.ok ? await res.text() : "";
-  return robotsAllows(txt, target.pathname + target.search)
-    ? { allowed: true }
-    : { allowed: false, reason: "robots.txt disallows " + url + " for " + ROBOTS_AGENT };
-};
+export const robotsCheck: RobotsCheck = robotsVerdict;
 
 export interface CliDeps {
   tiers: Tier[];
@@ -303,7 +303,7 @@ export interface CliResult {
   stderr: string;
 }
 
-const USAGE = "usage: Fetch.ts <url> [--from 1|2|3] [--json]";
+const USAGE = "usage: Fetch.ts <url> [--from 1|2|3] [--max 1|2|3] [--json]";
 
 function httpUrl(raw: string): boolean {
   try {
@@ -315,10 +315,11 @@ function httpUrl(raw: string): boolean {
   }
 }
 
-export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers, robots: robotsCheck }): Promise<CliResult> {
+export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers(), robots: robotsCheck }): Promise<CliResult> {
   const json = argv.includes("--json");
   const fromAt = argv.indexOf("--from");
-  const positional = argv.filter((arg, i) => !arg.startsWith("--") && !(fromAt >= 0 && i === fromAt + 1));
+  const maxAt = argv.indexOf("--max");
+  const positional = argv.filter((arg, i) => !arg.startsWith("--") && !(fromAt >= 0 && i === fromAt + 1) && !(maxAt >= 0 && i === maxAt + 1));
   const url = positional[0];
   if (!url || positional.length > 1) return { code: 2, stdout: "", stderr: USAGE };
   if (!httpUrl(url)) return { code: 2, stdout: "", stderr: "not an http(s) URL: " + url + "\n" + USAGE };
@@ -328,6 +329,12 @@ export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers, ro
     if (![1, 2, 3].includes(from)) return { code: 2, stdout: "", stderr: "--from takes 1, 2 or 3 (Tier 4 is the MCP call)\n" + USAGE };
     tiers = tiers.filter(tier => typeof tier.id === "number" && tier.id >= from);
   }
+  if (maxAt >= 0) {
+    const max = Number(argv[maxAt + 1]);
+    if (![1, 2, 3].includes(max)) return { code: 2, stdout: "", stderr: "--max takes 1, 2 or 3\n" + USAGE };
+    tiers = tiers.filter(tier => tier.id === "precheck" || (typeof tier.id === "number" && tier.id <= max));
+  }
+  if (tiers.length === 0) return { code: 2, stdout: "", stderr: "--from and --max leave no tier to run\n" + USAGE };
 
   const result = await runLadder(url, tiers, deps.robots);
   const code = result.status === "ok" ? 0 : result.status === "refused" ? 3 : 1;
@@ -338,8 +345,7 @@ export async function cli(argv: string[], deps: CliDeps = { tiers: freeTiers, ro
     const where = result.at === "robots" ? "robots.txt" : result.at === "precheck" ? "the pre-check" : "Tier " + result.at;
     return { code, stdout: "", stderr: [...errorLines, "refused at " + where + ": " + result.reason + ". The retrieval ends; report it with the URL."].join("\n") };
   }
-  const tierRan = result.errors.some(e => e.tier !== "robots");
-  return { code, stdout: "", stderr: ["every free tier failed for " + url + ":", ...errorLines, ...(tierRan ? [TIER4_NOTE] : [])].join("\n") };
+  return { code, stdout: "", stderr: ["every free tier failed for " + url + ":", ...errorLines, TIER4_NOTE].join("\n") };
 }
 
 if (import.meta.main) {
