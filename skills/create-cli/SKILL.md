@@ -1,6 +1,6 @@
 ---
 name: create-cli
-description: "Production TypeScript CLIs from 3-tier templates: zero-dep Bun, Commander.js, or oclif. Use to create a CLI, wrap an API as a command-line tool, add a command or upgrade a CLI's tier."
+description: "Production TypeScript CLIs from 3-tier templates: zero-dep Bun, Commander.js, or oclif. Use to create or build a CLI, wrap an API as a command-line tool, add a command or upgrade a CLI's tier."
 effort: medium
 ---
 # CreateCLI

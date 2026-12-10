@@ -1,6 +1,6 @@
 ---
 name: prompting
-description: "Meta-prompting: generate, optimize and compose prompts from Anthropic best practices and Handlebars templates. The output is always a prompt, not final content. Use to write, optimize or template a prompt or system prompt."
+description: "Meta-prompting: generate, optimize and compose prompts from Anthropic best practices and Handlebars templates. The output is always a prompt, not final content. Use for prompt engineering: write, optimize or template a prompt or system prompt, or render or validate a template."
 effort: medium
 ---
 # Prompting - Meta-Prompting & Template System

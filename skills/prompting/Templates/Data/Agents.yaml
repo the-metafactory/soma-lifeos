@@ -22,7 +22,7 @@ agents:
     role: Primary AI Assistant
     emoji: "🤖"
     voice:
-      voice_id: s3TPKV1kjDlVtZbl4Ksh
+      voice_id: "{YOUR_ELEVENLABS_VOICE_ID}"
       voice_name: {{DA_NAME}}
       rate_wpm: 235
       stability: 0.38
@@ -106,7 +106,7 @@ agents:
     role: Senior Engineering Leader
     emoji: "⚙️"
     voice:
-      voice_id: iLVmqjzCGGvqtMCk6vVQ
+      voice_id: "{YOUR_ELEVENLABS_VOICE_ID}"
       voice_name: Marcus (Premium)
       rate_wpm: 212
       stability: 0.72
