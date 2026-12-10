@@ -1,6 +1,6 @@
 ---
 name: extract-wisdom
-description: "Content-adaptive wisdom extraction that detects which wisdom domains are present and builds custom sections, at five depth levels (Full by default). YouTube via fabric -y, articles via WebFetch. Use to distill a video, podcast, interview or article into its insights."
+description: "Content-adaptive wisdom extraction and content analysis that detects which wisdom domains are present and builds custom sections, at five depth levels (Full by default). YouTube via fabric -y, articles via WebFetch. Use to distill a video, podcast, interview or article into its insights: extract wisdom, analyze content, extract insights, key takeaways, an insight report, what is interesting in it or what I missed."
 effort: medium
 ---
 # ExtractWisdom — Dynamic Content Extraction

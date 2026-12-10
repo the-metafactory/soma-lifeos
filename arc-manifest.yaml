@@ -52,8 +52,6 @@ artifacts:
     description: Research topics at selectable depths and extract cited knowledge from web and media sources.
   - path: skills/extract-wisdom
     description: Extract structured wisdom and actionable insights from articles, videos, podcasts, and interviews.
-  - path: skills/content-analysis
-    description: Route content analysis and wisdom extraction for articles, videos, and podcasts.
   - path: skills/interview
     description: Conduct phased interviews to review and fill personal context, preferences, and goals.
   - path: skills/private-investigator
