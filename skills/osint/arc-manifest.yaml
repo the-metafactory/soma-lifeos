@@ -6,7 +6,7 @@ name: osint
 version: 0.1.0
 type: skill
 tier: custom
-description: "Research people, companies, domains, and threat actors through public sources."
+description: "Research people, companies, domains, and threat actors through public sources, and find and verify people ethically."
 license: MIT
 author:
   name: The MetaFactory

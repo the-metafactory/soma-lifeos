@@ -1,7 +1,7 @@
 ---
 name: osint
 effort: high
-description: "Open-source intelligence on people, companies, domains and threat actors using public records and social media. Use for due diligence, background checks, people or entity lookups, identity verification or threat intel. NOT FOR code or design investigation, debugging, repository questions or architecture analysis; use the investigation playbook card for read-only how/why questions and comparisons."
+description: "Open-source intelligence on people, companies, domains and threat actors using public records and social media. Use to find or reconnect with a person, to identify who is behind a phone number, email, username or image, or for due diligence, background checks, entity lookups, identity verification or threat intel. NOT FOR code or design investigation, debugging, repository questions or architecture analysis; use the investigation playbook card for read-only how/why questions and comparisons."
 ---
 
 # OSINT and People Search
@@ -13,4 +13,4 @@ Public-source intelligence and ethical people-finding workflows.
 | Request Pattern | Route To |
 |---|---|
 | OSINT, due diligence, company intel, background check, entity intel, threat intel | `OSINT/SKILL.md` |
-| Find person, locate, people search, reconnect, public records, reverse lookup | `PrivateInvestigator/SKILL.md` |
+| Find or reconnect with a person, locate, people search, skip trace, public records, reverse lookup of a phone number, email, username or image, verify identity | `PrivateInvestigator/SKILL.md` |
