@@ -172,13 +172,9 @@ White #FFFFFF — Clean background
 
 ### Step 1: Run Story Explanation on Content (MANDATORY)
 
-**🎯 CRITICAL: You MUST use /cse (Create Story Explanation) with 24-item length.**
+**🎯 CRITICAL: Write a 24-item story explanation of the content (or URL) yourself: 24 numbered lines that follow its narrative arc.**
 
 This extracts the full narrative arc and identifies the STRUCTURE that needs to be diagrammed.
-
-```bash
-/cse [content or URL]
-```
 
 The 24-item output reveals:
 - Process flows and sequences
@@ -187,7 +183,7 @@ The 24-item output reveals:
 - Entity relationships and interactions
 - Temporal ordering and dependencies
 
-**Do NOT skip this step. Do NOT manually derive diagram structure without running /cse first.**
+**Do NOT skip this step. Do NOT manually derive diagram structure without the 24-item story explanation first.**
 
 **Output from CSE Analysis:**
 ```
@@ -877,7 +873,7 @@ open /path/to/mermaid-diagram.png
 
 ### Process Summary
 ```
-1. Run /cse (24-item story explanation) ← MANDATORY
+1. Write the 24-item story explanation ← MANDATORY
 2. Determine diagram type (flowchart, sequence, state, etc.)
 3. Extract structure from CSE (nodes, edges, flows)
 4. Design Excalidraw layout (wobbly, sketchy, whiteboard)
@@ -896,6 +892,6 @@ open /path/to/mermaid-diagram.png
 
 ---
 
-**The workflow: /cse → Diagram Type → Structure → Excalidraw Design → Prompt → Generate → Validate → Complete**
+**The workflow: CSE → Diagram Type → Structure → Excalidraw Design → Prompt → Generate → Validate → Complete**
 
 **The synthesis: Mermaid structure + Excalidraw aesthetic + UL editorial style = Technical diagrams that feel like smart sketches on a whiteboard.**

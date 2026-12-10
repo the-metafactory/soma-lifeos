@@ -29,19 +29,17 @@ These override default behavior. If the directory does not exist, proceed with s
 ⚠️  in this skill's Workflows/ directory.                          ⚠️
 ⚠️  NEVER call Tools/Generate.ts with a hand-written prompt        ⚠️
 ⚠️  outside the workflow template — the workflows encode the       ⚠️
-⚠️  quality standards (TECHNIQUE, palette, composition rules,      ⚠️
-⚠️  problem-type metaphor, CSE-24 narrative arc) that the models   ⚠️
-⚠️  consistently fail to honor without them.                       ⚠️
+⚠️  quality standards (TECHNIQUE, palette, composition rules)      ⚠️
+⚠️  that the models consistently fail to honor without them.       ⚠️
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-**Freeform-prompting Generate.ts directly is FORBIDDEN.** It is the documented root cause of every "looks like shit" rejection in the rating history. The Essay / Frameworks / Maps / Comics / etc. workflows exist because the bare model defaults to illustrative-school cartoons; the workflow templates discipline it back to the editorial Lebbeus Woods / Paul Rudolph / charcoal-architectural register the principal actually wants.
+**Freeform-prompting Generate.ts directly is FORBIDDEN.** It is the documented root cause of every "looks like shit" rejection in the rating history. The Frameworks / Maps / Comics / etc. workflows exist because the bare model defaults to illustrative-school cartoons; the workflow templates discipline it back to the editorial Lebbeus Woods / Paul Rudolph / charcoal-architectural register the principal actually wants.
 
 **Routing rules — pick a workflow FIRST, before writing any prompt:**
 
 | Request shape | Required workflow |
 |---------------|-------------------|
-| Blog header / editorial essay illustration | **`Workflows/Essay.md`** — Steps 1–8 in order, no skipping |
 | Mermaid diagram | `Workflows/Mermaid.md` |
 | Technical / architecture diagram | `Workflows/TechnicalDiagrams.md` |
 | Framework / 2x2 / matrix | `Workflows/Frameworks.md` |
@@ -110,7 +108,6 @@ Route to the appropriate workflow based on the request.
   - Remove background from image → `Workflows/RemoveBackground.md`
   - brand-logo wallpaper with logo integration → `Workflows/LogoWallpaper.md`
   - YouTube thumbnail checklist → `Workflows/YouTubeThumbnailChecklist.md`
-  - Blog header or editorial illustration → `Workflows/Essay.md`
   - D3.js interactive chart or dashboard → `Workflows/D3Dashboards.md`
   - Visualization or unsure which format → `Workflows/Visualize.md`
   - Mermaid flowchart or sequence diagram → `Workflows/Mermaid.md`
@@ -224,17 +221,7 @@ bun run ${CLAUDE_SKILL_DIR}/Tools/Generate.ts \
 
 ## Examples
 
-**Example 1: Blog header image**
-```
-User: "create a header for my AI agents post"
-→ Invokes ESSAY workflow
-→ Generates charcoal sketch prompt
-→ Creates image with architectural aesthetic
-→ Saves to ~/Downloads/ for preview
-→ After approval, copies to public/images/
-```
-
-**Example 2: Technical architecture diagram**
+**Example 1: Technical architecture diagram**
 ```
 User: "make a diagram showing the SPQA pattern"
 → Invokes TECHNICALDIAGRAMS workflow
@@ -242,7 +229,7 @@ User: "make a diagram showing the SPQA pattern"
 → Outputs PNG with consistent styling
 ```
 
-**Example 3: Comparison visualization**
+**Example 2: Comparison visualization**
 ```
 User: "visualize humans vs AI decision-making"
 → Invokes COMPARISONS workflow
@@ -250,7 +237,7 @@ User: "visualize humans vs AI decision-making"
 → Charcoal sketch with labeled elements
 ```
 
-**Example 4: PAI pack icon**
+**Example 3: PAI pack icon**
 ```
 User: "create icon for the skill system pack"
 → Invokes CREATEPAIPACKICON workflow

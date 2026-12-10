@@ -6,7 +6,6 @@
 - `research` - Gather context, find precedents
 
 **Use DURING red-team:**
-- `storyexplanation` - Decomposition methodology
 - Custom Agents (via optional agents skill) - Parallel assault
 
 **Use AFTER red-team:**
