@@ -1,6 +1,6 @@
 ---
 name: browser
-description: "Headless browser automation via agent-browser: Rust CLI daemon with persistent per-site auth profiles for fast, scriptable, parallel browser work. Use for batch screenshots or scraping, dev-server tests, parallel sessions, data extraction or story review. NOT FOR deploy verification or real-Chrome UI confirmation (use interceptor), simple single-URL fetches (use WebFetch), or CAPTCHA/bot-bypass (use bright-data or interceptor)."
+description: "Headless browser automation via agent-browser: Rust CLI daemon with persistent per-site auth profiles for fast, scriptable, parallel browser work. Use for batch screenshots or scraping, browsing a website, web automation, dev-server tests, debugging a web page or troubleshooting a frontend (console errors, failed requests), verifying a UI change on a dev server, parallel sessions, data extraction, or reviewing and running stories. NOT FOR deploy verification or real-Chrome UI confirmation (use interceptor), simple single-URL fetches (use WebFetch), or CAPTCHA/bot-bypass (use bright-data or interceptor)."
 version: 10.0.0
 effort: medium
 ---
@@ -98,6 +98,23 @@ agent-browser --device "iPhone 15" open https://example.com
 agent-browser --session-name myapp open https://example.com
 ```
 
+### Debugging a Page
+
+Console messages, page errors and network requests are captured from the moment a page opens.
+
+```bash
+agent-browser open http://localhost:3000/users
+agent-browser screenshot /tmp/users.png          # look at it
+agent-browser errors                             # page errors and uncaught exceptions
+agent-browser console                            # all console messages (--json for structured output)
+agent-browser network requests --status 4xx      # failed requests; repeat with 5xx
+agent-browser network requests                   # all requests (--filter, --type, --method)
+```
+
+Other commands include `select`, `press`, `hover`, `drag`, `upload`, `get` and `wait`; `agent-browser --help` lists them all.
+
+When the principal asks to see the page, rerun the step with `--headed` or open the URL in their own browser with `open <url>`.
+
 ### agent-browser Rules
 
 - **Daemon model** — first command starts daemon, subsequent commands connect instantly.
@@ -130,6 +147,12 @@ Agent 2: agent-browser --session scrape2 open https://site-b.com
 **Fallback:** If agent-browser fails or the site has bot detection, use the **interceptor** skill instead.
 
 **Legacy built-in agents — DEPRECATED, do not invoke.** BrowserAgent and UIReviewer are Claude Code built-ins whose internals cannot be modified; they run browser automation that PAI no longer uses. Route all browser work through the **interceptor** skill (verification, authenticated flows) or **agent-browser** (headless scraping).
+
+---
+
+## Guards
+
+- Do not claim a web change works until you have looked at the rendered page (a screenshot or snapshot) and its diagnostics (`errors`, `console`, failed `network requests`). A page with errors or failed requests is not verified.
 
 ---
 

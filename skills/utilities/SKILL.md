@@ -18,5 +18,4 @@ Unified skill for developer utility and tooling workflows.
 | Clean audio, edit audio, remove filler words, clean podcast, remove ums, cut dead air, polish audio, transcribe, analyze audio, audio pipeline | `AudioEditor/SKILL.md` |
 | Fabric, fabric pattern, run fabric, update patterns, sync fabric, summarize, threat model pattern | `Fabric/SKILL.md` |
 | Cloudflare, worker, deploy, Pages, MCP server, wrangler, DNS, KV, R2, D1, Vectorize | `Cloudflare/SKILL.md` |
-| Browser, screenshot, debug web, verify UI, troubleshoot frontend, automate browser, browse website, review stories, run stories, web automation | `Browser/SKILL.md` |
 | Aphorism, quote, saying, find quote, research thinker, newsletter quotes, add aphorism, search aphorisms | `Aphorisms/SKILL.md` |
