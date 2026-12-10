@@ -113,7 +113,7 @@ agent-browser network requests                   # all requests (--filter, --typ
 
 Other commands include `select`, `press`, `hover`, `drag`, `upload`, `get` and `wait`; `agent-browser --help` lists them all.
 
-When the principal asks to see the page, rerun the step with `--headed` or open the URL in their own browser with `open <url>`.
+When the principal asks to see the page, rerun the step with `--headed` or open the URL in their own browser with the system `open <url>` (macOS), not `agent-browser open`.
 
 ### agent-browser Rules
 
@@ -152,7 +152,7 @@ Agent 2: agent-browser --session scrape2 open https://site-b.com
 
 ## Guards
 
-- Do not claim a web change works until you have looked at the rendered page (a screenshot or snapshot) and its diagnostics (`errors`, `console`, failed `network requests`). A page with errors or failed requests is not verified.
+- Do not claim a web change works until you have looked at a screenshot of the rendered page and its diagnostics (`errors`, `console`, failed `network requests`). A page with errors or failed requests is not verified.
 
 ---
 
