@@ -139,7 +139,6 @@ bun ~/.claude/PAI/TOOLS/RemoveBg.ts diagram-*.png
 ## Related Workflows
 
 - `Workflows/CreatePAIPackIcon.md` — uses `--remove-bg` flag in Generate.ts (now backed by local rembg)
-- `Workflows/Essay.md` — `--thumbnail` flag in Generate.ts implicitly removes background via local rembg
 
 ---
 

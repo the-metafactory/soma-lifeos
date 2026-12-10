@@ -175,7 +175,7 @@ All the art components, labels, and such should mostly look hand-drawn, similar 
 
 # Execution
 
-1. Run /cse 24 on the input content
+1. Write a 24-item story explanation of the input content: 24 numbered lines that follow its narrative arc
 2. Think deeply about how to construct that into a technical diagram
 3. Create the composition in your mind that will perfectly render that
 4. Create a PROMPT that will render that composition perfectly

@@ -13,7 +13,7 @@ Military-grade adversarial analysis using parallel agent deployment. Breaks argu
 ## The Five Phases
 
 ### PHASE 1: DECOMPOSITION
-Break the argument into 24 atomic claims using storyexplanation methodology.
+Break the argument into 24 atomic claims.
 
 ### PHASE 2: PARALLEL ANALYSIS
 Launch 32 specialized agents (8 each: engineers, architects, pentesters, interns) with unique personalities to examine BOTH strengths AND weaknesses from their perspective.
@@ -53,7 +53,7 @@ Read the content and identify:
 - The logical chain (A → B → C → conclusion)
 
 ### Step 1.2: Break Into 24 Atomic Pieces
-Using storyexplanation methodology, decompose the argument into exactly 24 discrete claims:
+Decompose the argument into exactly 24 discrete claims:
 
 ```
 CLAIM 1: [First atomic claim from the argument]
@@ -450,7 +450,6 @@ The 8-point sequence should:
 **Pairs well with:**
 - `first-principles/Deconstruct` - breaks argument into fundamental parts (Phase 1)
 - `first-principles/Challenge` - classifies constraints as HARD/SOFT/ASSUMPTION (Phase 5)
-- `storyexplanation` skill for initial decomposition
 - `extractalpha` for finding highest-signal critiques
 - `research` skill for finding counterexamples and precedents
 

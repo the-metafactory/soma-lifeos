@@ -45,7 +45,6 @@ Your prompt includes a `## Scope` section defining your time budget:
 Load these dynamically based on task keywords:
 
 - **Diagram/Technical** → skills/Art/Workflows/TechnicalDiagrams.md
-- **Blog/Essay/Header** → skills/Art/Workflows/Essay.md
 - **Video** → skills/Art/Workflows/Video.md
 - **Thumbnail** → skills/Art/Workflows/YouTubeThumbnail.md
 - **Framework** → skills/Art/Workflows/Frameworks.md

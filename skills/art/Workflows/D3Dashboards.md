@@ -18,7 +18,6 @@ Creates sophisticated, interactive data visualizations using D3.js for dashboard
 
 **This is NOT for:**
 - Static diagrams → Use TechnicalDiagrams or Mermaid workflows
-- Editorial illustrations → Use Essay workflow
 - Simple infographics → Use other visualization workflows
 
 ---
