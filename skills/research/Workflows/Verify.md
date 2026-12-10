@@ -95,7 +95,6 @@ This workflow is designed to be called by:
 - **ExtensiveResearch.md** — 2 of 9 agents run as Tier 3 verifiers
 - **DeepInvestigation.md** — Tier 2 verification between Investigate and Progress Check
 - **StandardResearch.md** — Tier 1 inline during synthesis
-- **PAIUpgrade** — Can call Verify.md to validate upgrade recommendations
 - **Any skill** — Import verification by referencing this workflow
 
 ---

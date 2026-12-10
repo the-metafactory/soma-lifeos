@@ -25,13 +25,11 @@ capabilities:
   # Fixed service hosts; workflows also use URLs and targets chosen by the principal.
   network:
     - host: api.anthropic.com
-      reason: Read Anthropic API and model information.
+      reason: Send audio transcripts to Claude for edit analysis.
     - host: api.cleanvoice.ai
       reason: Submit audio cleanup jobs and retrieve results.
     - host: api.cloudflare.com
       reason: Manage Cloudflare resources.
-    - host: api.github.com
-      reason: Inspect upstream repositories and releases.
     - host: generativelanguage.googleapis.com
       reason: Run supported Gemini parsing workflows.
     - host: localhost
@@ -41,6 +39,5 @@ capabilities:
   secrets:
     - ANTHROPIC_API_KEY
     - CLEANVOICE_API_KEY
-    - GITHUB_TOKEN
     - CLOUDFLARE_API_TOKEN
     - GEMINI_API_KEY
