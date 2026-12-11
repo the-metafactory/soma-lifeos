@@ -34,6 +34,8 @@ artifacts:
     description: "Classify and import external content into the PAI taxonomy with provenance."
   - path: skills/security
     description: "Route reconnaissance, web assessments, prompt injection testing, and security intelligence."
+  - path: skills/cloudflare
+    description: Deploy, verify or troubleshoot Cloudflare Workers and Pages sites.
   - path: skills/utilities
     description: "Route document processing, parsing, audio editing, Fabric patterns, and developer tools."
   - path: skills/security-updates

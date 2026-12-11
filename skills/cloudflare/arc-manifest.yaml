@@ -1,0 +1,28 @@
+schema: arc/v1
+name: cloudflare
+version: 0.1.0
+type: skill
+tier: custom
+description: Deploy, verify or troubleshoot Cloudflare Workers and Pages sites.
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+depends_on:
+  tools:
+    - name: bun
+    - name: wrangler
+capabilities:
+  filesystem:
+    read:
+      - ./**
+    write:
+      - ./**
+  # Browser verification uses the deployment URL, which is known at runtime.
+  network:
+    - host: api.cloudflare.com
+      reason: Deploy through Wrangler and read Pages deployment status and logs.
+  bash:
+    allowed: true
+  secrets:
+    - CLOUDFLARE_API_TOKEN

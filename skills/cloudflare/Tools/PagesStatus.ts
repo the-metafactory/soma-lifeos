@@ -1,0 +1,104 @@
+#!/usr/bin/env bun
+
+interface Deployment {
+  id: string;
+  url: string;
+  created_on: string;
+  latest_stage: { name: string; status: string };
+}
+
+interface DeploymentLog {
+  message: string;
+  ts?: string;
+  timestamp?: string;
+}
+
+interface Envelope<T> {
+  success: boolean;
+  result?: T;
+  errors?: { code: number; message: string }[];
+}
+
+export async function readPagesStatus(
+  account: string,
+  project: string,
+  token: string,
+  deploymentId?: string,
+  request: (url: URL, options: RequestInit) => Promise<Response> = fetch,
+) {
+  const deployments = new URL(
+    `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account)}/pages/projects/${encodeURIComponent(project)}/deployments`,
+  );
+
+  async function get<T>(url: URL, operation: string): Promise<T> {
+    const response = await request(url, {
+      headers: { Authorization: `Bearer ${token}` },
+      redirect: "error",
+      signal: AbortSignal.timeout(15_000),
+    });
+    const body: Envelope<T> = await response.json().catch((error: unknown) => {
+      throw new Error(`${operation} returned an invalid response (HTTP ${response.status})`, { cause: error });
+    });
+    if (!response.ok || !body.success || body.result == null) {
+      const errors = body.errors?.map(({ code, message }) => `${code}: ${message}`).join("; ");
+      throw new Error(`${operation} failed (HTTP ${response.status})${errors ? `: ${errors}` : ""}`);
+    }
+    return body.result;
+  }
+
+  const deployment = deploymentId
+    ? await get<Deployment>(
+      new URL(`${deployments}/${encodeURIComponent(deploymentId)}`),
+      "Read Pages deployment",
+    )
+    : (await get<Deployment[]>(deployments, "List Pages deployments"))[0];
+
+  if (!deployment?.id || !deployment.latest_stage?.status) {
+    throw new Error("Cloudflare returned no Pages deployment with a known stage status");
+  }
+
+  const failed = deployment.latest_stage.status === "failure";
+  const logs = failed
+    ? (await get<{ data: DeploymentLog[] }>(
+      new URL(`${deployments}/${encodeURIComponent(deployment.id)}/history/logs`),
+      `Read logs for failed deployment ${deployment.id} (${deployment.latest_stage.name})`,
+    )).data
+    : [];
+  if (!Array.isArray(logs)) {
+    throw new Error(`Cloudflare returned invalid logs for failed deployment ${deployment.id}`);
+  }
+
+  return { deployment, logs, failed };
+}
+
+if (import.meta.main) {
+  const [account, project, deploymentId, ...extra] = Bun.argv.slice(2);
+  const token = Bun.env.CLOUDFLARE_API_TOKEN;
+
+  if (!account || !project || extra.length) {
+    console.error("Usage: bun Tools/PagesStatus.ts ACCOUNT_ID PROJECT_NAME [DEPLOYMENT_ID]");
+    process.exitCode = 2;
+  } else if (!token) {
+    console.error("Set CLOUDFLARE_API_TOKEN with access to the Pages project.");
+    process.exitCode = 2;
+  } else {
+    try {
+      const { deployment, failed, logs } = await readPagesStatus(account, project, token, deploymentId);
+      console.log(`Deployment: ${deployment.id}`);
+      console.log(`Created: ${deployment.created_on}`);
+      console.log(`URL: ${deployment.url}`);
+      console.log(`Stage: ${deployment.latest_stage.name} (${deployment.latest_stage.status})`);
+      if (failed) {
+        for (const log of logs) {
+          const timestamp = log.ts ?? log.timestamp;
+          console.log(timestamp ? `[${timestamp}] ${log.message}` : log.message);
+        }
+        if (logs.length === 0) console.error("Cloudflare returned no failure log entries.");
+        process.exitCode = 1;
+      }
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      process.exitCode = 2;
+    }
+  }
+}

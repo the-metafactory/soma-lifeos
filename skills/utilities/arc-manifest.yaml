@@ -28,8 +28,6 @@ capabilities:
       reason: Send audio transcripts to Claude for edit analysis.
     - host: api.cleanvoice.ai
       reason: Submit audio cleanup jobs and retrieve results.
-    - host: api.cloudflare.com
-      reason: Manage Cloudflare resources.
     - host: generativelanguage.googleapis.com
       reason: Run supported Gemini parsing workflows.
     - host: localhost
@@ -39,5 +37,4 @@ capabilities:
   secrets:
     - ANTHROPIC_API_KEY
     - CLEANVOICE_API_KEY
-    - CLOUDFLARE_API_TOKEN
     - GEMINI_API_KEY
