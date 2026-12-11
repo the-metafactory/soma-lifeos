@@ -57,6 +57,7 @@ artifacts:
   - path: skills/agents
     description: "Compose custom agents and coordinate parallel agent teams."
   - path: skills/delegation
+  - path: skills/documents
     description: "Delegate work with clear scope, context, and completion criteria."
   - path: skills/create-cli
     description: "Create and extend command-line tools with reusable design patterns."

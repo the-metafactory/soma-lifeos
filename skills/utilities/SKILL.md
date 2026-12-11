@@ -1,6 +1,6 @@
 ---
 name: utilities
-description: "Developer utilities: documents (PDF, DOCX, XLSX, PPTX), parsing (URL, transcript, entities, JSON), audio cleanup and Fabric patterns. Use for format conversion, text extraction and these tools."
+description: "Developer utilities for parsing URLs, transcripts, entities and JSON, cleaning audio, and applying Fabric patterns."
 ---
 
 # Utilities
@@ -11,7 +11,6 @@ Unified skill for developer utility and tooling workflows.
 
 | Request Pattern | Route To |
 |---|---|
-| Document, process file, create document, convert format, extract text, PDF, DOCX, XLSX, PPTX, Word, Excel, spreadsheet, PowerPoint, slides, consulting report, large PDF, merge PDF, fill form, tracked changes, redlining | `Documents/SKILL.md` |
 | Parse, extract, URL, transcript, entities, JSON, batch, YouTube, PDF content, article, newsletter, Twitter, browser extension, collision detection, detect content type, extract article, extract YouTube, parse content | `Parser/SKILL.md` |
 | Clean audio, edit audio, remove filler words, clean podcast, remove ums, cut dead air, polish audio, transcribe, analyze audio, audio pipeline | `AudioEditor/SKILL.md` |
 | Fabric, fabric pattern, run fabric, update patterns, sync fabric, summarize, threat model pattern | `Fabric/SKILL.md` |

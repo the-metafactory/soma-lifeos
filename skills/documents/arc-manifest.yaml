@@ -1,0 +1,22 @@
+schema: arc/v1
+name: documents
+version: 0.1.0
+type: skill
+tier: custom
+description: Create, edit, validate, and extract content from DOCX, PDF, PPTX, and XLSX files.
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+capabilities:
+  filesystem:
+    read:
+      - ./**
+      - /tmp/**
+    write:
+      - ./**
+      - /tmp/**
+  network: []
+  bash:
+    allowed: true
+  secrets: []
