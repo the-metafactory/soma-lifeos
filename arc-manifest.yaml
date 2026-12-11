@@ -75,6 +75,6 @@ artifacts:
   - path: skills/root-cause-analysis
     description: "Investigate incidents with structured, blameless causal analysis."
   - path: skills/science
-    description: "Apply hypotheses, experiments and measured iteration to problem solving."
+    description: "Diagnose and investigate problems with a locked goal, falsifiable hypotheses and discriminating evidence."
   - path: skills/systems-thinking
     description: "Analyze feedback loops, system archetypes and leverage points."

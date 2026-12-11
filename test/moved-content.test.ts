@@ -7,7 +7,7 @@ const members = [
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
   "interceptor", "webdesign", "art",
 ];
-const reported = ["council", "systems-thinking", "art", "webdesign"];
+const reported = ["council", "systems-thinking", "art", "webdesign", "science"];
 const root = resolve(import.meta.dir, "..", "skills");
 
 // The pinned upstream path is provenance only in these two places; anywhere else it is a reference.
@@ -136,18 +136,11 @@ test("model-invoked descriptions retain explicit routing triggers", () => {
   }
 });
 
-test("science runs prompt experiments with the host's tools", () => {
-  const experiment = readFileSync(join(root, "science", "Workflows", "DesignExperiment.md"), "utf8");
-  const section = experiment.split("### Prompt Experiments")[1]?.split("### Feature Experiments")[0] ?? "";
-  expect(section).toContain("the host's tools");
-  expect(section).not.toMatch(/evals skill|skills\/evals|eval suite/);
-});
-
 test("external thinking integrations have explicit optional fallbacks", () => {
   const integrations = new Map([
     ["be-creative", ["research", "art"]],
     ["council", ["research"]],
-    ["science", ["research"]],
+    ["science", ["research", "council", "interceptor"]],
     ["systems-thinking", ["art"]],
   ]);
   for (const [member, names] of integrations) {
