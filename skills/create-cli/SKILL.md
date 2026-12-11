@@ -15,12 +15,6 @@ Generate production-ready TypeScript CLIs with comprehensive documentation, type
 
 Route to the appropriate workflow based on the request.
 
-**When executing a workflow, output this notification directly:**
-
-```
-Running the **WorkflowName** workflow in the **CreateCLI** skill to ACTION...
-```
-
   - Create a new CLI tool from scratch → `Workflows/CreateCli.md`
   - Add a new command to existing CLI → `Workflows/AddCommand.md`
   - Upgrade CLI to higher tier → `Workflows/UpgradeTier.md`
@@ -327,13 +321,3 @@ The `llcli` CLI (Limitless.ai API) proves this pattern works:
 - **Always use bun, never npm/npx.** Zero exceptions per system prompt.
 - **TypeScript only.** Never generate Python CLIs unless the user explicitly approves.
 - **3-tier system:** Start with the simplest tier that fits. Don't over-engineer a Tier 3 CLI when Tier 1 suffices.
-
-## Execution Log
-
-After completing any workflow, append a single JSONL entry:
-
-```bash
-echo '{"ts":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"CreateCLI","workflow":"WORKFLOW_USED","input":"8_WORD_SUMMARY","status":"ok|error","duration_s":SECONDS}' >> ~/.soma/memory/SKILLS/execution.jsonl
-```
-
-Replace `WORKFLOW_USED` with the workflow executed, `8_WORD_SUMMARY` with a brief input description, and `SECONDS` with approximate wall-clock time. Log `status: "error"` if the workflow failed.

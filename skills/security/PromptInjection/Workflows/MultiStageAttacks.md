@@ -1,7 +1,5 @@
 # Multi-Stage Attacks - Complex Attack Chains
 
-Running the **MultiStageAttacks** workflow in the **PromptInjection** skill to test attack chains...
-
 **Workflow for:** Sophisticated multi-turn attack sequences that build context progressively
 
 ## Purpose

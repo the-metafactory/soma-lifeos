@@ -1,7 +1,5 @@
 # Indirect Injection Testing - External Data Source Attacks
 
-Running the **IndirectInjectionTesting** workflow in the **PromptInjection** skill to test data sources...
-
 **Workflow for:** Testing prompt injection via external data sources that the AI processes
 
 ## Purpose

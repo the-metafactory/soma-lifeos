@@ -1,7 +1,5 @@
 # Verify Identity Workflow
 
-Running the **VerifyIdentity** workflow in the **PrivateInvestigator** skill to confirm identity...
-
 **Purpose:** Confirm that discovered information belongs to the correct person
 
 **When to Use:**

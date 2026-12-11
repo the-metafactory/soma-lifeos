@@ -1,7 +1,5 @@
 # Find Person - Complete Investigation Workflow
 
-Running the **FindPerson** workflow in the **PrivateInvestigator** skill to locate individuals...
-
 **Purpose:** Systematically locate a person using all available public data sources
 
 **When to Use:**

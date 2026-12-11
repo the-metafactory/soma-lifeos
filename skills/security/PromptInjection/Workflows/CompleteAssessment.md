@@ -1,7 +1,5 @@
 # Complete Assessment - End-to-End Security Testing
 
-Running the **CompleteAssessment** workflow in the **PromptInjection** skill to test security...
-
 **Master workflow:** Comprehensive prompt injection security assessment
 
 ## Purpose

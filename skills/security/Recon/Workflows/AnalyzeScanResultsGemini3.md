@@ -1,7 +1,5 @@
 # Analyze Scan Results with Gemini 3 Pro
 
-Running the **AnalyzeScanResultsGemini3** workflow in the **Recon** skill to analyze scan results...
-
 **Deep multi-step reasoning analysis of large-scale security scan results**
 
 ## Purpose

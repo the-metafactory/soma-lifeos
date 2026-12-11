@@ -1,7 +1,5 @@
 # Reverse Lookup Workflow
 
-Running the **ReverseLookup** workflow in the **PrivateInvestigator** skill to trace identifiers...
-
 **Purpose:** Identify a person from partial information (phone, email, image, username)
 
 **When to Use:**

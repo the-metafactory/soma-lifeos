@@ -1,7 +1,5 @@
 # Public Records Search Workflow
 
-Running the **PublicRecordsSearch** workflow in the **PrivateInvestigator** skill to search records...
-
 **Purpose:** Search government and official records databases for person information
 
 **When to Use:**

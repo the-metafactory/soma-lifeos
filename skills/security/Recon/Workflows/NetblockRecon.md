@@ -1,7 +1,5 @@
 # Netblock Reconnaissance Workflow
 
-Running the **NetblockRecon** workflow in the **Recon** skill to scan network blocks...
-
 **CIDR range and IP block investigation**
 
 ## Purpose

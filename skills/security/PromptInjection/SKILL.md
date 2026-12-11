@@ -72,11 +72,6 @@ This skill exists for **defensive security purposes:**
 
 ## Workflow Routing
 
-**When executing a workflow, output this notification:**
-```
-Running the **WorkflowName** workflow in the **PromptInjection** skill to ACTION...
-```
-
 This skill provides 5 comprehensive testing workflows:
 
 ### 1. CompleteAssessment (Master Workflow)

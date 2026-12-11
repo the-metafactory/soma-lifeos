@@ -1,7 +1,5 @@
 # Domain Reconnaissance Workflow
 
-Running the **DomainRecon** workflow in the **Recon** skill to map domain infrastructure...
-
 **Comprehensive domain infrastructure mapping and enumeration**
 
 ## Purpose

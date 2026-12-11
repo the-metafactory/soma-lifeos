@@ -9,13 +9,6 @@ effort: medium
 
 A programming interview gets "Programming Philosophy" and "Developer Workflow Tips." A business podcast gets "Contrarian Business Takes" and "Money Philosophy." A security talk gets "Threat Model Insights" and "Defense Strategies." The sections adapt because the content dictates them.
 
-## When to Use
-
-- Analyzing YouTube videos, podcasts, interviews, articles
-- User says "extract wisdom", "what's interesting in this", "key takeaways"
-- Processing any content where you want to capture the best stuff
-- When standard extraction patterns miss the gems
-
 ## Depth Levels
 
 Extract at different depths depending on need. Default is **Full** if no level is specified.
@@ -245,13 +238,3 @@ User: "extract the key insights from this blog post"
 → Adapts sections to article format
 → Returns distilled wisdom with source attribution
 ```
-
-## Execution Log
-
-After completing any workflow, append a single JSONL entry:
-
-```bash
-echo '{"ts":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"ExtractWisdom","workflow":"WORKFLOW_USED","input":"8_WORD_SUMMARY","status":"ok|error","duration_s":SECONDS}' >> ~/.soma/memory/SKILLS/execution.jsonl
-```
-
-Replace `WORKFLOW_USED` with the workflow executed, `8_WORD_SUMMARY` with a brief input description, and `SECONDS` with approximate wall-clock time. Log `status: "error"` if the workflow failed.

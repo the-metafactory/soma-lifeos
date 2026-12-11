@@ -1,7 +1,5 @@
 # Entity OSINT Lookup Workflow
 
-Running the **EntityLookup** workflow in the **OSINT** skill to investigate entities...
-
 **Purpose:** Technical intelligence gathering on domains, IPs, infrastructure, and threat entities.
 
 **Authorization Required:** Explicit authorization, defined scope, legal compliance confirmed.
