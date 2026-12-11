@@ -5,9 +5,9 @@ import { join, relative, resolve } from "node:path";
 const members = [
   "aperture-oscillation", "be-creative", "council", "first-principles", "red-team",
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
-  "interceptor", "webdesign",
+  "interceptor", "webdesign", "art",
 ];
-const reported = ["council", "systems-thinking"];
+const reported = ["council", "systems-thinking", "art"];
 const root = resolve(import.meta.dir, "..", "skills");
 
 // The pinned upstream path is provenance only in these two places; anywhere else it is a reference.

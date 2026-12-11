@@ -1,268 +1,69 @@
 ---
 name: art
-description: "Static visual content via Flux, Nano Banana Pro and GPT-Image-1 in 20+ formats: headers, diagrams, Mermaid, D3 dashboards, comics, thumbnails, icons, wallpapers. Output staged to ~/Downloads/. Use for any generated image or illustration."
+description: "Static visual content via Flux and Nano Banana Pro in 20+ formats: headers, diagrams, Mermaid, D3 dashboards, comics, icons, wallpapers. Output staged to ~/Downloads/. Use for any generated image or illustration."
 effort: medium
 ---
 
-# Art Skill
+# Art
 
-Complete visual content system for creating illustrations, diagrams, and visual content.
+## Ideal result
 
-## Customization
+One image that carries one idea for the deck, page or video it goes into, in that piece's existing style (its reference image wins over any house palette). Any text in it is legible and correct. It lands in `~/Downloads` for review before it enters a project. art never makes YouTube thumbnails.
 
-**Before executing, check for user customizations at:**
-`~/.claude/PAI/USER/SKILLCUSTOMIZATIONS/Art/`
+## Tools
 
-If this directory exists, load and apply:
-- `PREFERENCES.md` - Aesthetic preferences, default model, output location
-- `CharacterSpecs.md` - Character design specifications
-- `SceneConstruction.md` - Scene composition guidelines
+`ART_SKILL_DIR` in the commands is the absolute directory containing this file. The generator's named intent is a file under `Intents/`, without `.md`; it validates the name before calling an API. Its `--dry-run` validates arguments without credentials or generation. Dependencies and local finishing tools are documented in [Tools/README.md](Tools/README.md).
 
-These override default behavior. If the directory does not exist, proceed with skill defaults.
+| Request | Intent |
+| --- | --- |
+| General illustration or visual metaphor | [Visualize](Intents/Visualize.md) |
+| Technical or architecture diagram | [TechnicalDiagrams](Intents/TechnicalDiagrams.md) |
+| Mermaid structure | [Mermaid](Intents/Mermaid.md) |
+| Framework, matrix, Venn or pyramid | [Frameworks](Intents/Frameworks.md) |
+| Taxonomy or hierarchy | [Taxonomies](Intents/Taxonomies.md) |
+| Timeline | [Timelines](Intents/Timelines.md) |
+| Comparison | [Comparisons](Intents/Comparisons.md) |
+| Stat card | [Stats](Intents/Stats.md) |
+| Conceptual map | [Maps](Intents/Maps.md) |
+| Comic | [Comics](Intents/Comics.md) |
+| Annotated screenshot | [AnnotatedScreenshots](Intents/AnnotatedScreenshots.md) |
+| Recipe card | [RecipeCards](Intents/RecipeCards.md) |
+| D3 chart or dashboard | [D3Dashboards](Intents/D3Dashboards.md) |
+| Logo wallpaper | [LogoWallpaper](Intents/LogoWallpaper.md), [EmbossedLogoWallpaper](Intents/EmbossedLogoWallpaper.md) |
+| Background removal | [RemoveBackground](Intents/RemoveBackground.md) |
 
+## Guards
 
-## 🚨🚨🚨 CONSTITUTIONAL: ALWAYS RUN A NAMED WORKFLOW. NEVER FREEFORM. 🚨🚨🚨
+- Review happens in Downloads. Moving an image into a project, applying wallpaper or publishing it requires the principal's approval of that image.
+- YouTube thumbnails belong to `youtube-packaging`; route those requests there.
+- The supplied reference asset is authoritative. View that exact asset before constructing the image; another asset with a similar subject is not a substitute.
+- Inspect the rendered image before reporting success. Check its one idea, style, dimensions and every label against the source. Report a remaining defect instead of claiming completion.
+- Keep source images intact when removing a background or reframing. Inspect every subject after the cut; thin linework can disappear along with the background.
+- The generator requires a named intent. Its `--freeform-confirmed` opt-out is for an explicit request to skip intents. `--intent-file` supports a named intent supplied by another skill.
+- Credentials come only from `GOOGLE_API_KEY` and `REPLICATE_API_TOKEN` in the environment. No file-based secret loading or user customization overlay is required.
 
-```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️  EVERY image generation MUST run through a named workflow       ⚠️
-⚠️  in this skill's Workflows/ directory.                          ⚠️
-⚠️  NEVER call Tools/Generate.ts with a hand-written prompt        ⚠️
-⚠️  outside the workflow template — the workflows encode the       ⚠️
-⚠️  quality standards (TECHNIQUE, palette, composition rules)      ⚠️
-⚠️  that the models consistently fail to honor without them.       ⚠️
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
+## Facts and gotchas
 
-**Freeform-prompting Generate.ts directly is FORBIDDEN.** It is the documented root cause of every "looks like shit" rejection in the rating history. The Frameworks / Maps / Comics / etc. workflows exist because the bare model defaults to illustrative-school cartoons; the workflow templates discipline it back to the editorial Lebbeus Woods / Paul Rudolph / charcoal-architectural register the principal actually wants.
+The intent files retain upstream composition examples as optional starting points. The piece's reference overrides their defaults for medium, palette, typography and figure treatment. A request to change tone does not by itself change the piece's medium.
 
-**Routing rules — pick a workflow FIRST, before writing any prompt:**
+Text-sensitive diagrams can use authored vector text rendered to PNG, so code identifiers, figures and accented labels remain exact. Preserve screenshot pixels and add an overlay when annotating a real interface. The delivered illustration remains an image rather than an inline SVG replacement for the page.
 
-| Request shape | Required workflow |
-|---------------|-------------------|
-| Mermaid diagram | `Workflows/Mermaid.md` |
-| Technical / architecture diagram | `Workflows/TechnicalDiagrams.md` |
-| Framework / 2x2 / matrix | `Workflows/Frameworks.md` |
-| D3 dashboard / chart | `Workflows/D3Dashboards.md` |
-| Taxonomy / hierarchy | `Workflows/Taxonomies.md` |
-| Timeline | `Workflows/Timelines.md` |
-| Comparison | `Workflows/Comparisons.md` |
-| Stat card | `Workflows/Stats.md` |
-| Aphorism / quote card | `Workflows/Aphorisms.md` |
-| Comic panel | `Workflows/Comics.md` |
-| YouTube thumbnail | `Workflows/AdHocYouTubeThumbnail.md` or `Workflows/YouTubeThumbnailChecklist.md` |
-| PAI pack icon | `Workflows/CreatePAIPackIcon.md` |
-| brand-logo wallpaper | `Workflows/LogoWallpaper.md` |
-| Recipe card | `Workflows/RecipeCards.md` |
-| Map / conceptual map | `Workflows/Maps.md` |
-| Annotated screenshot | `Workflows/AnnotatedScreenshots.md` |
-| Background removal only | `Workflows/RemoveBackground.md` |
-| Embossed logo wallpaper | `Workflows/EmbossedLogoWallpaper.md` |
-| Generic visualization (none of the above fit) | `Workflows/Visualize.md` |
+An image API may return JPEG bytes even when the requested filename ends in `.png`. The generator detects the actual format and reports the saved path; inspect that file. A transparency request alone does not prove alpha is present. Background removal is optional and local, with an explicit output path that preserves the original.
 
-**The ONLY exception:** the user explicitly says "freeform" / "skip the workflow" / "just run Generate.ts directly with this prompt: ...". Without that explicit instruction, ALWAYS pick the matching workflow and execute its mandatory steps in order — including the prompt template, the technique block, the palette, the composition rules, and the validation gate.
+Logo topology can drift in perspective scenes. Check individual strokes and separate elements against the supplied mark, especially after a 3D transformation.
 
-If no workflow matches the request, **stop and surface to the user** before generating — propose either (a) the closest existing workflow, (b) using `Visualize.md` as the generic catch-all, or (c) creating a new workflow first via the `CreateSkill` skill. Do not improvise.
+## Route notes
 
----
-
-## Output goes to ~/Downloads/ first
-
-Write every generated image to `~/Downloads/` so the principal can preview it before it goes into a project. Writing straight into repos shipped the wrong images more than once.
-
-**This applies to ALL workflows in this skill.**
-
-## 🚨🚨🚨 MANDATORY: Transparency Rules for Blog Headers 🚨🚨🚨
-
-```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️  INLINE (body) image → TRANSPARENT (PNG with alpha)           ⚠️
-⚠️  SOCIAL THUMBNAIL (frontmatter) → SEPIA #EAE9DF (opaque)       ⚠️
-⚠️  EVERY blog header MUST use --thumbnail (produces both)        ⚠️
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-The blog page background is sepia #EAE9DF. Inline images MUST be transparent PNG so they composite cleanly over the page. Social platforms (X, LinkedIn, RSS readers) do NOT honor transparency — they show white/black bleed-through — so the `thumbnail:` frontmatter MUST point to the sepia-backed version.
-
-**Enforcement when calling `Generate.ts`:**
-- `--thumbnail` is the ONLY correct flag for blog headers — it implicitly enables `--remove-bg` and produces BOTH `output.png` (transparent) AND `output-thumb.png` (#EAE9DF background).
-- Background removal runs locally via `rembg` (no external API). If the model returns JPEG (Nano Banana Pro often does), `Generate.ts` automatically renames the output from `.jpg` → `.png` after rembg processing so the final transparent file is a real PNG with a real alpha channel. If you ever see a `.jpg` labeled "transparent", that is NOT transparent.
-- If `rembg` isn't installed at `~/.local/bin/rembg`, the tool fails loudly with install instructions rather than silently producing an opaque image. Install: `pipx install rembg` (or set `REMBG_BIN` env var to override the path).
-
-**Verification step before declaring an image done (REQUIRED):**
-1. `file ~/Downloads/[name].png` → must report `PNG image data, ... RGBA` (8-bit/color RGBA). If it says `JPEG` or `8-bit colormap` without alpha, transparency failed.
-2. `file ~/Downloads/[name]-thumb.png` → must report `PNG image data`. The thumb is intentionally opaque with sepia background.
-3. Only after both pass: copy to the project directory and wire into the post.
-
-**Wiring into the blog post:**
-- Body inline: `[![Alt](/images/blog/[slug]/header.webp)](/images/blog/[slug]/header.webp)` — use the transparent WebP converted from the `.png`.
-- Frontmatter: `thumbnail: https://example.com/images/blog/[slug]/header-thumb.png` — always the `-thumb.png` (opaque sepia).
-
-Never reuse the opaque thumbnail for the inline slot. Never reuse the transparent file for the social thumbnail. These are two distinct outputs from one `--thumbnail` run.
-
-
-## Workflow Routing
-
-Route to the appropriate workflow based on the request.
-
-  - Remove background from image → `Workflows/RemoveBackground.md`
-  - brand-logo wallpaper with logo integration → `Workflows/LogoWallpaper.md`
-  - YouTube thumbnail checklist → `Workflows/YouTubeThumbnailChecklist.md`
-  - D3.js interactive chart or dashboard → `Workflows/D3Dashboards.md`
-  - Visualization or unsure which format → `Workflows/Visualize.md`
-  - Mermaid flowchart or sequence diagram → `Workflows/Mermaid.md`
-  - Technical or architecture diagram → `Workflows/TechnicalDiagrams.md`
-  - Taxonomy or classification grid → `Workflows/Taxonomies.md`
-  - Timeline or chronological progression → `Workflows/Timelines.md`
-  - Framework or 2x2 matrix → `Workflows/Frameworks.md`
-  - Comparison or X vs Y → `Workflows/Comparisons.md`
-  - Annotated screenshot → `Workflows/AnnotatedScreenshots.md`
-  - Recipe card or step-by-step → `Workflows/RecipeCards.md`
-  - Aphorism or quote card → `Workflows/Aphorisms.md`
-  - Conceptual map or territory → `Workflows/Maps.md`
-  - Stat card or big number visual → `Workflows/Stats.md`
-  - Comic or sequential panels → `Workflows/Comics.md`
-  - YouTube thumbnail (with existing assets) → `Workflows/YouTubeThumbnailChecklist.md`
-  - Ad-hoc YouTube thumbnail (generate from content) → `Workflows/AdHocYouTubeThumbnail.md`
-  - PAI pack icon → `Workflows/CreatePAIPackIcon.md`
-
----
-
-## Core Aesthetic
-
-**Default:** Production-quality concept art style appropriate for editorial and technical content.
-
-**User customization** defines specific aesthetic preferences including:
-- Visual style and influences
-- Line treatment and rendering approach
-- Color palette and wash technique
-- Character design specifications
-- Scene composition rules
-
-**Load from:** `~/.claude/PAI/USER/SKILLCUSTOMIZATIONS/Art/PREFERENCES.md`
-
----
-
-## Reference Images
-
-**User customization** may include reference images for consistent style.
-
-Check `~/.claude/PAI/USER/SKILLCUSTOMIZATIONS/Art/PREFERENCES.md` for:
-- Reference image locations
-- Style examples by use case
-- Character and scene reference guidance
-
-**Usage:** Before generating images, load relevant user-provided references to match their preferred style.
-
----
-
-## Image Generation
-
-**Default model:** Check user customization at `SKILLCUSTOMIZATIONS/Art/PREFERENCES.md`
-**Fallback:** nano-banana-pro (Gemini 3 Pro)
-
-### Model-Specific Size Requirements
-
-Each model accepts different `--size` formats. Using the wrong format causes validation errors.
-
-| Model | `--size` format | Valid values | Default |
-|-------|----------------|--------------|---------|
-| `flux` | Aspect ratio | `1:1`, `16:9`, `3:2`, `2:3`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `21:9` | `16:9` |
-| `nano-banana` | Aspect ratio | `1:1`, `16:9`, `3:2`, `2:3`, `3:4`, `4:3`, `4:5`, `5:4`, `9:16`, `21:9` | `16:9` |
-| `nano-banana-pro` | Resolution tier | `1K`, `2K`, `4K` (also accepts `--aspect-ratio` separately) | `2K` |
-| `gpt-image-2` (current) / `gpt-image-1.5` (fallback) | Pixel dimensions | `1024x1024`, `1536x1024`, `1024x1536`, `2048x2048`, `auto` | NOTE: `gpt-image-1` is **deprecated** per OpenAI docs — do not use. | `1024x1024` |
-
-**Note:** `nano-banana-pro` uses `--size` for resolution quality and a separate `--aspect-ratio` flag for aspect ratio (defaults to `16:9`).
-
-**Workflow:**
-1. Generate to `~/Downloads/[descriptive-name].png`
-2. User reviews in Preview
-3. If approved, THEN copy to final destination (e.g., `cms/public/images/`)
-4. Create WebP and thumbnail versions at final destination
+The retained generator supports `nano-banana-pro` (default), `nano-banana` and `flux`. [Models, sizes and references](references/Models.md) records the exact flag shapes and reference limits.
 
 ```bash
-# CORRECT - Output to Downloads for preview
-bun run ${CLAUDE_SKILL_DIR}/Tools/Generate.ts \
+bun "$ART_SKILL_DIR/Tools/Generate.ts" \
+  --intent=Maps \
   --model nano-banana-pro \
-  --prompt "[PROMPT]" \
-  --size 2K \
-  --aspect-ratio 1:1 \
-  --thumbnail \
-  --output ~/Downloads/blog-header-concept.png
-
-# After approval, copy to final location
-cp ~/Downloads/blog-header-concept.png ~/LocalProjects/Website/cms/public/images/
-cp ~/Downloads/blog-header-concept-thumb.png ~/LocalProjects/Website/cms/public/images/
+  --prompt "[one idea, composition and exact text in the piece's reference style]" \
+  --reference-image reference.png \
+  --size 2K --aspect-ratio 16:9 \
+  --output "$HOME/Downloads/conceptual-map.png"
 ```
 
-### Multiple Reference Images (Character/Style Consistency)
-
-For improved character or style consistency, use multiple `--reference-image` flags:
-
-```bash
-# Multiple reference images for better likeness
-bun run ${CLAUDE_SKILL_DIR}/Tools/Generate.ts \
-  --model nano-banana-pro \
-  --prompt "Person from references at a party..." \
-  --reference-image face1.jpg \
-  --reference-image face2.jpg \
-  --reference-image face3.jpg \
-  --size 2K \
-  --aspect-ratio 16:9 \
-  --output ~/Downloads/character-scene.png
-```
-
-**API Limits (Gemini):**
-- Up to 5 human reference images
-- Up to 6 object reference images
-- Maximum 14 total reference images per request
-
-**API keys in:** `${PAI_DIR}/.env`
-
-## Examples
-
-**Example 1: Technical architecture diagram**
-```
-User: "make a diagram showing the SPQA pattern"
-→ Invokes TECHNICALDIAGRAMS workflow
-→ Creates structured architecture visual
-→ Outputs PNG with consistent styling
-```
-
-**Example 2: Comparison visualization**
-```
-User: "visualize humans vs AI decision-making"
-→ Invokes COMPARISONS workflow
-→ Creates side-by-side visual
-→ Charcoal sketch with labeled elements
-```
-
-**Example 3: PAI pack icon**
-```
-User: "create icon for the skill system pack"
-→ Invokes CREATEPAIPACKICON workflow
-→ Reads workflow from Workflows/CreatePAIPackIcon.md
-→ Generates 1K image with --remove-bg for transparency
-→ Resizes to 256x256 RGBA PNG
-→ Outputs to ~/Downloads/ for preview
-→ After approval, copies to ${PROJECTS_DIR}/PAI/Packs/icons/
-```
-
-## Gotchas
-
-- **Verify image dimensions match target use case before claiming done.** Social media previews, blog headers, and thumbnails have different size requirements. A header that works on the blog may break OG/social previews.
-- **nano-banana-pro uses `--size` for resolution (1K/2K/4K) and SEPARATE `--aspect-ratio` flag.** Don't pass aspect ratio values to `--size`.
-- **Reference images: max 5 human, 6 object, 14 total per request** (Gemini API limit).
-- **After generating, use Read tool to visually confirm the image before reporting success.** "Generated successfully" means nothing if you haven't looked at it.
-- **When asked to use a specific image URL or file, use EXACTLY that asset.** Don't substitute similar images. Past rating-1 failures from using wrong image assets.
-- **`--remove-bg` may produce black backgrounds instead of transparency.** Always verify transparent PNG output visually before deploying.
-
-## Execution Log
-
-After completing any workflow, append a single JSONL entry:
-
-```bash
-echo '{"ts":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"Art","workflow":"WORKFLOW_USED","input":"8_WORD_SUMMARY","status":"ok|error","duration_s":SECONDS}' >> ~/.claude/PAI/MEMORY/SKILLS/execution.jsonl
-```
-
-Replace `WORKFLOW_USED` with the workflow executed, `8_WORD_SUMMARY` with a brief input description, and `SECONDS` with approximate wall-clock time. Log `status: "error"` if the workflow failed.
+The command prints the actual output path. A reference is optional when the piece has no existing style. For exact technical labels, authored SVG with text rendered through an installed SVG renderer is another route; inspect the resulting PNG at the size used in the piece.
