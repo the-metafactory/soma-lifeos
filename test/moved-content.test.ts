@@ -7,7 +7,42 @@ const members = [
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
   "interceptor", "webdesign",
 ];
+const reported = ["systems-thinking"];
 const root = resolve(import.meta.dir, "..", "skills");
+
+// The pinned upstream path names the upstream skill; it is provenance, not a reference to it.
+const withoutUpstreamPath = (content: string): string => content.replace(/LifeOS\/install\/skills\/[A-Za-z]+/g, "");
+
+const subsystems = /LIFEOS\/|CLAUDE_CONFIG_DIR|~\/\.claude|\bInference\.ts\b|\b(?:Assay|STATVS|Pulse|Vigil)\b/;
+// Upstream skill names at fb9aef4. Compound names count wherever they appear; one-word names are
+// ordinary words too, so they count only where written as a skill reference.
+const compoundNames = [
+  "AnnualReports", "ApertureOscillation", "ArXiv", "ArtDirection", "AudioEditor", "BeCreative", "BiasCheck",
+  "BitterLessonEngineering", "BrightData", "CardBenefits", "ComputerUse", "CreateCLI", "CreateSkill",
+  "CrimeStats", "DataRefresh", "DetectAI", "ExtractWisdom", "FirstPrinciples", "HillClimb", "HyperFrames",
+  "IterativeDepth", "LifeOSHooks", "OpenSourceManagement", "ReadIt", "RedTeam", "RichFormat",
+  "RootCauseAnalysis", "SecurityMarketData", "SecurityUpdates", "StateLog", "StoryExplanation", "StoryFilm",
+  "StudioLights", "SuggestSkills", "SystemsThinking", "ThreatModel", "USStats", "VideoEssay", "WastewaterCA",
+  "WriteStory",
+].join("|");
+const wordNames = [
+  "Aphorisms", "Art", "Brand", "Broadcast", "Browser", "Calibrate", "Cloudflare", "Coffee", "Cortex", "Council",
+  "Development", "Dotfiles", "Errata", "Excalidraw", "Explain", "Fabric", "Gifts", "HTML", "Hardening", "Harvest",
+  "Headshot", "Herdr", "Hermes", "ISA", "Interceptor", "Interview", "LifeOS", "Migrate", "Music", "Novelty",
+  "Order", "Pareto", "Presentation", "Prioritize", "Profile", "Prompting", "Research", "Restaurants", "Science",
+  "Shortcuts", "Simplify", "Speaking", "Spotify", "Stripe", "Superior", "Telos", "Trim", "Unify", "Upgrade",
+  "Visualize", "Vitals", "Webdesign", "Workflows", "Writing", "X",
+].join("|");
+const upstreamSkillName = new RegExp(
+  `\\b(?:${compoundNames})\\b|Skill\\("(?:${wordNames})"|\\*\\*(?:${wordNames})(?:\\*\\*|/)|\\b(?:${wordNames}) skill\\b|skills/(?:${wordNames})\\b`,
+);
+
+function files(directory: string): string[] {
+  return readdirSync(directory).flatMap(name => {
+    const path = join(directory, name);
+    return statSync(path).isDirectory() ? files(path) : [path];
+  });
+}
 
 function markdownFiles(directory: string): string[] {
   return readdirSync(directory).flatMap(name => {
@@ -19,7 +54,7 @@ function markdownFiles(directory: string): string[] {
 for (const member of members) {
   test(`${member}: documents have no voice-server instructions or obsolete skill names`, () => {
     for (const path of markdownFiles(join(root, member))) {
-      const content = readFileSync(path, "utf8");
+      const content = withoutUpstreamPath(readFileSync(path, "utf8"));
       expect(content.match(/^#{2,3} .*Voice (?:Notification|Summary|Completion)/m), path).toBeNull();
       expect(content.match(/localhost:8888\/notify/), path).toBeNull();
       expect(content.match(/\b(?:BeCreative|RedTeam|IterativeDepth|ApertureOscillation|FirstPrinciples|RootCauseAnalysis|SystemsThinking|WorldThreatModel)\b/i), path).toBeNull();
@@ -52,6 +87,16 @@ for (const member of members) {
       if (example) expect(JSON.parse(example).skill).toBe(member);
     });
   }
+}
+
+for (const member of reported) {
+  test(`${member}: no file names a LifeOS subsystem, path or upstream skill name`, () => {
+    for (const path of files(join(root, member))) {
+      const content = withoutUpstreamPath(readFileSync(path, "utf8"));
+      expect(content.match(subsystems)?.[0], path).toBeUndefined();
+      expect(content.match(upstreamSkillName)?.[0], path).toBeUndefined();
+    }
+  });
 }
 
 test("moved members expose each skill name exactly once", () => {
