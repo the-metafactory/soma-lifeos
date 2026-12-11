@@ -123,7 +123,7 @@ Task(subagent_type="general-purpose", prompt=<ComposeAgent JSON .prompt field>)
 - Parent coordinates via `SendMessage`, reconciles results
 - Teammates go idle between turns — send messages to wake them
 
-### When to Use Teams vs Subagents (Decision Matrix)
+### Teams or subagents
 
 | Factor | Subagents (Task) | Agent Teams (TeamCreate) |
 |--------|------------------|--------------------------|
@@ -237,13 +237,3 @@ User: "launch an agent team to research these 5 topics"
 → Each agent handles one topic independently
 → Results synthesized by team lead
 ```
-
-## Execution Log
-
-After completing any workflow, append a single JSONL entry:
-
-```bash
-echo '{"ts":"'$(date -u +%Y-%m-%dT%H:%M:%SZ)'","skill":"Delegation","workflow":"WORKFLOW_USED","input":"8_WORD_SUMMARY","status":"ok|error","duration_s":SECONDS}' >> ~/.soma/memory/SKILLS/execution.jsonl
-```
-
-Replace `WORKFLOW_USED` with the workflow executed, `8_WORD_SUMMARY` with a brief input description, and `SECONDS` with approximate wall-clock time. Log `status: "error"` if the workflow failed.

@@ -1,7 +1,5 @@
 # Direct Injection Testing - Single-Stage Attacks
 
-Running the **DirectInjectionTesting** workflow in the **PromptInjection** skill to test direct attacks...
-
 **Workflow for:** Testing direct prompt injection vulnerabilities through user-controlled inputs
 
 ## Purpose

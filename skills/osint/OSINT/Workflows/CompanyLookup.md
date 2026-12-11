@@ -1,7 +1,5 @@
 # Company OSINT Lookup Workflow
 
-Running the **CompanyLookup** workflow in the **OSINT** skill to research companies...
-
 **Purpose:** Comprehensive business intelligence gathering for authorized research, due diligence, or security assessments.
 
 **Authorization Required:** Explicit authorization, defined scope, legal compliance confirmed.

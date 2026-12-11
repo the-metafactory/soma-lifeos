@@ -1,7 +1,5 @@
 # Reconnaissance - Application Discovery & Attack Surface Mapping
 
-Running the **Reconnaissance** workflow in the **PromptInjection** skill to map attack surface...
-
 **Workflow for:** Initial intelligence gathering, attack surface mapping, application analysis
 
 ## Purpose

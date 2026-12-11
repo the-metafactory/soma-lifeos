@@ -1,7 +1,5 @@
 # Bounty Programs Workflow
 
-Running the **BountyPrograms** workflow in the **Recon** skill to find bounty programs...
-
 Discover and monitor public bug bounty programs from aggregated sources.
 
 ## Trigger Phrases

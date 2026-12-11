@@ -1,7 +1,5 @@
 # IP Address Reconnaissance Workflow
 
-Running the **IpRecon** workflow in the **Recon** skill to investigate IP addresses...
-
 **Comprehensive investigation of individual IP addresses**
 
 ## Purpose

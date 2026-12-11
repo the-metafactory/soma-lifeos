@@ -1,7 +1,5 @@
 # Update Tools Workflow
 
-Running the **UpdateTools** workflow in the **Recon** skill to update recon tools...
-
 Updates all Project Discovery reconnaissance tools using pdtm.
 
 ## Trigger Phrases

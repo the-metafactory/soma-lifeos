@@ -1,7 +1,5 @@
 # People OSINT Lookup Workflow
 
-Running the **PeopleLookup** workflow in the **OSINT** skill to research individuals...
-
 **Purpose:** Ethical open-source intelligence gathering on individuals for authorized professional contexts.
 
 **Authorization Required:** Explicit authorization, defined scope, legal compliance confirmed.

@@ -15,15 +15,11 @@ upstream:
 capabilities:
   filesystem:
     read:
-      - ~/.soma/memory/SKILLS/bright-data/execution.jsonl
-      - ~/.soma/memory/SKILLS/bright-data/execution-*.jsonl
       - ./**
       - /tmp/**
     write:
       - ./**
       - /tmp/**
-      - ~/.soma/memory/SKILLS/bright-data/execution.jsonl
-      - ~/.soma/memory/SKILLS/bright-data/execution-*.jsonl
   # No fixed service hosts. Tools/Fetch.ts and crawls contact only user-selected target
   # hosts (the page and its /robots.txt).
   network: []

@@ -8,13 +8,6 @@ description: "Ethical people-finding via parallel agents across people search, s
 
 **PUBLIC DATA ONLY** - No hacking, pretexting, or authentication bypass. All techniques are legal and ethical.
 
-## Workflow Routing
-
-**When executing a workflow, output this notification:**
-```
-Running the **WorkflowName** workflow in the **PrivateInvestigator** skill to ACTION...
-```
-
 ## When to Activate
 
 ### Direct People-Finding

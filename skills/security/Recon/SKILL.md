@@ -19,56 +19,6 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 Technical reconnaissance of network infrastructure including domains, IP addresses, netblocks, and ASNs. Combines passive intelligence gathering with authorized active scanning to map attack surfaces and identify assets.
 
-
-## When to Use This Skill
-
-**Core Triggers - Use this skill when user says:**
-
-### Direct Recon Requests
-- "do recon on [target]" or "run recon"
-- "perform reconnaissance on [target]" or "conduct recon"
-- "do infrastructure recon" or "network reconnaissance"
-- "basic recon", "quick recon", "simple recon"
-- "comprehensive recon", "deep recon", "full reconnaissance"
-- "recon [target]" (just recon + target)
-- "passive recon", "active recon"
-
-### Infrastructure & Network Mapping
-- "map infrastructure for [domain]" or "map network"
-- "enumerate [domain] infrastructure" or "discover assets"
-- "find subdomains of [domain]" or "enumerate subdomains"
-- "scan [target]" or "port scan [IP/netblock]"
-- "what services are running on [IP]"
-- "investigate [IP address/domain/netblock]"
-
-### IP & Domain Investigation
-- "recon this IP" or "investigate this IP address"
-- "look up [IP]" or "IP lookup [address]"
-- "what is [IP]" or "who owns [IP]"
-- "domain recon" or "domain investigation"
-- "DNS recon", "DNS enumeration"
-- "WHOIS [domain/IP]"
-
-### ASN & Netblock Research
-- "investigate [ASN]" or "research ASN"
-- "scan [CIDR range/netblock]"
-- "find IPs in [netblock]"
-- "enumerate netblock" or "netblock scanning"
-
-### Passive vs Active Recon
-- "passive recon on [target]" (no authorization required)
-- "active scan [target]" (requires explicit authorization)
-- "safe reconnaissance" (passive only)
-- "authorized scan" (active techniques)
-
-### Use Case Indicators
-- Investigating IP addresses for ownership, location, and services
-- Mapping domain infrastructure and DNS configuration
-- Scanning netblocks or CIDR ranges for live hosts
-- Researching ASN ownership and IP allocations
-- Attack surface enumeration and network mapping
-- Called by OSINT for infrastructure mapping of entities
-
 ## Relationship with Other Security Skills
 
 **OSINT → recon (Common Pattern):**

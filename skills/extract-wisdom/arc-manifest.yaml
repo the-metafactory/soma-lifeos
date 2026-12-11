@@ -24,7 +24,6 @@ capabilities:
       - ./**
       - /tmp/**
       - "${SOMA_HOME}/memory/SKILLS/extract-wisdom/**"
-      - "${SOMA_HOME}/memory/SKILLS/execution.jsonl"
   network:
     []
   bash:

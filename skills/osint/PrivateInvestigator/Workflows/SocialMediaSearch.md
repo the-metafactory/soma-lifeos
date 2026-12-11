@@ -1,7 +1,5 @@
 # Social Media Search Workflow
 
-Running the **SocialMediaSearch** workflow in the **PrivateInvestigator** skill to find profiles...
-
 **Purpose:** Systematically search social media platforms to find a person's online presence
 
 **When to Use:**
