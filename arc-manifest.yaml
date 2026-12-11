@@ -54,10 +54,8 @@ artifacts:
     description: Extract structured wisdom and actionable insights from articles, videos, podcasts, and interviews.
   - path: skills/interview
     description: Conduct phased interviews to review and fill personal context, preferences, and goals.
-  - path: skills/private-investigator
-    description: Find and verify people ethically through public records, social media, and reverse lookups.
   - path: skills/osint
-    description: Research people, companies, domains, and threat actors through public sources.
+    description: Research people, companies, domains, and threat actors through public sources, and find and verify people ethically.
   - path: skills/us-metrics
     description: Fetch and analyze US economic and social indicators from public data sources.
   - path: skills/agents

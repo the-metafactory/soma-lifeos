@@ -1,6 +1,6 @@
 ---
 name: PrivateInvestigator
-description: Ethical people-finding. USE WHEN find person, locate, reconnect, people search, skip trace. SkillSearch('privateinvestigator') for docs.
+description: "Ethical people-finding via parallel agents across people search, social media, public records and reverse lookups, with confidence-scored results. Use to find or reconnect with a person, skip trace, or identify who is behind a phone number, email, username or image."
 ---
 # PrivateInvestigator - Ethical People Finding
 
@@ -195,3 +195,9 @@ User: "Find Jane Doe's social media, she's a marketing professional in Denver"
 **Related Documentation:**
 - Complete workflow details in `Workflows/` directory
 - Integration with Research skill for parallel agent orchestration
+
+## Gotchas
+
+- **Ethical framework is mandatory.** Legitimate purposes only — reconnection, due diligence, safety. No stalking or harassment.
+- **15 parallel agents can hit rate limits on public records APIs.** Stagger launches if services throttle.
+- **Verify findings across multiple sources.** Single-source results are unreliable.
