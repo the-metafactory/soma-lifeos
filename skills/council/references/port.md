@@ -1,0 +1,26 @@
+# Port reference
+
+Ported from `danielmiessler/PAI`, `LifeOS/install/skills/Council`, commit `fb9aef4640a73feae4c2e6483b26f58491ce2665`. The root [NOTICE.md](../../../NOTICE.md) contains the MIT notice. It replaces the earlier port of commit `2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9`; git keeps that text.
+
+Five of the six upstream files are present under their upstream names: `SKILL.md`, `CouncilMembers.md`, `OutputFormat.md`, `Intents/Debate.md` and `Intents/Quick.md`.
+
+## Adaptations
+
+- Skill names are the Soma names, and `research` stays optional with a web-tool fallback.
+- `## Ideal State` is `## Ideal result`. In `SKILL.md` it holds the text confirmed in S19-pre; the upstream bullets that still apply are under `## Guards`.
+- Members run as the host's own subagents instead of upstream's direct model calls split across two vendors. The transcript says the members share one model lineage, and each member is told to return only its statement.
+- Model levels, model names, the launch command and upstream's timing for the single Quick round go with the direct calls.
+- The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description, `effort` and `context` stay as this member had them.
+- The gotcha about the cost of subagent members is dropped, because it compared them with the direct calls.
+
+## Upstream omissions
+
+- `Setup.md`: it only sets up the second vendor's login and a user-customization overlay, and Soma has neither.
+- The upstream user-customization overlay (the `Data & Config` section) is omitted, because Soma has no such overlay.
+
+## Files from the earlier port that are gone
+
+- `Workflows/Debate.md` and `Workflows/Quick.md`: upstream replaced them with the `Intents/` files of the same names, which state the ideal result and leave the method to the model.
+- `RoundStructure.md`: upstream has none; the three rounds are in `Intents/Debate.md`.
+- The optional `agents` skill composition helper and its manifest grant: upstream has no composition tool.
+- The `Execution Log` section and its manifest grants: upstream has none, and `soma skill check` reports it as ceremony. Logs already written stay where they are.

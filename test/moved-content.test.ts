@@ -7,7 +7,7 @@ const members = [
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
   "interceptor", "webdesign",
 ];
-const reported = ["systems-thinking"];
+const reported = ["council", "systems-thinking"];
 const root = resolve(import.meta.dir, "..", "skills");
 
 // The pinned upstream path is provenance only in these two places; anywhere else it is a reference.
@@ -129,15 +129,6 @@ test("moved members expose each skill name exactly once", () => {
   }
 });
 
-test("council execution steps support composing prompts without agents", () => {
-  for (const [file, step] of [["Debate", "Step 0"], ["Quick", "Step 1"]]) {
-    const workflow = readFileSync(join(root, "council", "Workflows", `${file}.md`), "utf8");
-    const composition = workflow.split(`### ${step}:`)[1]?.split("### Step")[0] ?? "";
-    expect(composition).toContain("When the optional agents skill is installed");
-    expect(composition).toContain("Otherwise write the prompt directly");
-  }
-});
-
 test("model-invoked descriptions retain explicit routing triggers", () => {
   for (const member of ["council", "webdesign"]) {
     const content = readFileSync(join(root, member, "SKILL.md"), "utf8");
@@ -155,7 +146,7 @@ test("science runs prompt experiments with the host's tools", () => {
 test("external thinking integrations have explicit optional fallbacks", () => {
   const integrations = new Map([
     ["be-creative", ["research", "art"]],
-    ["council", ["research", "agents"]],
+    ["council", ["research"]],
     ["science", ["research"]],
     ["systems-thinking", ["art"]],
   ]);
