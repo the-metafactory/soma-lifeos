@@ -7,7 +7,7 @@ const members = [
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
   "interceptor", "webdesign", "art",
 ];
-const reported = ["council", "systems-thinking", "art"];
+const reported = ["council", "systems-thinking", "art", "webdesign"];
 const root = resolve(import.meta.dir, "..", "skills");
 
 // The pinned upstream path is provenance only in these two places; anywhere else it is a reference.
