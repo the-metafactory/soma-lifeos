@@ -1,18 +1,14 @@
 #!/usr/bin/env bun
 /**
- * FillFrame — deterministic full-frame enforcement for Art-skill outputs.
- *
- * Problem this solves: image models persistently leave 10-30% empty margins
- * around the subject, even when the prompt explicitly demands edge-to-edge
- * composition. The Essay intent's MARGIN CHECK was a manual checkbox; this
- * tool makes it a deterministic post-process that fires on every Essay/header
- * generation.
+ * FillFrame — standalone optional square crop/reframe helper.
+ * Invoke it explicitly when an image needs less empty space around its subject.
+ * A subject wider or taller than the input's shorter side will be cropped.
  *
  * What it does:
  *   1. Loads the generated image
  *   2. Detects the subject bounding box (non-background pixels via fuzz match
  *      to corner samples — works on transparent PNGs and solid-color grounds)
- *   3. Crops to that bbox plus a configurable safety inset (default 2%)
+ *   3. Crops around that bbox plus configurable safety padding (default 2%)
  *   4. Resizes back to the target square dimension so the subject now fills
  *      the frame edge-to-edge
  *   5. Reports margin metrics before/after so the workflow knows what shifted
@@ -70,14 +66,17 @@ function parseArgs(): Args {
 }
 
 async function detectBgColor(input: string): Promise<string> {
-  // Sample five points (4 corners + slight inset to avoid jpeg edge artifacts)
+  const { w, h } = await getDimensions(input);
+  const x = Math.min(10, Math.floor((w - 1) / 2));
+  const y = Math.min(10, Math.floor((h - 1) / 2));
+  const points = [`${x},${y}`, `${w - 1 - x},${y}`, `${x},${h - 1 - y}`, `${w - 1 - x},${h - 1 - y}`, `${Math.min(20, w - 1)},${Math.floor(h / 2)}`];
   const samples = await Promise.all(
-    ["10,10", "1014,10", "10,1014", "1014,1014", "20,512"].map(async (p) => {
+    points.map(async (p) => {
       const out = await $`magick ${input} -format ${`%[pixel:p{${p}}]`} info:`.quiet().text();
       return out.trim();
     })
   );
-  // If 3+ samples agree (within 5 fuzz), use that color; else fall back to first corner
+  // Use the most frequent exact sample; ties keep the first corner encountered.
   const counts = new Map<string, number>();
   for (const s of samples) counts.set(s, (counts.get(s) ?? 0) + 1);
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
@@ -118,6 +117,18 @@ export function marginPercents(bbox: Geometry, full: { w: number; h: number }) {
   };
 }
 
+export function squareCrop(bbox: Geometry, full: { w: number; h: number }, inset: number): Geometry {
+  const insetPx = Math.round((Math.min(full.w, full.h) * inset) / 100);
+  const cropX = Math.max(0, bbox.offsetX - insetPx);
+  const cropY = Math.max(0, bbox.offsetY - insetPx);
+  const cropW = Math.min(full.w - cropX, bbox.width + insetPx * 2);
+  const cropH = Math.min(full.h - cropY, bbox.height + insetPx * 2);
+  const sq = Math.max(cropW, cropH);
+  const sqX = Math.max(0, cropX - Math.floor((sq - cropW) / 2));
+  const sqY = Math.max(0, cropY - Math.floor((sq - cropH) / 2));
+  return { width: sq, height: sq, offsetX: Math.min(sqX, full.w - sq), offsetY: Math.min(sqY, full.h - sq) };
+}
+
 async function main() {
   const args = parseArgs();
   if (!existsSync(args.input)) {
@@ -154,23 +165,11 @@ async function main() {
     process.exit(1);
   }
 
-  // Apply safety inset (negative — shrink the bbox by inset% so we don't crop subject edges)
-  const insetPx = Math.round((Math.min(full.w, full.h) * args.inset) / 100);
-  const cropX = Math.max(0, bbox.offsetX - insetPx);
-  const cropY = Math.max(0, bbox.offsetY - insetPx);
-  const cropW = Math.min(full.w - cropX, bbox.width + insetPx * 2);
-  const cropH = Math.min(full.h - cropY, bbox.height + insetPx * 2);
+  const crop = squareCrop(bbox, full, args.inset);
+  const geometry = `${crop.width}x${crop.height}+${crop.offsetX}+${crop.offsetY}`;
+  console.log(`✂️  cropping to ${geometry} then resizing to ${args.targetSize}x${args.targetSize}`);
 
-  // Make the crop square (max of W,H) so the resize keeps proportions and the subject still fills
-  const sq = Math.max(cropW, cropH);
-  const sqX = Math.max(0, cropX - Math.floor((sq - cropW) / 2));
-  const sqY = Math.max(0, cropY - Math.floor((sq - cropH) / 2));
-  const sqXClamped = Math.min(sqX, full.w - sq);
-  const sqYClamped = Math.min(sqY, full.h - sq);
-
-  console.log(`✂️  cropping to ${sq}x${sq}+${sqXClamped}+${sqYClamped} then resizing to ${args.targetSize}x${args.targetSize}`);
-
-  await $`magick ${args.input} -crop ${`${sq}x${sq}+${sqXClamped}+${sqYClamped}`} +repage -resize ${`${args.targetSize}x${args.targetSize}`} ${args.output}`.quiet();
+  await $`magick ${args.input} -crop ${geometry} +repage -resize ${`${args.targetSize}x${args.targetSize}`} ${args.output}`.quiet();
 
   // Re-measure on output
   const outFull = await getDimensions(args.output);
