@@ -2,19 +2,23 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const verifier = new URL("../skills/documents/Tools/VerifySequence.swift", import.meta.url).pathname;
+const verifier = fileURLToPath(new URL("../skills/documents/Tools/VerifySequence.swift", import.meta.url));
 const onMac = test.skipIf(process.platform !== "darwin");
 let workdir: string;
 let binary: string;
 
-function makePdf(contents: string): string {
+function makePdf(...pages: string[]): string {
+  const kids = pages.map((_, index) => `${4 + 2 * index} 0 R`).join(" ");
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
-    "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>",
+    `<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>`,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    `<< /Length ${contents.length} >>\nstream\n${contents}\nendstream`,
+    ...pages.flatMap((contents, index) => [
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + 2 * index} 0 R >>`,
+      `<< /Length ${contents.length} >>\nstream\n${contents}\nendstream`,
+    ]),
   ];
   let pdf = "%PDF-1.4\n";
   const offsets = [0];
@@ -49,6 +53,8 @@ beforeAll(() => {
     "BT /F1 15 Tf 405 637 Td (Dogwood) Tj ET",
   ];
   writeFileSync(join(workdir, "grid.pdf"), makePdf([...grid, "S", ...text].join("\n")));
+  writeFileSync(join(workdir, "partial.pdf"), makePdf(text[0], "0 0 50 50 re f"));
+  writeFileSync(join(workdir, "two.pdf"), makePdf(text[0], text[1]));
   writeFileSync(join(workdir, "blank.pdf"), makePdf(""));
 }, 60_000);
 
@@ -80,4 +86,15 @@ onMac("distinguishes invalid input and unavailable text from a sequence mismatch
   expect(verify(" \n").exitCode).toBe(2);
   expect(verify("Alder", "missing.pdf").exitCode).toBe(2);
   expect(verify("Alder", "blank.pdf").exitCode).toBe(2);
+});
+
+onMac("checks every page and reports unavailable text before mismatches", () => {
+  expect(verify("Alder Birch", "two.pdf").exitCode).toBe(0);
+  expect(verify("Alder Cedar", "two.pdf").exitCode).toBe(1);
+  expect(verify("Alder", "two.pdf").exitCode).toBe(1);
+  for (const reference of ["Alder", "Alder Birch", "Cedar"]) {
+    const result = verify(reference, "partial.pdf");
+    expect(result.exitCode).toBe(2);
+    expect(result.stderr.toString()).toContain("page 2");
+  }
 });

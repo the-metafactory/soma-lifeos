@@ -20,7 +20,7 @@ The published format guides cover creation, editing, and validation. [DOCX](http
 | PPTX | `python-pptx` or PptxGenJS for creation and editing, and LibreOffice for rendering a visual review. |
 | XLSX | `openpyxl` for workbook editing and LibreOffice or Excel for formula calculation. |
 
-- On macOS with Swift and PDFKit, run `swift Tools/VerifySequence.swift expected.txt output.pdf` from the installed skill directory. Supply a complete UTF-8 reference in intended reading order, including any visible headers and footers. Exit 0 confirms a match after Unicode and whitespace normalization, 1 signals a mismatch, and 2 signals invalid input or unavailable text.
+- On macOS with Swift and PDFKit, run `swift Tools/VerifySequence.swift expected.txt output.pdf` from the installed skill directory. Supply a complete UTF-8 reference in intended reading order, including any visible headers and footers. Exit 0 confirms a match after Unicode and whitespace normalization, 1 signals a mismatch, and 2 signals invalid input or unavailable text on any page, including blank and image-only pages.
 - Consulting reports can render local HTML with Playwright Chromium's `page.pdf`.
 - For large PDFs, `qpdf --split-pages=50 input.pdf chunk.pdf` creates sequential page ranges. `pdfinfo input.pdf` reports the expected page count.
 

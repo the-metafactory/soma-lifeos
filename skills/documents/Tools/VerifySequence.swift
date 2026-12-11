@@ -31,24 +31,29 @@ guard let document = PDFDocument(url: URL(fileURLWithPath: CommandLine.arguments
     stop("Cannot open PDF", status: 2)
 }
 
-var actual: [Substring] = []
+var count = 0
+var firstMismatch: Int?
 for index in 0..<document.pageCount {
-    guard let page = document.page(at: index) else {
-        stop("Cannot read page \(index + 1)", status: 2)
+    guard let page = document.page(at: index), let text = page.string else {
+        stop("Cannot extract text from page \(index + 1)", status: 2)
     }
-    actual.append(contentsOf: tokens(page.string ?? ""))
-}
-guard !actual.isEmpty else {
-    stop("PDF has no extractable text", status: 2)
+    let pageTokens = tokens(text)
+    guard !pageTokens.isEmpty else {
+        stop("No extractable text on page \(index + 1)", status: 2)
+    }
+    // Check later pages for extraction failures even after a mismatch.
+    for token in pageTokens {
+        if firstMismatch == nil, count < expected.count, token != expected[count] {
+            firstMismatch = count + 1
+        }
+        count += 1
+    }
 }
 
-for (offset, pair) in zip(expected, actual).enumerated() {
-    if pair.0 != pair.1 {
-        stop("Native text differs at token \(offset + 1)", status: 1)
-    }
+if let offset = firstMismatch {
+    stop("Native text differs at token \(offset)", status: 1)
 }
-guard expected.count == actual.count else {
-    stop("Native token count differs: expected \(expected.count), got \(actual.count)", status: 1)
+guard expected.count == count else {
+    stop("Native token count differs: expected \(expected.count), got \(count)", status: 1)
 }
-
-print("Native sequence matches across \(document.pageCount) page(s), \(expected.count) tokens")
+print("Native sequence matches across \(document.pageCount) page(s), \(count) tokens")
