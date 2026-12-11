@@ -25,6 +25,10 @@ effort: medium
 
 # Agents - Custom Agent Composition System
 
+## Ideal result
+
+A custom role or predefined team of named specialists fits the task, with distinct responsibilities and an explicit coordination boundary. An observer audit returns a read-only continue, halt, or escalate judgment grounded in the activity record.
+
 **Auto-routes when user mentions custom agents, agent creation, or specialized personalities.**
 **Does NOT handle agent teams/swarms — "agent team" or "swarm" = built-in Claude Code `TeamCreate` tool.**
 

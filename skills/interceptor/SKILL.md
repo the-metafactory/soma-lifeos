@@ -6,6 +6,10 @@ effort: medium
 ---
 # interceptor — Stealth Browser Automation
 
+## Ideal result
+
+The requested authorized live-browser check produces visual evidence of the result on the intended site or session. The handoff identifies what was observed and any gaps, with account access and external actions confined to the approved scope.
+
 **Tool:** `interceptor` CLI — Chrome extension that controls the real browser from the inside.
 **Repo:** https://github.com/Hacker-Valley-Media/slop-browser
 **Install:** `~/Projects/interceptor` (built from source — see `Workflows/Update.md`)
