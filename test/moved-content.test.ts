@@ -87,7 +87,7 @@ test("science runs prompt experiments with the host's tools", () => {
   const experiment = readFileSync(join(root, "science", "Workflows", "DesignExperiment.md"), "utf8");
   const section = experiment.split("### Prompt Experiments")[1]?.split("### Feature Experiments")[0] ?? "";
   expect(section).toContain("the host's tools");
-  expect(section).not.toMatch(/evals skill|skills\/evals/);
+  expect(section).not.toMatch(/evals skill|skills\/evals|eval suite/);
 });
 
 test("external thinking integrations have explicit optional fallbacks", () => {

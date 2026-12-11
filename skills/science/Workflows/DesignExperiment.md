@@ -182,9 +182,9 @@ Ask:
 - variant-3: [Modified prompt C - different direction]
 
 **Eval Method:**
-- Run eval suite with each variant
+- Score each variant against the precommitted criteria on the same samples
 - N=100 samples per variant
-- Position swapping enabled
+- For pairwise judging, swap the order of the variants
 - Measure accuracy, format compliance
 
 **Success Criteria (pre-committed):**
