@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 
 const members = [
   "aperture-oscillation", "be-creative", "council", "first-principles", "red-team",
@@ -10,10 +10,15 @@ const members = [
 const reported = ["systems-thinking"];
 const root = resolve(import.meta.dir, "..", "skills");
 
-// The pinned upstream path names the upstream skill; it is provenance, not a reference to it.
-const withoutUpstreamPath = (content: string): string => content.replace(/LifeOS\/install\/skills\/[A-Za-z]+/g, "");
+// The pinned upstream path is provenance only in these two places; anywhere else it is a reference.
+const provenance: Record<string, RegExp> = {
+  "arc-manifest.yaml": /^(upstream:\n  repo: danielmiessler\/PAI\n  path: )LifeOS\/install\/skills\/[A-Za-z]+$/m,
+  "references/port.md": /^(Ported from `danielmiessler\/PAI`, `)LifeOS\/install\/skills\/[A-Za-z]+(?=`, commit )/m,
+};
+const withoutProvenance = (file: string, content: string): string =>
+  provenance[file] ? content.replace(provenance[file], "$1") : content;
 
-const subsystems = /LIFEOS\/|CLAUDE_CONFIG_DIR|~\/\.claude|\bInference\.ts\b|\b(?:Assay|STATVS|Pulse|Vigil)\b/;
+const subsystems = /LIFEOS\/|LifeOS\/install\/|CLAUDE_CONFIG_DIR|~\/\.claude|\bInference\.ts\b|\b(?:Assay|STATVS|Pulse|Vigil)\b/;
 // Upstream skill names at fb9aef4. Compound names count wherever they appear; one-word names are
 // ordinary words too, so they count only where written as a skill reference.
 const compoundNames = [
@@ -54,7 +59,7 @@ function markdownFiles(directory: string): string[] {
 for (const member of members) {
   test(`${member}: documents have no voice-server instructions or obsolete skill names`, () => {
     for (const path of markdownFiles(join(root, member))) {
-      const content = withoutUpstreamPath(readFileSync(path, "utf8"));
+      const content = withoutProvenance(relative(join(root, member), path), readFileSync(path, "utf8"));
       expect(content.match(/^#{2,3} .*Voice (?:Notification|Summary|Completion)/m), path).toBeNull();
       expect(content.match(/localhost:8888\/notify/), path).toBeNull();
       expect(content.match(/\b(?:BeCreative|RedTeam|IterativeDepth|ApertureOscillation|FirstPrinciples|RootCauseAnalysis|SystemsThinking|WorldThreatModel)\b/i), path).toBeNull();
@@ -92,12 +97,24 @@ for (const member of members) {
 for (const member of reported) {
   test(`${member}: no file names a LifeOS subsystem, path or upstream skill name`, () => {
     for (const path of files(join(root, member))) {
-      const content = withoutUpstreamPath(readFileSync(path, "utf8"));
+      const content = withoutProvenance(relative(join(root, member), path), readFileSync(path, "utf8"));
       expect(content.match(subsystems)?.[0], path).toBeUndefined();
       expect(content.match(upstreamSkillName)?.[0], path).toBeUndefined();
     }
   });
 }
+
+test("the upstream path is exempt only in the provenance fields", () => {
+  const path = "LifeOS/install/skills/SystemsThinking";
+  const manifest = `upstream:\n  repo: danielmiessler/PAI\n  path: ${path}\n`;
+  const note = `Ported from \`danielmiessler/PAI\`, \`${path}\`, commit \`abc\`.\n`;
+  expect(withoutProvenance("arc-manifest.yaml", manifest)).not.toContain(path);
+  expect(withoutProvenance("references/port.md", note)).not.toContain(path);
+  for (const [file, content] of [["SKILL.md", note], ["SKILL.md", manifest], ["arc-manifest.yaml", `read: ${path}\n`], ["references/port.md", `Read ${path}.\n`]]) {
+    expect(withoutProvenance(file, content)).toBe(content);
+  }
+  expect(`Read ${path}`).toMatch(subsystems);
+});
 
 test("moved members expose each skill name exactly once", () => {
   const definitions = new Map<string, string>();
