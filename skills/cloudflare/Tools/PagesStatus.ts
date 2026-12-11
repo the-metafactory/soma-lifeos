@@ -58,17 +58,28 @@ export async function readPagesStatus(
   }
 
   const failed = deployment.latest_stage.status === "failure";
-  const logs = failed
-    ? (await get<{ data: DeploymentLog[] }>(
-      new URL(`${deployments}/${encodeURIComponent(deployment.id)}/history/logs`),
-      `Read logs for failed deployment ${deployment.id} (${deployment.latest_stage.name})`,
-    )).data
-    : [];
-  if (!Array.isArray(logs)) {
-    throw new Error(`Cloudflare returned invalid logs for failed deployment ${deployment.id}`);
+  let logs: DeploymentLog[] = [];
+  if (failed) {
+    try {
+      const result = await get<{ data: DeploymentLog[] }>(
+        new URL(`${deployments}/${encodeURIComponent(deployment.id)}/history/logs`),
+        `Read logs for failed deployment ${deployment.id} (${deployment.latest_stage.name})`,
+      );
+      if (!Array.isArray(result.data)) {
+        throw new Error(`Cloudflare returned invalid logs for failed deployment ${deployment.id}`);
+      }
+      logs = result.data;
+    } catch (error) {
+      return { deployment, logs, failed, logError: error instanceof Error ? error.message : String(error) };
+    }
   }
 
   return { deployment, logs, failed };
+}
+
+function terminalText(text: string): string {
+  return text.replace(/[\u0000-\u001f\u007f-\u009f]/g,
+    character => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`);
 }
 
 if (import.meta.main) {
@@ -83,21 +94,22 @@ if (import.meta.main) {
     process.exitCode = 2;
   } else {
     try {
-      const { deployment, failed, logs } = await readPagesStatus(account, project, token, deploymentId);
-      console.log(`Deployment: ${deployment.id}`);
-      console.log(`Created: ${deployment.created_on}`);
-      console.log(`URL: ${deployment.url}`);
-      console.log(`Stage: ${deployment.latest_stage.name} (${deployment.latest_stage.status})`);
+      const { deployment, failed, logs, logError } = await readPagesStatus(account, project, token, deploymentId);
+      console.log(terminalText(`Deployment: ${deployment.id}`));
+      console.log(terminalText(`Created: ${deployment.created_on}`));
+      console.log(terminalText(`URL: ${deployment.url}`));
+      console.log(terminalText(`Stage: ${deployment.latest_stage.name} (${deployment.latest_stage.status})`));
       if (failed) {
+        if (logError) console.error(terminalText(`Failure logs unavailable: ${logError}`));
         for (const log of logs) {
           const timestamp = log.ts ?? log.timestamp;
-          console.log(timestamp ? `[${timestamp}] ${log.message}` : log.message);
+          console.log(terminalText(timestamp ? `[${timestamp}] ${log.message}` : log.message));
         }
-        if (logs.length === 0) console.error("Cloudflare returned no failure log entries.");
+        if (!logError && logs.length === 0) console.error("Cloudflare returned no failure log entries.");
         process.exitCode = 1;
       }
     } catch (error) {
-      console.error(error instanceof Error ? error.message : String(error));
+      console.error(terminalText(error instanceof Error ? error.message : String(error)));
       process.exitCode = 2;
     }
   }
