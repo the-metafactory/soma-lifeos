@@ -17,7 +17,7 @@ A usable verdict from four members with distinct, topic-specific roles and stanc
 
 ## Guards
 
-- All four member briefs are written before the first round runs, each giving a name, the member's role/expertise, the stance they hold, and what they'll push on; no member is a bare built-in agent type with no persona.
+- All member briefs are written before the first round runs, each giving a name, the member's role/expertise, the stance they hold, and what they'll push on; no member is a bare built-in agent type with no persona.
 - The members run on the host's own subagents and share one model lineage, and the transcript says so. A member that failed or did not run is named in the transcript, never silently dropped.
 - Every member argues from the measured facts, files, quotes and constraints the request supplied, so positions engage the actual decision rather than a generic version of it.
 - The transcript shows the members' friction round by round.

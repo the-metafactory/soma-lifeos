@@ -8,7 +8,7 @@ A full structured multi-agent debate on one topic: three rounds and a visible ro
 
 - The transcript shows the full intellectual journey in order: the council header, Round 1 initial positions, Round 2 responses and challenges, Round 3 synthesis, then the Council Synthesis, each in the shape under Output format.
 - Every round-2 and round-3 turn answers a prior member by name, taking up their actual point rather than restating its own opening; a debate where round 2 could swap with round 1 unnoticed produced no friction and added nothing.
-- At least one member's stance shifts or sharpens under pressure; if all four agreed from the start and stayed there, the topic didn't warrant a council.
+- At least one member's stance shifts or sharpens under pressure; if all members agreed from the start and stayed there, the topic didn't warrant a council.
 - The synthesis resolves rather than summarizes: it names the surviving position, the strongest objection still unanswered against it, and what evidence or change would flip the verdict.
 
 ## Anti-criteria
@@ -78,7 +78,7 @@ Post each round as its responses complete. Every member answer follows `OutputFo
 
 ## Tool contract
 
-Write four different member briefs tailored to the topic and run each as one subagent. All four run in parallel within a round (`CouncilMembers.md` § Launch). Each member's prompt is its brief plus the block for that round; rounds 2 and 3 carry the transcript so far. Every prompt ends with "Return only your statement."
+Write the member briefs and run each as one subagent, one per seat (`CouncilMembers.md` § Seats). All members run in parallel within a round (`CouncilMembers.md` § Launch). Each member's prompt is its brief plus the block for that round; rounds 2 and 3 carry the same topic context and the transcript so far. Every prompt ends with "Return only your statement."
 
 ### Round 1
 
@@ -96,12 +96,14 @@ Give your initial position on this topic from your specialized perspective.
 - You'll respond to other council members in Round 2
 ```
 
-### Round 2 (carries the Round 1 transcript)
+### Round 2 (carries the topic context and the Round 1 transcript)
 
 ```
 COUNCIL DEBATE - ROUND 2: RESPONSES & CHALLENGES
 
 Topic: [The topic being debated]
+
+[Same topic context as Round 1, in full]
 
 Here's what the council said in Round 1:
 [Full Round 1 transcript]
@@ -116,12 +118,14 @@ Now respond to the other council members:
 The value is in genuine intellectual friction -- engage with their actual arguments.
 ```
 
-### Round 3 (carries the Round 1 + Round 2 transcripts)
+### Round 3 (carries the topic context and the Round 1 + Round 2 transcripts)
 
 ```
 COUNCIL DEBATE - ROUND 3: SYNTHESIS
 
 Topic: [The topic being debated]
+
+[Same topic context as Round 1, in full]
 
 Full debate transcript so far:
 [Round 1 + Round 2 transcripts]

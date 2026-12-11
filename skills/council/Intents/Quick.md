@@ -60,7 +60,7 @@ Run: "Council: [topic]" for 3-round structured discussion.
 
 ## Tool contract
 
-All four members run in parallel in one round, one subagent each (`CouncilMembers.md` § Launch).
+All members run in parallel in one round, one subagent per seat (`CouncilMembers.md` § Seats and § Launch).
 
 **Each member's prompt is its brief plus:**
 ```

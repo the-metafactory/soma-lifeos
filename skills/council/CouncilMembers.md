@@ -31,6 +31,10 @@ Each member gets 2–4 sentences: a name, their role/expertise, the stance they 
 Example brief:
 > **Mara — real-time systems architect.** Believes push-first. Will defend WebSocket bidirectionality and attack SSE's connection-count limits and reconnection story. Speaks precisely, cites protocol behavior.
 
+### Seats
+
+A council has four seats. A member the user describes takes a seat. When the user describes fewer than four, write briefs for the remaining seats; when they describe more than four, add a seat for each, and every one of them runs and appears in the transcript and verdict.
+
 ### Launch: one subagent per member
 
 Run each member as one subagent on the host's agent tool, with the brief plus the round block as its prompt, all members of a round in parallel. Use the general-purpose agent type, never a specialised built-in type, and pin no model.
