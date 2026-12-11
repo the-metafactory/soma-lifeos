@@ -24,7 +24,7 @@ Every upstream file is present.
 - Upstream `Protocol.md` routes prompt comparisons to its prompt-scoring skill. Soma has no such skill, so the protocol keeps the evidence standard (a paired comparison and a meaningful-difference threshold stated before the run) and names no tool.
 - Upstream's description and `NOT FOR` line name its iterative-depth skill, which Soma retired (the-metafactory/soma#1213). The routing line is dropped.
 - Council, Research, Interceptor, TDD and Worktree become the pack's kebab-case skill names or plain descriptions.
-- `SKILL.md` gains a `Tools` section that keeps the earlier member's optional-integration convention: `research`, `council` and `interceptor`, which `Methodology.md` routes to, each name a fallback. The earlier `development` and `evals` lines go with the workflows that used them.
+- `SKILL.md` gains a `Tools` section that keeps the earlier member's optional-integration convention: `research`, `council` and `interceptor`, which `Methodology.md` routes to, each name a fallback. The earlier `development` and `evals` lines go: neither is a member of this pack (`evals` was retired in #65), and the Development and Evaluation rows in `Protocol.md` name kinds of work, not skills.
 - The `description` keeps the earlier member's wording except the phrases about designing, measuring and iterating experiments, which now belong to a hill-climb.
 
 ## Omitted
