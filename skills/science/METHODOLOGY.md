@@ -310,7 +310,7 @@ Ask:
 | Domain | Tools |
 |--------|-------|
 | **Code** | Worktrees (parallel experiments), TDD, Feature flags |
-| **Prompts** | optional evals skill, A/B testing |
+| **Prompts** | A/B testing |
 | **UI/UX** | Worktrees, browser skill (`agent-browser`), Design variants |
 | **Business** | A/B tests, Small launches, Pilot programs |
 | **Ideas** | Small audience tests, Draft → feedback loops |
@@ -566,15 +566,6 @@ Science manifests as TDD:
 - **Measure** = Run tests
 - **Analyze** = All green?
 - **Iterate** = Refactor
-
-### optional evals skill
-Science manifests as prompt evaluation:
-- **Goal** = Eval criteria
-- **Hypothesize** = Prompt variations
-- **Experiment** = Run evals
-- **Measure** = Scores
-- **Analyze** = Compare to baseline
-- **Iterate** = Refine prompt
 
 ### optional research skill
 Science manifests as investigation:

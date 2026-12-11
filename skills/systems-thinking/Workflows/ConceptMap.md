@@ -153,14 +153,14 @@ CONCEPTS (general → specific):
 - Phases, ISC Quality System, ISA, Capabilities
 - OBSERVE, THINK, PLAN, BUILD, EXECUTE, VERIFY, LEARN
 - FeedbackMemoryConsult, Advisor, LiveProbe, ConflictSurfacing
-- iterative-depth, aperture-oscillation, first-principles, council, red-team, Science, systems-thinking, root-cause-analysis
+- aperture-oscillation, first-principles, council, red-team, Science, systems-thinking, root-cause-analysis
 
 PROPOSITIONS:
 - Algorithm → [has phases] → {OBSERVE, THINK, ..., LEARN}
 - Algorithm → [uses] → ISA
 - Algorithm → [enforces] → ISC Quality System
 - OBSERVE → [selects] → Capabilities
-- Capabilities → [include thinking skills] → {iterative-depth, first-principles, ..., systems-thinking, root-cause-analysis}
+- Capabilities → [include thinking skills] → {aperture-oscillation, first-principles, ..., systems-thinking, root-cause-analysis}
 - THINK → [invokes] → Thinking skills
 - VERIFY → [enforces] → Verification Doctrine
 - Verification Doctrine → [includes] → {LiveProbe, Advisor, ConflictSurfacing}

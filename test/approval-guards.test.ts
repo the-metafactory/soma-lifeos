@@ -5,10 +5,6 @@ import { join, resolve } from "node:path";
 const root = resolve(import.meta.dir, "..", "skills");
 
 const gated: { path: string; action: RegExp }[] = [
-  { path: "system/SKILL.md", action: /\bGitPush\b|git push/ },
-  { path: "system/Workflows/DocumentSession.md", action: /GitPush/ },
-  { path: "system/Workflows/DocumentRecent.md", action: /GitPush/ },
-  { path: "system/Workflows/IntegrityCheck.md", action: /GitPush/ },
   { path: "webdesign/Workflows/DeployDesign.md", action: /wrangler pages deploy\b|vercel deploy|netlify deploy|gh workflow run|aws s3 sync/ },
   { path: "utilities/Cloudflare/SKILL.md", action: /wrangler (?:pages )?deploy\b/ },
   { path: "utilities/Cloudflare/Workflows/Create.md", action: /wrangler deploy/ },

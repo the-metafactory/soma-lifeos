@@ -13,7 +13,6 @@ Check availability before using these integrations in any workflow:
 
 - `development` is optional. If unavailable, use the host's code tools and Git worktrees for isolated experiments.
 - `research` is optional. If unavailable, gather and cite sources with the host's web tools.
-- `evals` is optional. If unavailable, compare variants against precommitted criteria and record the measurements.
 
 Report any fallback used in the result.
 
@@ -84,7 +83,6 @@ ITERATE --> Adjust hypothesis and repeat
 | **Coding** | TDD (Red-Green-Refactor) | development |
 | **Products** | MVP -> Measure -> Iterate | development |
 | **Research** | Question -> Study -> Analyze | research (optional) |
-| **Prompts** | Prompt -> Eval -> Iterate | evals (optional) |
 | **Decisions** | Options -> council -> Choose | council |
 
 ---
@@ -107,7 +105,6 @@ ITERATE --> Adjust hypothesis and repeat
 | **Observe** | Research for context |
 | **Hypothesize** | council for ideas, red-team for stress-test |
 | **Experiment** | Development (Worktrees) for parallel tests |
-| **Measure** | evals for structured measurement |
 | **Analyze** | council for multi-perspective analysis |
 
 ---

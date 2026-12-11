@@ -307,4 +307,3 @@ This system is based on research from:
 - `~/.soma/UNMAPPED/PAI/Prompting.md` (Templating section)
 - `~/.soma/UNMAPPED/History/research/2025-12/2025-12-09-templating-system-research.md`
 - `~/.soma/UNMAPPED/History/learnings/2025-12/2025-12-09-021700_LEARNING_complete-templating-system-and-evals-integration.md`
-- `~/.soma/skills/Evals/SKILL.md`

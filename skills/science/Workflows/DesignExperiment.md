@@ -167,25 +167,7 @@ Ask:
 
 ### Prompt Experiments
 
-**Tool:** optional evals skill; otherwise use the host's tools for the comparison design below.
-
-For prompt experiments, use the optional evals skill when installed; otherwise use the comparison design below with the host's tools.
-
-When installed, evals implements the Science Protocol for prompt engineering.
-
-**Invocation:**
-```
-→ Invoke optional evals skill, ComparePrompts workflow
-→ Follow evals' Science Protocol Alignment checklist
-→ Use evals' statistical rigor (SEM, confidence intervals)
-```
-
-**What evals Provides:**
-- Position swapping (mitigates LLM positional bias)
-- Multi-judge panels (reduces individual model quirks)
-- Statistical significance testing
-- Pre-commitment enforcement
-- Paradigm check when stuck
+**Tool:** the host's tools, with the comparison design below.
 
 ```markdown
 ## Prompt Experiment Design
@@ -199,7 +181,7 @@ When installed, evals implements the Science Protocol for prompt engineering.
 - variant-2: [Modified prompt B]
 - variant-3: [Modified prompt C - different direction]
 
-**Eval Method (via optional evals skill):**
+**Eval Method:**
 - Run eval suite with each variant
 - N=100 samples per variant
 - Position swapping enabled
@@ -209,15 +191,6 @@ When installed, evals implements the Science Protocol for prompt engineering.
 - Variant exceeds baseline by > 5%
 - Statistical significance p < 0.05
 - No regression on secondary metrics
-```
-
-**CLI Quick Reference:**
-```bash
-# Run prompt comparison via optional evals skill
-bun run ~/.soma/skills/evals/EvalServer/cli-run.ts \
-  --use-case <name> \
-  --compare prompts/baseline.md prompts/variant-1.md \
-  --position-swap
 ```
 
 ### Feature Experiments

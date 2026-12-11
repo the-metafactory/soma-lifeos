@@ -13,7 +13,6 @@ Enhance AI creativity using deep thinking + Verbalized Sampling. Combines resear
 
 Check availability before using these integrations in any workflow:
 
-- `evals` is optional. If unavailable, compare variants against precommitted criteria and record the measurements.
 - `research` is optional. If unavailable, gather and cite sources with the host's web tools.
 - `art` is optional. If unavailable, return Mermaid diagram source or image prompts.
 
@@ -109,7 +108,7 @@ User: "deep thinking this architecture problem"
 
 ## Gotchas
 
-- **This is for QUICK divergent brainstorming.** For deep multi-cycle evolutionary ideation, use ideate instead.
+- **This is for QUICK divergent brainstorming.**
 - **Verbalized Sampling requires extended thinking to work.** Don't disable extended thinking when using this skill.
 - **1.6-2.1x diversity claims come from specific benchmark conditions.** Real-world diversity improvement varies with prompt type.
 

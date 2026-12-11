@@ -93,7 +93,7 @@ When termination fires due to diversity collapse, write a clear note to `summary
 
 ## Best For
 
-- Eval set expansion (optional evals skill consumes the output)
+- Eval set expansion
 - Prompt-injection test corpora (_PROMPTINJECTION consumes the output)
 - Writing-style fine-tuning sets ({{PRINCIPAL_NAME}}'s voice samples → expanded corpus)
 - Synthetic Q&A pairs for retrieval evals

@@ -3,9 +3,9 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const members = [
-  "aperture-oscillation", "be-creative", "council", "first-principles", "ideate",
-  "iterative-depth", "red-team", "root-cause-analysis", "science", "systems-thinking",
-  "world-threat-model", "apify", "bright-data", "scraping", "browser", "interceptor", "webdesign",
+  "aperture-oscillation", "be-creative", "council", "first-principles", "red-team",
+  "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
+  "interceptor", "webdesign",
 ];
 const root = resolve(import.meta.dir, "..", "skills");
 
@@ -77,67 +77,28 @@ test("council execution steps support composing prompts without agents", () => {
 });
 
 test("model-invoked descriptions retain explicit routing triggers", () => {
-  for (const member of ["council", "webdesign", "world-threat-model"]) {
+  for (const member of ["council", "webdesign"]) {
     const content = readFileSync(join(root, member, "SKILL.md"), "utf8");
     expect(/^description: .*\b(USE WHEN|Use (when|for|to)) .+$/m.test(content), member).toBe(true);
   }
 });
 
-test("science protocol supports prompt experiments without evals", () => {
-  const protocol = readFileSync(join(root, "science", "Protocol.md"), "utf8");
-  expect(protocol).not.toMatch(/DO NOT build ad-hoc evaluation|use evals\. Period/);
-  const section = protocol.split("### Science → evals")[1]?.split("### evals → Science")[0] ?? "";
-  expect(section).toContain("If unavailable");
-  expect(section).toContain("precommitted criteria");
-  const route = /`(science\/Workflows\/StructuredInvestigation\.md)`/.exec(protocol)?.[1];
-  expect(route).toBeDefined();
-  if (route) expect(statSync(join(root, route)).isFile()).toBe(true);
-});
-
-test("scraping routes to the pack's kebab-case web members", () => {
-  const skill = readFileSync(join(root, "scraping", "SKILL.md"), "utf8");
-  const routes = [...skill.matchAll(/`(\.\.\/[^`]+\/SKILL\.md)`/g)].map(match => match[1]);
-  expect(routes).toEqual(["../bright-data/SKILL.md", "../apify/SKILL.md"]);
-  for (const route of routes) expect(statSync(join(root, "scraping", route)).isFile()).toBe(true);
+test("science runs prompt experiments with the host's tools", () => {
+  const experiment = readFileSync(join(root, "science", "Workflows", "DesignExperiment.md"), "utf8");
+  const section = experiment.split("### Prompt Experiments")[1]?.split("### Feature Experiments")[0] ?? "";
+  expect(section).toContain("the host's tools");
+  expect(section).not.toMatch(/evals skill|skills\/evals/);
 });
 
 test("external thinking integrations have explicit optional fallbacks", () => {
   const integrations = new Map([
-    ["be-creative", ["research", "evals", "art"]],
+    ["be-creative", ["research", "art"]],
     ["council", ["research", "agents"]],
-    ["ideate", ["research", "agents"]],
-    ["science", ["research", "evals"]],
+    ["science", ["research"]],
     ["systems-thinking", ["art"]],
-    ["world-threat-model", ["research"]],
   ]);
   for (const [member, names] of integrations) {
     const skill = readFileSync(join(root, member, "SKILL.md"), "utf8");
     for (const name of names) expect(skill, member).toContain(`\`${name}\` is optional. If unavailable,`);
   }
-  const experiment = readFileSync(join(root, "science", "Workflows", "DesignExperiment.md"), "utf8");
-  expect(experiment).not.toMatch(/optional evals skill.*MANDATORY/);
-});
-
-test("world-threat-model advertises exactly its existing routed workflows", () => {
-  const skill = readFileSync(join(root, "world-threat-model", "SKILL.md"), "utf8");
-  const description = /^description: (.*)$/m.exec(skill)?.[1] ?? "";
-  const routes = [...skill.matchAll(/`Workflows\/([A-Za-z]+)\.md`/g)].map(match => match[1]);
-  expect(routes).toEqual(["TestIdea", "UpdateModels", "ViewModels"]);
-  expect(description).not.toContain("TestScenario");
-  for (const workflow of routes) {
-    expect(description).toContain(workflow);
-    expect(statSync(join(root, "world-threat-model", "Workflows", `${workflow}.md`)).isFile()).toBe(true);
-  }
-});
-
-test("Dream links to the DAYDREAM phase in FullCycle", () => {
-  const dream = readFileSync(join(root, "ideate", "Workflows", "Dream.md"), "utf8");
-  expect(dream).not.toContain("Daydream.md");
-  const target = /\]\(FullCycle\.md#([^)]*)\)/.exec(dream)?.[1];
-  expect(target).toBeDefined();
-  const fullCycle = readFileSync(join(root, "ideate", "Workflows", "FullCycle.md"), "utf8");
-  const anchors = [...fullCycle.matchAll(/^#+ (.*)$/gm)].map(match =>
-    match[1].toLowerCase().replace(/[^\w\- ]/g, "").replace(/ /g, "-"),
-  );
-  expect(anchors).toContain(target);
 });
