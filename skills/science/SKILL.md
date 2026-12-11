@@ -24,6 +24,7 @@ A verdict that traces to evidence judged against a goal and falsifiable hypothes
 - `research` is optional. If unavailable, gather and cite sources with the host's web tools.
 - `council` is optional. If unavailable, ask the principal or a reviewer who did not do the work for the other perspectives.
 - `interceptor` is optional. If unavailable, use the host's browser tools.
+- A hill-climb is optional. If none is installed, run a measured-improvement question through StructuredInvestigation: lock the goal and hypotheses first, then measure each change against them.
 
 Report any fallback used in the result.
 

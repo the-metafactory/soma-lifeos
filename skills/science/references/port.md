@@ -20,7 +20,7 @@ Every upstream file is present.
 ## Adaptations
 
 - `SKILL.md`'s `Ideal State` becomes `Ideal result` with the text the principal confirmed in the-metafactory/soma#1226 (D32). Upstream's other `Ideal State` bullets that still apply moved to `Guards`. The intents' `Ideal State` headings are renamed to `Ideal result` with their text unchanged.
-- Upstream routes measured improvement to its hill-climb skill and links that skill's files. Soma has no such skill in this pack (`optimize` is retired), so the member says a measured improvement is a hill-climb outside Science, names the Hillclimb playbook card where installed, and links nothing. `Methodology.md` no longer claims a tool enforces its invariants in code.
+- Upstream routes measured improvement to its hill-climb skill and links that skill's files. Soma has no such skill in this pack (`optimize` is retired), so the member says a measured improvement is a hill-climb outside Science, names the Hillclimb playbook card where installed, and links nothing. Without a hill-climb, `SKILL.md`'s `Tools` section sends the question through StructuredInvestigation. `Methodology.md` no longer claims a tool enforces its invariants in code.
 - Upstream `Protocol.md` routes prompt comparisons to its prompt-scoring skill. Soma has no such skill, so the protocol keeps the evidence standard (a paired comparison and a meaningful-difference threshold stated before the run) and names no tool.
 - Upstream's description and `NOT FOR` line name its iterative-depth skill, which Soma retired (the-metafactory/soma#1213). The routing line is dropped.
 - Council, Research, Interceptor, TDD and Worktree become the pack's kebab-case skill names or plain descriptions.
