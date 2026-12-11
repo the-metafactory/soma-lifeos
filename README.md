@@ -15,7 +15,7 @@ Two kinds of member, both listed in `arc-manifest.yaml`:
 - **Moved skills.** Skills that came into Soma when `~/.claude/skills` (a PAI install) was migrated on 2026-06-12, and that Soma did not rewrite into its own doctrine. They move here from soma-home so Soma's core holds only what Soma owns.
 - **Ported skills.** Skills first published in LifeOS 8.761.0 that fit a Soma principal, adapted to Soma's runtime: no LifeOS subsystems (STATVS, Assay, Pulse, Vigil) assumed.
 
-Each member carries an `upstream:` block (repo, path, full commit). `NOTICE.md` holds the MIT notice.
+Moved and ported members carry an `upstream:` block (repo, path, full commit). The standalone utilities forks maintain their own implementations. `NOTICE.md` holds the MIT notice.
 
 ## Gate
 
@@ -26,7 +26,7 @@ bun scripts/check-pack.ts
 
 `test/create-skill.test.ts` lints scaffolded skills with `soma skill check`. When the installed `soma` predates that command, set `SOMA_CLI` to an up-to-date Soma checkout's `src/cli.ts`; with neither, those tests are skipped.
 
-`check-pack.ts` checks the library manifest, that every member is `type: skill` with an `upstream:` pin to `danielmiessler/PAI` at a 40-hex commit, that each `SKILL.md` has a matching `name` and a description, and that `arc validate` passes on it.
+`check-pack.ts` checks the library manifest, that every member is `type: skill`, that members outside the standalone utilities forks pin `danielmiessler/PAI` at a 40-hex commit, that each `SKILL.md` has a matching `name` and a description, and that `arc validate` passes on it.
 
 ## Execution logs
 

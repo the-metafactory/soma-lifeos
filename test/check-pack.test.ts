@@ -63,3 +63,12 @@ test("a member pinned to another upstream fails", () => {
   writeFileSync(join(dir, "skills", "demo", "SKILL.md"), "---\nname: demo\ndescription: Demo.\n---\n");
   expect(checkPack(dir)).toBe(1);
 });
+
+test.each([["parser", 0], ["demo", 1]] as const)("pinless member %s has the expected pack status", (name, status) => {
+  const dir = library(`\n  - path: skills/${name}`);
+  const member = join(dir, "skills", name);
+  mkdirSync(member, { recursive: true });
+  writeFileSync(join(member, "arc-manifest.yaml"), `schema: arc/v1\nname: ${name}\nversion: 0.1.0\ntype: skill\ntier: custom\ndescription: Demo.\nlicense: MIT\nauthor: { name: MetaFactory, github: the-metafactory }\ncapabilities:\n  filesystem: { read: [], write: [] }\n  network: []\n  bash: { allowed: false }\n  secrets: []\n`);
+  writeFileSync(join(member, "SKILL.md"), `---\nname: ${name}\ndescription: Demo.\n---\n`);
+  expect(checkPack(dir)).toBe(status);
+});

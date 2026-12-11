@@ -4,6 +4,8 @@ import { basename, relative, resolve, sep } from "node:path";
 
 type Mapping = Record<string, unknown>;
 
+const FORKED_MEMBERS = new Set(["skills/audio-editor", "skills/cloudflare", "skills/documents", "skills/fabric", "skills/parser"]);
+
 const describe = (error: unknown): string => error instanceof Error ? error.message : String(error);
 
 function isMapping(value: unknown): value is Mapping {
@@ -29,6 +31,7 @@ function checkMemberManifest(member: string, path: string, errors: string[]): vo
     const memberManifest = readManifest(member);
     if (memberManifest.type !== "skill") errors.push(`${path}: manifest type must be skill`);
     const upstream = memberManifest.upstream;
+    if (upstream === undefined && FORKED_MEMBERS.has(path)) return;
     if (!isMapping(upstream)) {
       errors.push(`${path}: upstream must be a mapping with repo, path and commit`);
     } else {
