@@ -107,3 +107,13 @@ test("the CLI escapes terminal controls in log timestamps and messages", () => {
   expect(result.stdout).not.toMatch(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/);
   expect(result.exitCode).toBe(1);
 });
+
+test("malformed log entries preserve the known failure and never print partial logs", () => {
+  for (const invalid of [null, {}, { message: 7 }, { message: "bad", ts: {} }]) {
+    const result = runStatusCli({ logs: [{ message: "partial line" }, invalid] });
+    expect(result.stdout).toContain("Stage: build (failure)");
+    expect(result.stdout).not.toContain("partial line");
+    expect(result.stderr).toContain("invalid logs");
+    expect(result.exitCode).toBe(1);
+  }
+});

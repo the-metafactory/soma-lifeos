@@ -9,8 +9,19 @@ interface Deployment {
 
 interface DeploymentLog {
   message: string;
-  ts?: string;
-  timestamp?: string;
+  ts?: string | number;
+  timestamp?: string | number;
+}
+
+function isDeploymentLog(value: unknown): value is DeploymentLog {
+  if (!value || typeof value !== "object" || !("message" in value) || typeof value.message !== "string") {
+    return false;
+  }
+  for (const field of ["ts", "timestamp"] as const) {
+    const timestamp = (value as Partial<DeploymentLog>)[field];
+    if (timestamp !== undefined && typeof timestamp !== "string" && typeof timestamp !== "number") return false;
+  }
+  return true;
 }
 
 interface Envelope<T> {
@@ -61,11 +72,11 @@ export async function readPagesStatus(
   let logs: DeploymentLog[] = [];
   if (failed) {
     try {
-      const result = await get<{ data: DeploymentLog[] }>(
+      const result = await get<{ data: unknown }>(
         new URL(`${deployments}/${encodeURIComponent(deployment.id)}/history/logs`),
         `Read logs for failed deployment ${deployment.id} (${deployment.latest_stage.name})`,
       );
-      if (!Array.isArray(result.data)) {
+      if (!Array.isArray(result.data) || !result.data.every(isDeploymentLog)) {
         throw new Error(`Cloudflare returned invalid logs for failed deployment ${deployment.id}`);
       }
       logs = result.data;
@@ -103,7 +114,7 @@ if (import.meta.main) {
         if (logError) console.error(terminalText(`Failure logs unavailable: ${logError}`));
         for (const log of logs) {
           const timestamp = log.ts ?? log.timestamp;
-          console.log(terminalText(timestamp ? `[${timestamp}] ${log.message}` : log.message));
+          console.log(terminalText(timestamp !== undefined ? `[${timestamp}] ${log.message}` : log.message));
         }
         if (!logError && logs.length === 0) console.error("Cloudflare returned no failure log entries.");
         process.exitCode = 1;
