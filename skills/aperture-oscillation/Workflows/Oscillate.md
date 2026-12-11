@@ -33,7 +33,7 @@ Clearly state both inputs before beginning passes:
  🌐 Strategic Context: [the bigger picture — 1-2 sentences]
 ```
 
-If the tactical target and strategic context are essentially the same thing (no meaningful scope difference), abort and recommend iterative-depth instead.
+If the tactical target and strategic context are essentially the same thing (no meaningful scope difference), abort and say so.
 
 ### Step 2: Pass 1 — Narrow Aperture (Tactical-First)
 
@@ -174,15 +174,6 @@ THINK Phase:
    - Validates that the approach serves both local and system needs
 3. Approach commitment
 ```
-
-## Combining with iterative-depth
-
-aperture-oscillation and iterative-depth are complementary, not competing:
-
-- **iterative-depth first** — understand the problem from multiple analytical angles
-- **aperture-oscillation second** — validate that the proposed solution serves both local and system needs
-
-At Deep (E4) or Comprehensive (E5) effort, using both in sequence produces the richest requirement set: iterative-depth discovers the full problem space, aperture-oscillation ensures the solution fits the system.
 
 ## Agent Mode (for Algorithm delegation)
 

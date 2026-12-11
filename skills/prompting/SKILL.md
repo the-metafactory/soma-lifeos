@@ -83,11 +83,6 @@ const agent = composeAgent(['security', 'skeptical', 'thorough'], task, traits);
 - Uses `RenderTemplate.ts` to compose dynamic agents
 - Maintains agent-specific template: `Agents/Templates/DynamicAgent.hbs`
 
-### Evals Skill
-- Uses eval-specific templates: Judge, Rubric, TestCase, Comparison, Report
-- Leverages `RenderTemplate.ts` for eval prompt generation
-- Eval templates may be stored in `Evals/Templates/` but use Prompting's engine
-
 ### Development Skill
 - References `Standards.md` for prompt best practices
 - Uses `Structure.hbs` for workflow patterns
@@ -144,7 +139,6 @@ The templating system eliminated **~35,000 tokens (65% reduction)** across PAI:
 
 **Related Skills:**
 - Agents - Dynamic agent composition
-- Evals - LLM-as-Judge prompting
 - Development - Spec-driven development patterns
 
 ---

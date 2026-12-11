@@ -82,39 +82,6 @@ Run Test (MEASURE) → Pass/Fail? (ANALYZE) →
 Refactor or Continue (ITERATE)
 ```
 
-### evals (Prompt Optimization)
-
-**The optional evals skill implements the Science Protocol for prompts.**
-
-When installed, use evals for prompt experiments. Otherwise follow the comparison design in [DesignExperiment.md](Workflows/DesignExperiment.md#prompt-experiments) with the host's tools: precommit criteria, compare baseline and variants on the same samples, and record measurements and uncertainty.
-
-```yaml
-skill: evals
-implements: Science
-mapping:
-  goal: Eval criteria (threshold, metrics) - pre-committed before running
-  observe: Baseline prompt performance measurement
-  hypothesize: Prompt variations with FALSIFIABLE claims
-  experiment: Run eval suite with position swapping, multi-judge panels
-  measure: Scores, SEM, confidence intervals
-  analyze: Compare to pre-committed threshold, statistical significance
-  iterate: Refine prompt, try next hypothesis, or declare success
-```
-
-**The Cycle:**
-```
-Define Use Case (GOAL) → Run Baseline (OBSERVE) →
-Generate Variants (HYPOTHESIZE) → Compare Prompts (EXPERIMENT) →
-Collect Scores (MEASURE) → Statistical Analysis (ANALYZE) →
-Pick Winner or Refine (ITERATE)
-```
-
-**evals adds domain-specific rigor:**
-- **Position swapping** - mitigates LLM positional bias
-- **Multi-judge panels** - reduces model quirks (7x cheaper than single large judge)
-- **Reasoning-first scoring** - 13%+ accuracy improvement
-- **Paradigm check** - when to question the entire eval framework
-
 ### Research (Investigation)
 
 ```yaml
@@ -220,8 +187,6 @@ User: "Figure out best auth approach"
            │
            ├──► Experiment: Worktree runs parallel implementations
            │
-           ├──► Measure: optional evals skill compares approaches
-           │
            ├──► Analyze: Science synthesizes results
            │
            └──► Iterate: Pick winner or refine
@@ -236,7 +201,6 @@ User: "Figure out best auth approach"
 | To Skill | Science Provides |
 |----------|------------------|
 | development | Hypothesis to test, success criteria |
-| evals | What to measure, baseline comparison |
 | research | Research questions, scope |
 | council | Options to debate, judgment criteria |
 | Worktree | Variant names, comparison criteria |
@@ -246,7 +210,6 @@ User: "Figure out best auth approach"
 | From Skill | Skill Provides |
 |------------|----------------|
 | development | Test results, coverage metrics |
-| evals | Scores, statistical analysis |
 | research | Findings, evidence quality |
 | council | Synthesis, convergence points |
 | Worktree | Diff analysis, recommendations |
@@ -286,26 +249,6 @@ This is tracked in `Meta/` directory.
 
 ## Bidirectional Skill Integration
 
-### Science → evals
-
-When Science encounters prompt optimization:
-
-1. **Recognize the domain** - "This is a prompt experiment"
-2. **Check availability** - Invoke evals when installed. If unavailable, use the comparison design in [DesignExperiment.md](Workflows/DesignExperiment.md#prompt-experiments) with the host's tools.
-3. **Compare consistently** - Apply precommitted criteria to the baseline and each variant on the same samples. Use evals infrastructure when available.
-4. **Record evidence** - Keep scores, uncertainty, and recommendations, and report which evaluation method was used.
-
-### evals → Science
-
-When evals gets stuck or needs broader framing:
-
-1. **Paradigm check trigger** - 3+ iterations without improvement
-2. **Invoke science explicitly** - `science/Workflows/StructuredInvestigation.md`
-3. **Question the frame** - Is the use case defined correctly? Are we measuring the right thing?
-4. **Return with clarity** - New hypothesis, new direction, or confirmation to continue
-
-**The escalation path:** evals runs implicitly as Science. When implicit fails, go explicit.
-
 ### When Science Orchestrates Across Skills
 
 For problems spanning prompt AND code AND research:
@@ -323,7 +266,7 @@ User: "Improve the summarization pipeline"
            ├──► Observe: Current performance across dimensions
            │
            ├──► Hypothesize: Multiple improvement paths
-           │    ├─ Better prompt (→ optional evals, or host comparison tools)
+           │    ├─ Better prompt (→ host comparison tools)
            │    ├─ Better code (→ Development/Worktree)
            │    └─ Better architecture (→ optional research, or host web tools)
            │
@@ -347,5 +290,3 @@ Science orchestrates; specialist skills execute.
 - Science orchestrates only for cross-domain coordination
 - Scale determines formality level
 - The protocol improves itself through its own application
-- **Use optional evals for prompts, or the host's tools with precommitted comparison criteria**
-- **When evals stalls, escalate to explicit Science workflows**

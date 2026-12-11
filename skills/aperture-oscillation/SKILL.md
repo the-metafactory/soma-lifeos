@@ -11,24 +11,13 @@ Grounded in the observation that LLMs (and humans) produce fundamentally differe
 
 ## Core Concept
 
-Instead of rotating analytical lenses (iterative-depth) or generating divergent ideas (be-creative), aperture-oscillation holds the question constant but shifts the **scope envelope** around it across 3 structured passes:
+Instead of generating divergent ideas (be-creative), aperture-oscillation holds the question constant but shifts the **scope envelope** around it across 3 structured passes:
 
 1. **Narrow Aperture (Tactical-first):** The specific thing is primary. Big-picture context is background. This captures what the component naturally wants to be — its own internal logic and shape.
 
 2. **Wide Aperture (Strategic-first):** The vision/system goal is primary. The specific thing is derived from it. This captures what the system needs the component to be — coherence, alignment, constraints you'd miss thinking locally.
 
 3. **Oscillation (Synthesis):** Feed both outputs. Ask where the tactical and strategic views diverge. The tensions, gaps, and surprises between the two framings are the output — the things neither pass alone would surface.
-
-## How It Differs from iterative-depth
-
-| Dimension | iterative-depth | aperture-oscillation |
-|-----------|---------------|---------------------|
-| **What varies** | Analytical lens (failure, stakeholder, temporal...) | Scope/zoom level (narrow, wide, synthesized) |
-| **Pass count** | 2-8 | 3 (fixed) |
-| **Input** | Single problem statement | Two inputs: tactical target + strategic context |
-| **Output** | Richer requirements from multiple angles | Design tensions between local and system-level views |
-| **Best for** | Requirement discovery, blind spot elimination | Architecture decisions, feature design, system coherence |
-| **When to combine** | Use iterative-depth first (understand the problem), then aperture-oscillation (understand where the solution fits) |
 
 ## Use / Win
 
@@ -62,8 +51,8 @@ Concrete triggers:
 
 ## Gotchas
 
-- **Requires two distinct inputs.** If the tactical target and strategic context are the same thing, aperture-oscillation adds no value — use iterative-depth instead.
-- **3 passes is the right number.** Unlike iterative-depth (2-8), the narrow/wide/synthesis structure is complete at 3. Adding passes would just be lens rotation, which is iterative-depth's job.
+- **Requires two distinct inputs.** If the tactical target and strategic context are the same thing, aperture-oscillation adds no value.
+- **3 passes is the right number.** The narrow/wide/synthesis structure is complete at 3. Adding passes would just be lens rotation.
 - **The synthesis pass is where the value lives.** Passes 1 and 2 are setup. If the synthesis finds no divergence, that's a valid (and valuable) finding — it means the tactical and strategic views are already aligned.
 - **This is a BPE-fragile skill.** Monitor whether smarter models naturally oscillate scope without being prompted. Quarterly test recommended.
 

@@ -84,8 +84,7 @@ Route to the appropriate workflow based on the request.
 **Works well with:**
 - **root-cause-analysis** — RCA is event-layer and pattern-layer; systems-thinking continues down to structure and mental models. Pair them for deep incident analysis.
 - **first-principles** — decompose to axioms, then use systems-thinking to see how axioms interconnect.
-- **iterative-depth** — rotates lenses; systems-thinking is the structural lens.
-- **be-creative / ideate** — generate intervention candidates after identifying the leverage point.
+- **be-creative** — generate intervention candidates after identifying the leverage point.
 - **art** (optional) — render causal loop diagrams, iceberg diagrams, concept maps.
 
 ## Examples

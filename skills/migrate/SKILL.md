@@ -152,7 +152,6 @@ the DA scans the journal, expects a lot of UNCLEAR + WISDOM, walks through each 
 ## Related
 
 - `/interview` — fills gaps by asking questions (not by intaking existing content)
-- `/Telos` Update workflow — edit a single TELOS file directly
 - `/Knowledge` — manage the Knowledge Archive
 - `/_PROFILE` — manage PRINCIPAL_IDENTITY
 

@@ -18,7 +18,6 @@ capabilities:
       - ~/.soma/memory/SKILLS/science/execution.jsonl
       - ~/.soma/memory/SKILLS/science/execution-*.jsonl
       - "./**"
-      - ~/.soma/skills/evals/**
     write:
       - "./**"
       - ~/.soma/memory/SKILLS/science/execution.jsonl
