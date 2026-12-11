@@ -37,7 +37,7 @@ A council has four seats. A member the user describes takes a seat. When the use
 
 ### Launch: one subagent per member
 
-Run each member as one subagent on the host's agent tool, with the brief plus the round block as its prompt, all members of a round in parallel. Use the general-purpose agent type, never a specialised built-in type, and pin no model.
+Run each member as one subagent on the host's agent tool, with the brief plus the round block as its prompt, all members of a round in parallel. When the host runs fewer subagents at once than there are seats, launch the round in batches: no prompt carries another member's output from the same round, and the round ends only when every seat has returned or is reported missing. Use the general-purpose agent type, never a specialised built-in type, and pin no model.
 
 - **Text in, text out:** every round already carries the prior transcript in its prompt, so a member needs no tools unless it must fetch something live (a current number, a doc).
 - **Statement only:** tell each member to return only its statement. A subagent member can otherwise wrap its answer in a report about itself.

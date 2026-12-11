@@ -78,7 +78,7 @@ Post each round as its responses complete. Every member answer follows `OutputFo
 
 ## Tool contract
 
-Write the member briefs and run each as one subagent, one per seat (`CouncilMembers.md` § Seats). All members run in parallel within a round (`CouncilMembers.md` § Launch). Each member's prompt is its brief plus the block for that round; rounds 2 and 3 carry the same topic context and the transcript so far. Every prompt ends with "Return only your statement."
+Write the member briefs and run each as one subagent, one per seat (`CouncilMembers.md` § Seats). All members of a round run in parallel, in batches when the host's limit requires it (`CouncilMembers.md` § Launch). Each member's prompt is its brief plus the block for that round; rounds 2 and 3 carry the same topic context and the transcript so far. Every prompt ends with "Return only your statement."
 
 ### Round 1
 

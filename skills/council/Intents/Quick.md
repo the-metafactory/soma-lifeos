@@ -4,7 +4,7 @@ A fast single-round council perspective check, for sanity checks and quick feedb
 
 ## Ideal result
 
-- The output opens with the Quick Council header and gives every member's immediate take from one single parallel round: a key concern, insight, or recommendation, direct and specific, at 30-50 words max.
+- The output opens with the Quick Council header and gives every member's immediate take from one single round, none seeing another's take: a key concern, insight, or recommendation, direct and specific, at 30-50 words max.
 - A Quick Summary closes the check with the consensus (do they generally agree, and on what), any red flags raised, and a recommendation of Proceed, Reconsider, or Need full debate.
 - When the quick check reveals significant disagreement or complex trade-offs, the output recommends escalating to a full 3-round council debate.
 
@@ -60,7 +60,7 @@ Run: "Council: [topic]" for 3-round structured discussion.
 
 ## Tool contract
 
-All members run in parallel in one round, one subagent per seat (`CouncilMembers.md` § Seats and § Launch).
+All members run in one round, one subagent per seat, in parallel or in batches when the host's limit requires it (`CouncilMembers.md` § Seats and § Launch).
 
 **Each member's prompt is its brief plus:**
 ```
