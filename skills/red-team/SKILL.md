@@ -3,98 +3,75 @@ name: red-team
 description: "Adversarial analysis with parallel expert agents that stress-test ideas, strategies and plans (not systems), then steelman them. Goal: strengthen, not destroy. Use to critique, find weaknesses in or play devil's advocate against an idea."
 effort: high
 ---
+
 # red-team Skill
 
-Military-grade adversarial analysis using parallel agent deployment. Breaks arguments into atomic components, attacks from 32 expert perspectives (engineers, architects, pentesters, interns), synthesizes findings, and produces devastating counter-arguments with steelman representations.
+**Contents:** Ideal result · Guards · Intent Routing · Gotchas · Examples
 
-## Optional Integrations
+Attacks ideas, strategies, plans, designs and judgment-layer question sets to find their weak points before reality does. It breaks an argument into atomic claims, attacks each from several adversarial angles, and ranks what survives by severity. A full run sends the attackers out as the host's own subagents and ends in a steelman plus the strongest counter-argument; a quick run returns the few strongest objections, often inline inside a subagent that may not spawn agents. Targets arguments, not network vulnerabilities. The two intents compose: a synthesis from AdversarialValidation can be stress-tested with ParallelAnalysis.
 
-Check availability before using these integrations in any workflow:
+`first-principles` is optional. If unavailable, decompose the argument and classify its constraints directly.
 
-- `agents` is optional. If unavailable, compose role-and-trait prompts directly with the host's agent tools.
+`research` is optional. If unavailable, gather context and precedents with the host's tools.
+
+`extract-wisdom` is optional. If unavailable, pick the highest-signal critiques directly.
 
 Report any fallback used in the result.
 
-## Workflow Routing
+## Ideal result
 
-Route to the appropriate workflow based on the request.
+It finds the flaw that would collapse the argument among the claims the argument rests on. The other findings are ranked by severity, and each names the claim it breaks and a fix that fits the stated constraints.
 
-**When executing a workflow, output this notification directly:**
+## Guards
 
-```
-Running the **WorkflowName** workflow in the **red-team** skill to ACTION...
-```
+- Every attack lands on the claims the argument rests on, never a pile of nitpicks, and noise is discarded from the ranking.
+- Length follows the requested depth: a quick or inline pass returns the 4-6 strongest objections; a full stress test returns a steelman and a counter-argument (8 points each); designing something new returns one synthesized solution from competing proposals.
+- When the caller says inline or no agents, nothing is dispatched: no subagent is spawned.
 
-| Trigger | Workflow |
-|---------|----------|
-| Red team analysis (stress-test existing content) | `Workflows/ParallelAnalysis.md` |
-| Adversarial validation (produce new content via competition) | `Workflows/AdversarialValidation.md` |
+## Intent Routing
 
----
+| Intent | Trigger | File |
+|----------|---------|------|
+| **ParallelAnalysis** | "red team this", "poke holes", "strongest objection", "quick adversarial pass", "inline, no agents": stress-test existing content | `Intents/ParallelAnalysis.md` |
+| **AdversarialValidation** | "battle of bots", "which approach is better", "help me design/decide X": produce new content via competition | `Intents/AdversarialValidation.md` |
 
-## Quick Reference
+| File | Read when |
+|------|-----------|
+| `Philosophy.md` | framing what a fundamental flaw looks like |
+| `Integration.md` | pairing red-team with `research`, `first-principles` or `extract-wisdom` |
 
-| Workflow | Purpose | Output |
-|----------|---------|--------|
-| **ParallelAnalysis** | Stress-test existing content | Steelman + Counter-argument (8-points each) |
-| **AdversarialValidation** | Produce new content via competition | Synthesized solution from competing proposals |
+## Gotchas
 
-**The Five-Phase Protocol (ParallelAnalysis):**
-1. **Decomposition** - Break into 24 atomic claims
-2. **Parallel Analysis** - 32 agents examine strengths AND weaknesses
-3. **Synthesis** - Identify convergent insights
-4. **Steelman** - Strongest version of the argument
-5. **Counter-Argument** - Strongest rebuttal
-
----
-
-## Context Files
-
-- `Philosophy.md` - Core philosophy, success criteria, agent types
-- `Integration.md` - Skill integration, first-principles usage, output format
-
----
+- **For an engineering approach, prototype first.** Red-team what the prototype found (the Algorithm's Prototype card), not the abstract plan: agents attacking an abstract plan invent theoretical risks. Strategy and business plans stay in scope.
+- **Scale the fan-out to the claim count — more agents generate more volume, not more signal.** Not all findings are equal: rank by severity, discard noise.
+- Subagents attacking judgment-layer question sets often may not spawn agents and ask for an inline pass. Their attack lenses were literal readings, look-alike inputs, injection through untrusted fields, averaging, and rule-order shadowing.
 
 ## Examples
 
 **Attack an architecture proposal:**
 ```
 User: "red team this microservices migration plan"
---> Workflows/ParallelAnalysis.md
+--> Intents/ParallelAnalysis.md
 --> Returns steelman + devastating counter-argument (8 points each)
 ```
 
 **Devil's advocate on a business decision:**
 ```
 User: "poke holes in my plan to raise prices 20%"
---> Workflows/ParallelAnalysis.md
---> Surfaces the ONE core issue that could collapse the plan
+--> Intents/ParallelAnalysis.md
+--> Surfaces the one core issue that could collapse the plan
+```
+
+**Quick inline pass from a subagent:**
+```
+User: "Quick inline pass, no agents: attack this judgment-layer question set for literal readings, look-alikes and injection"
+--> Intents/ParallelAnalysis.md
+--> The 4-6 strongest objections, severity-ranked, each with the claim it breaks and a fix
 ```
 
 **Adversarial validation for content:**
 ```
 User: "battle of bots - which approach is better for this feature?"
---> Workflows/AdversarialValidation.md
+--> Intents/AdversarialValidation.md
 --> Synthesizes best solution from competing ideas
 ```
-
----
-
-**Last Updated:** 2025-12-20
-
-## Gotchas
-
-- **red-team is for attacking IDEAS, not systems.** This skill finds flaws in arguments, strategies, and plans — not network vulnerabilities.
-- **For an engineering approach, prototype first.** Red-team what the prototype found (the Algorithm's Prototype card), not the abstract plan: agents attacking an abstract plan invent theoretical risks. Strategy and business plans stay in scope.
-- **32 adversarial agents generate volume — not all findings are equal.** Rank by severity, discard noise.
-- **The goal is to strengthen, not destroy.** Present weaknesses constructively with remediation paths.
-
-## Execution Log
-
-After each workflow, build a record with the actual UTC timestamp, workflow name, brief input summary, status (`ok` or `error`), and elapsed seconds:
-
-```json
-{"ts":"ISO8601","skill":"red-team","workflow":"WORKFLOW_USED","input":"brief summary","status":"ok","duration_s":0}
-```
-
-Serialize the record with `JSON.stringify(record) + "\n"`. Prefer the host's append-capable file-write tool to append it to `memory/SKILLS/red-team/execution.jsonl` under the Soma home, creating the parent directory if needed. If only replacement writes are available, write this single record to a new `execution-<UTC timestamp>-<unique suffix>.jsonl` in the same directory without replacing any existing file. Use a filename-safe UTC timestamp and a fresh random suffix. Keep all user-derived values in the JSON data, outside shell commands. Logging is complete when the written line parses as one JSON object and prior files and entries are preserved.
