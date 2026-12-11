@@ -3,7 +3,7 @@ name: webdesign
 version: 0.1.0
 type: skill
 tier: custom
-description: "Create, refine, export, integrate, and verify web interfaces through Claude Design."
+description: "Design and verify web interfaces inline in code or via native artboards and design-system sync, with deployment after confirmation."
 license: MIT
 author:
   name: The MetaFactory
@@ -17,16 +17,10 @@ capabilities:
     read:
       - ~/.soma/skills/interceptor/**
       - ./**
-      - /tmp/**
-      - ~/Downloads/**
     write:
       - ./**
-      - /tmp/**
-      - ~/Downloads/**
   # Fixed service hosts; browsing and scraping also contact user-selected target hosts.
   network:
-    - host: claude.ai
-      reason: Drive the authenticated Claude Design interface.
     - host: localhost
       reason: Verify prototypes and integrated designs in the local application.
   bash:

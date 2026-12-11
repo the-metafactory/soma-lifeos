@@ -1,6 +1,6 @@
 # Frontend Design Philosophy
 
-**Contents:** Core Doctrine (upstream, current) · Retained Reference (from the 2026-05 upstream; superseded upstream, kept for the workflows) · Port notes
+**Contents:** Core Doctrine (upstream, current) · Retained Reference (from the 2026-05 upstream; superseded upstream, kept for the intents) · Port notes
 
 > **Attribution.** The aesthetic doctrine in this file is mirrored from Anthropic's open-source `frontend-design` skill, MIT-licensed.
 > Source: https://github.com/anthropics/skills/tree/main/skills/frontend-design
@@ -8,7 +8,7 @@
 > License: MIT (see LICENSE.txt at the skill root for the retained MIT notice).
 > Imported: 2026-09-03 from upstream commit `41bbe19d` ("Update frontend-design skill to avoid generic design defaults", #1713). Previous import 2026-05-08. The upstream text was replaced wholesale in that commit; § Core Doctrine below is the current upstream verbatim, § Retained Reference keeps the prior version's register list and type recipes because the `🎨 AESTHETIC:` and `🔠 TYPE:` lines in `Intents/DirectDesign.md` draw on them, and § Port notes carries the port-specific overrides, clearly marked.
 
-This file is the load-bearing reference for the **DirectDesign** workflow and the brief source for **NativeDesign** artboards. The intents route here for the actual aesthetic content.
+This file is the aesthetic reference for the **DirectDesign** intent and the brief source for **NativeDesign** artboards. The intents route here for the actual aesthetic content.
 
 ---
 
@@ -82,7 +82,7 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 
 ---
 
-### Retained Reference (from the 2026-05 upstream; superseded upstream, kept for the workflows)
+### Retained Reference (from the 2026-05 upstream; superseded upstream, kept for the intents)
 
 The 2026-09 upstream dropped its register list, type-pair table, and timing table in favor of the process above. `Intents/DirectDesign.md` still asks for an explicit register and a named type pair, and the NativeDesign variant briefs use the register list to force divergence, so the tables stay here as a menu. They are inspiration, never a closed list, and the Core Doctrine's calibration list above outranks any row that has become a default.
 

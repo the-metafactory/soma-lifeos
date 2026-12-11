@@ -39,7 +39,7 @@ First-party Claude Design inside the harness: the `/design` artboard workflow pl
 |---------|-------------|
 | **`/design` skill** (research preview, Aug 2026 — announced by @ClaudeDevs) | Brings Claude Design's artboard workflow into the CLI and Desktop, built on artifacts. Generates editable artboards for a UI — multiple variants side by side — the user picks one, tweaks it, then Claude implements it in the codebase. |
 | **`/design-sync` skill + `DesignSync` tool** | Keeps a local component library in sync with a claude.ai/design design-system project — incrementally, one component at a time, never wholesale replace. The `DesignSync` tool (list/read → `finalize_plan` → write/delete) is the programmatic surface. |
-| **`/design` + `/design-sync` CLI commands** (June 2026, GA on paid tiers) | Terminal-driven design create/edit and bidirectional codebase↔Claude Design sync. Official reference: `support.claude.com/en/articles/14604416`. |
+| **`/design` + `/design-sync` CLI commands** (June 2026 third-party report; unverified) | Reported terminal-driven design editing and bidirectional codebase↔Claude Design sync. The report is not confirmed by Anthropic's official release notes; verify commands and access in-session. See [capability evidence](../references/ClaudeDesignCapabilities.md). |
 
 ### Gotchas
 

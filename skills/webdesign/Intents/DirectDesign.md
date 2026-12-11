@@ -67,7 +67,7 @@ Output, in order:
 
 1. **The file(s)** — written to disk at the path declared in the OUTPUT line.
 2. **The aesthetic statement** — `AESTHETIC | TYPE | PALETTE | MOTION` lines, restated.
-3. **The screenshot path** — wherever the browser tool saved the verification image.
+3. **The verification record** — URL, desktop and mobile widths, main task exercised, capture paths and observed console errors, as required by `SKILL.md` § Guards.
 4. **The memorable-element line** — one sentence on what makes this page stick.
 
 ### Inputs

@@ -14,11 +14,11 @@ Producing good web UI usually means either fighting a visual tool that can't tou
 
 #### Path 1 — DirectDesign (default workhorse; the DA writes the design inline)
 
-The design is written directly with Anthropic's open-source `frontend-design` aesthetic doctrine loaded inline. The load-bearing prompt content is mirrored from `github.com/anthropics/skills/tree/main/skills/frontend-design` (MIT-licensed) into `references/FrontendDesignPhilosophy.md` — register list, anti-default rules, type pair recipes, motion vocabulary, color discipline. Self-contained: no runtime dependency, no browser, no auth. This is the path that has shipped every real design this skill has produced. Intent: `DirectDesign`.
+The design is written directly with Anthropic's open-source `frontend-design` aesthetic doctrine loaded inline. The prompt content is mirrored from `github.com/anthropics/skills/tree/main/skills/frontend-design` (MIT-licensed) into `references/FrontendDesignPhilosophy.md` — register list, anti-default rules, type pair recipes, motion vocabulary, color discipline. No Claude Design authentication is needed; the browser is used for verification. Intent: `DirectDesign`.
 
 #### Path 2 — NativeDesign (first-party artboards + design-system sync)
 
-The native `/design` skill (research preview, Aug 2026) brings Claude Design's artboard workflow into the CLI and Desktop, built on artifacts: generate genuinely divergent artboard variants, pick one, tweak it, have Claude implement it. `/design-sync` plus the `DesignSync` tool keep a codebase or component library in sync with a claude.ai/design design-system project — incrementally, never wholesale. This is also the deterministic successor to the retired Interceptor-driven ClaudeDesign path. Workflow: `NativeDesign`.
+The native `/design` skill (research preview, Aug 2026) brings Claude Design's artboard workflow into the CLI and Desktop, built on artifacts: generate genuinely divergent artboard variants, pick one, tweak it, have Claude implement it. `/design-sync` plus the `DesignSync` tool keep a codebase or component library in sync with a claude.ai/design design-system project — incrementally, never wholesale. This replaces the retired browser-driven Claude Design route. Intent: `NativeDesign`.
 
 ### Routing rule
 
@@ -46,15 +46,11 @@ Path 1 (DirectDesign) needs no Claude Design access; completion still requires a
 - **Pinned aesthetic reference.** This port preserves the doctrine at the pack's pinned commit. A newer upstream doctrine is a reviewed pack update, not a runtime overwrite. Project tokens and the brief take precedence over its register menu.
 
 - **Path 3 (ClaudeDesign via Interceptor) was retired 2026-08-17.** The native `/design` artboard workflow made the browser-automation route obsolete before it ever ran end-to-end. The seven intents plus `DriveClaudeDesign.ts`/`ProcessHandoffBundle.ts` and the bundle-spec references live in git history, not the tree. Do not rebuild a browser path for the design canvas.
-- **`/design` is a research preview.** Availability and behavior vary by harness build. Verify the skill exists in-session before promising artboards; DirectDesign remains the proven default until a supervised NativeDesign run lands real gotchas here.
-- **Artboard variants must genuinely diverge.** Brief each variant with a different register/typeface/composition per the design-variety doctrine — three saturations of one idea is a wasted fan-out. The pick step is the /v1-/v2-/v3 approval gate.
+- **NativeDesign details.** Read [NativeDesign](../Intents/NativeDesign.md) for artboard variants, access checks, sync constraints and brief requirements. Shared approval and sync guards live in `SKILL.md` § Guards.
 - **Native-first — code and tokens are the source of truth, Figma is not a dependency.** Import a design system by linking the repo or uploading token/component files, never a `.fig` export. No Figma round-trip in either direction.
-- **`DesignSync` is incremental by contract.** One component at a time, never wholesale replace; writes require a `finalize_plan` locking exact paths. Project type is immutable — verify `PROJECT_TYPE_DESIGN_SYSTEM` via `get_project` before pushing, or `create_project` fresh.
 - **Integration ≠ overwrite.** Output is diffs on top of existing code. A full redesign that replaces existing UI gets flagged and confirmed first.
 - **Design-system-first is the token fix.** The biggest token sink is re-inferring the brand every pass and correcting it. Sync the design system once so every later generation reuses it instead of guessing — the single highest-leverage move against quota burn.
-- **Session quotas.** Claude Design usage shares one pool with chat, Claude Code, and Cowork. Pro is thin for sustained design work; Max recommended.
 - **Output fidelity ≠ production-ready.** Polished visuals still need a verification + a11y pass. Exercise the main task, desktop/mobile layouts and console on the running page through `interceptor` or `browser`; captures and observed behavior support live claims.
-- **Vision doesn't guess.** Unspecified breakpoints, contrast requirements, or dark-mode behavior get defaults that may not match the target app. Be explicit in the brief (`references/InputFormats.md`).
 
 ### Examples
 
