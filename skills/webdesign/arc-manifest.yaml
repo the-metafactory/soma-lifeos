@@ -3,34 +3,24 @@ name: webdesign
 version: 0.1.0
 type: skill
 tier: custom
-description: "Create, refine, export, integrate, and verify web interfaces through Claude Design."
+description: "Design and verify web interfaces inline in code or via native artboards and design-system sync, with deployment after confirmation."
 license: MIT
 author:
   name: The MetaFactory
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/Webdesign/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/Webdesign
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
       - ~/.soma/skills/interceptor/**
-      - ~/.soma/memory/SKILLS/webdesign/execution.jsonl
-      - ~/.soma/memory/SKILLS/webdesign/execution-*.jsonl
       - ./**
-      - /tmp/**
-      - ~/Downloads/**
     write:
       - ./**
-      - /tmp/**
-      - ~/Downloads/**
-      - ~/.soma/memory/SKILLS/webdesign/execution.jsonl
-      - ~/.soma/memory/SKILLS/webdesign/execution-*.jsonl
   # Fixed service hosts; browsing and scraping also contact user-selected target hosts.
   network:
-    - host: claude.ai
-      reason: Drive the authenticated Claude Design interface.
     - host: localhost
       reason: Verify prototypes and integrated designs in the local application.
   bash:
