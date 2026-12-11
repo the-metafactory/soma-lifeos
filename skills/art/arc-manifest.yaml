@@ -1,9 +1,9 @@
 schema: arc/v1
 name: art
-version: 0.1.0
+version: 0.2.0
 type: skill
 tier: custom
-description: Create static illustrations, diagrams, icons, and wallpapers.
+description: Create static illustrations, diagrams, and wallpapers.
 license: MIT
 author:
   name: The MetaFactory

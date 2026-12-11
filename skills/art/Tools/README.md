@@ -5,7 +5,7 @@ Run these from an installed member or set `ART_SKILL_DIR` to its absolute direct
 ## Tools
 
 - `Generate.ts`: image generation, named-intent validation, size checks, reference images and format detection. `--help` lists flags; `--dry-run` validates without API access. Credentials are environment variables only.
-- `RemoveBg.ts`: local background removal to a distinct PNG. Requires an existing `rembg` executable (`REMBG_BIN`, default `~/.local/bin/rembg`). It preserves the source and uses the multi-subject model. No runtime installer is supplied.
+- `RemoveBg.ts`: local background removal to a distinct PNG. Requires an existing `rembg` executable (`REMBG_BIN`, default `~/.local/bin/rembg`) and a locally cached `birefnet-general` model. Provision the model before invoking this tool; first-run model downloads are outside this member's declared network capabilities. It preserves the source and uses the multi-subject model. No runtime installer is supplied.
 - `FillFrame.ts`: optional crop/reframe helper using ImageMagick. Give a distinct output path when the source is unique.
 
 Optional host tools: ImageMagick (`magick`) for composition and channel inspection; `rsvg-convert` for authored SVG to PNG. `open` is a macOS preview command; other hosts can use their image viewer.

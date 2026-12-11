@@ -19,6 +19,10 @@ if (source === destination) {
   process.exit(1);
 }
 const binary = process.env.REMBG_BIN || resolve(homedir(), ".local/bin/rembg");
+if (!existsSync(binary)) {
+  console.error(`rembg not found at ${binary}; set REMBG_BIN`);
+  process.exit(1);
+}
 const child = Bun.spawnSync([binary, "i", "-m", "birefnet-general", source, destination], { stdout: "inherit", stderr: "inherit" });
 if (child.exitCode !== 0) process.exit(child.exitCode || 1);
 const bytes = new Uint8Array(await Bun.file(destination).arrayBuffer());

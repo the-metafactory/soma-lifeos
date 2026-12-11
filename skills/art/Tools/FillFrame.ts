@@ -123,10 +123,10 @@ export function squareCrop(bbox: Geometry, full: { w: number; h: number }, inset
   const cropY = Math.max(0, bbox.offsetY - insetPx);
   const cropW = Math.min(full.w - cropX, bbox.width + insetPx * 2);
   const cropH = Math.min(full.h - cropY, bbox.height + insetPx * 2);
-  const sq = Math.max(cropW, cropH);
+  const sq = Math.min(Math.max(cropW, cropH), full.w, full.h);
   const sqX = Math.max(0, cropX - Math.floor((sq - cropW) / 2));
   const sqY = Math.max(0, cropY - Math.floor((sq - cropH) / 2));
-  return { width: sq, height: sq, offsetX: Math.min(sqX, full.w - sq), offsetY: Math.min(sqY, full.h - sq) };
+  return { width: sq, height: sq, offsetX: Math.max(0, Math.min(sqX, full.w - sq)), offsetY: Math.max(0, Math.min(sqY, full.h - sq)) };
 }
 
 async function main() {

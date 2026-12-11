@@ -2,6 +2,7 @@
 import Replicate from "replicate";
 import { GoogleGenAI } from "@google/genai";
 import { writeFile, readFile } from "node:fs/promises";
+import { existsSync, readdirSync } from "node:fs";
 import { extname, resolve } from "node:path";
 
 type Model = "flux" | "nano-banana" | "nano-banana-pro";
@@ -129,9 +130,7 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
   }
   let availableIntents: string[] = [];
   try {
-    const fs = require("node:fs") as typeof import("node:fs");
-    availableIntents = fs
-      .readdirSync(intentsDir)
+    availableIntents = readdirSync(intentsDir)
       .filter((f: string) => f.endsWith(".md"))
       .map((f: string) => f.replace(/\.md$/, ""))
       .sort();
@@ -140,13 +139,11 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
   }
 
   if (parsed.intentFile) {
-    const fs = require("node:fs") as typeof import("node:fs");
     const resolved = parsed.intentFile.replace(/^~(?=\/)/, process.env.HOME ?? "~");
-    if (!fs.existsSync(resolved) || !resolved.endsWith(".md")) {
-      process.stderr.write(
+    if (!existsSync(resolved) || !resolved.endsWith(".md")) {
+      throw new CLIError(
         `[Generate] REFUSED — --intent-file "${parsed.intentFile}" does not exist or is not a .md intent.\n`
       );
-      process.exit(1);
     }
     process.stderr.write(
       `[Generate] External named intent: ${resolved} (logged for audit; intent discipline satisfied by --intent-file).\n`
@@ -158,8 +155,7 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
     process.stderr.write(
       `[Generate] FREEFORM mode confirmed by caller (--freeform-confirmed). ` +
         `This is logged for audit. The art skill's named intents ` +
-        `(${availableIntents.join(", ")}) are the recommended path; ` +
-        `freeform output quality has historically been rejected.\n`
+        `(${availableIntents.join(", ")}) are the recommended path.\n`
     );
     if (!parsed.intent) return;
   }
@@ -172,7 +168,7 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
       "═══════════════════════════════════════════════════════════════════════════",
       "",
       "  The art skill requires every image generation to run through a named",
-      "  intent. Freeform prompts have a documented rejection rate of ~100%.",
+      "  intent, or an explicit opt-out with --freeform-confirmed.",
       "",
       "  Pass ONE of:",
       "    --intent=<name>          (recommended)",
@@ -190,8 +186,7 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
       "═══════════════════════════════════════════════════════════════════════════",
       "",
     ];
-    process.stderr.write(lines.join("\n"));
-    process.exit(1);
+    throw new CLIError(lines.join("\n"));
   }
   if (!availableIntents.includes(parsed.intent)) {
     const lines = [
@@ -202,8 +197,7 @@ function enforceIntentDiscipline(parsed: Partial<CLIArgs>): void {
       ...availableIntents.map((w) => `  --intent=${w}`),
       "",
     ];
-    process.stderr.write(lines.join("\n"));
-    process.exit(1);
+    throw new CLIError(lines.join("\n"));
   }
 }
 

@@ -7,7 +7,7 @@ Generates sophisticated wallpapers where the <brand> logo is integrated as an em
 ## Ideal result
 
 - A 16:9 wallpaper at 4K+ (5504×3072 or similar) is saved at `$ART_DIR/<output-name>.png` under a kebab-case name, in the style direction and tone (bright and energetic, or muted and subdued) the user asked for.
-- The embossed mark has the shape of `<LOGO_FILE>` (passed as `--reference-image`), never the brand name as text, and its topology matches the reference stroke for stroke (SKILL.md § Facts and gotchas, 2026-06-11).
+- The embossed mark has the shape of `<LOGO_FILE>` (passed as `--reference-image`), never the brand name as text, and its topology matches the reference stroke for stroke (SKILL.md § Facts and gotchas, logo topology).
 - The logo is embossed as texture with only a slight luminosity difference, in the same materials and colors as its surroundings; it is never overlaid, floating or glowing.
 - The logo is small (3-5% of image width) and sits in the bottom left inside the visual content, surrounded by design elements rather than in an empty corner.
 - Colors are only the wallpaper palette (the piece’s wallpaper reference, else the defaults below) on a deep black base, in its muted or bright set; no other hues.
@@ -118,7 +118,6 @@ open -a "Google Chrome" "$ART_DIR"/<output-name>.png
 # Verify saved
 ls -la "$ART_DIR"/<output-name>.png
 
-# Apply only after the principal approves this image.
 # Apply only after the principal approves this image.
 ```
 

@@ -17,7 +17,7 @@ A Mermaid-structured technical diagram (flowchart, sequence, state, class, ER, G
 ## Anti-criteria
 
 - Never declares completion until validation passes.
-- Never runs `RemoveBg.ts` or `--remove-bg` on the diagram: rembg reads thin black linework on a light field as background and strips it to a near-empty ghost (SKILL.md § Facts and gotchas, 2026-05-11 flowchart).
+- Never runs `RemoveBg.ts` or `--remove-bg` on the diagram: rembg reads thin black linework on a light field as background and strips it to a near-empty ghost (SKILL.md § Guards, background removal).
 - Never perfect geometric shapes, ruler-straight arrows, digital precision, smooth curves (too polished), perfect alignment, or vector crispness.
 
 ## Inputs

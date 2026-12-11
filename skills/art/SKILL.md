@@ -1,6 +1,6 @@
 ---
 name: art
-description: "Static visual content via Flux and Nano Banana Pro in 20+ formats: headers, diagrams, Mermaid, D3 dashboards, comics, icons, wallpapers. Output staged to ~/Downloads/. Use for any generated image or illustration."
+description: "Static visual content via Flux and Nano Banana Pro: headers, diagrams, Mermaid, D3 dashboards, comics, wallpapers. Output staged to ~/Downloads/. Use for any generated image or illustration."
 effort: medium
 ---
 
@@ -45,6 +45,8 @@ One image that carries one idea for the deck, page or video it goes into, in tha
 ## Facts and gotchas
 
 The intent files retain upstream composition examples as optional starting points. The piece's reference overrides their defaults for medium, palette, typography and figure treatment. A request to change tone does not by itself change the piece's medium.
+
+People rule: use the piece's reference character design when set. Otherwise use a varied cast whose skin tones, ages and builds the prompt names, spanning a natural range without stereotypes. Keep recurring characters consistent across comic panels.
 
 Text-sensitive diagrams can use authored vector text rendered to PNG, so code identifiers, figures and accented labels remain exact. Preserve screenshot pixels and add an overlay when annotating a real interface. The delivered illustration remains an image rather than an inline SVG replacement for the page.
 
