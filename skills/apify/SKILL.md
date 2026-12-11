@@ -5,6 +5,10 @@ effort: medium
 ---
 # Apify - Social Media & Web Scraping
 
+## Ideal result
+
+The requested collection returns structured records with the requested fields, source provenance, and a clear account of sample limits, unavailable sources, and missing data. Scope stays within the approved collection and data-handling limits.
+
 Direct TypeScript access to 9 popular Apify actors with 99% token savings.
 
 ## Optional Integrations

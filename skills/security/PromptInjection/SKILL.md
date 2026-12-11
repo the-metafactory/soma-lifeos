@@ -13,6 +13,10 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 # PromptInjection Skill
 
+## Ideal result
+
+The handoff records the owner, authorized assessment scope, approved environment, data-handling rules, reporting boundary and stop conditions. Missing written approval or out-of-scope requests are escalated before assessment.
+
 ## 🔒 AUTHORIZATION & ETHICAL USE REQUIREMENTS
 
 **⚠️ CRITICAL - READ BEFORE USE ⚠️**

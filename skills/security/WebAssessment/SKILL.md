@@ -13,6 +13,10 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 # WebAssessment Skill
 
+## Ideal result
+
+The assessment brief records written authorization, in-scope assets, permitted boundaries, owner contact, reporting audience and stop conditions. Work outside those boundaries requires separate approval.
+
 Security assessment infrastructure integrating reconnaissance, threat modeling, and vulnerability testing.
 
 

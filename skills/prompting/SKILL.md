@@ -5,6 +5,10 @@ effort: medium
 ---
 # Prompting - Meta-Prompting & Template System
 
+## Ideal result
+
+A reviewable prompt, reusable template, or validated render meets the requested behavior, names its inputs and output contract, and states unresolved assumptions.
+
 **Invoke when:** meta-prompting, template generation, prompt optimization, programmatic prompt composition, creating dynamic agents, generating structured prompts from data.
 
 ## Overview
