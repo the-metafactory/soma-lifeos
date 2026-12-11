@@ -36,6 +36,7 @@ test("an in-progress Pages deployment returns its stage without requesting logs"
   const result = await readPagesStatus("account", "project", "fixture", undefined, async (url) => {
     requests++;
     expect(url.pathname).toEndWith("/deployments");
+    expect(url.searchParams.get("per_page")).toBe("1");
     return Response.json({ success: true, result: [pending] });
   });
   expect(requests).toBe(1);
@@ -51,7 +52,7 @@ test("failed Pages API responses retain the service error", async () => {
   })).rejects.toThrow("List Pages deployments failed (HTTP 403): 10000: Authentication error");
 });
 
-function runStatusCli(fixture: { logs?: unknown; error?: string }) {
+function runStatusCli(fixture: { logs?: unknown; error?: string; record?: unknown }) {
   const directory = mkdtempSync(join(tmpdir(), "cloudflare-status-"));
   try {
     const preload = join(directory, "fixture.ts");
@@ -63,7 +64,7 @@ function runStatusCli(fixture: { logs?: unknown; error?: string }) {
           if (fixture.error) throw new Error(fixture.error);
           return Response.json({ success: true, result: { data: fixture.logs } });
         }
-        return Response.json({ success: true, result: deployment });
+        return Response.json({ success: true, result: fixture.record ?? deployment });
       };
     `);
     const result = Bun.spawnSync([
@@ -115,5 +116,31 @@ test("malformed log entries preserve the known failure and never print partial l
     expect(result.stdout).not.toContain("partial line");
     expect(result.stderr).toContain("invalid logs");
     expect(result.exitCode).toBe(1);
+  }
+});
+
+test("malformed status fails before the CLI reports success", () => {
+  const result = runStatusCli({ record: { ...deployment, latest_stage: { name: "build", status: {} } } });
+  expect(result.exitCode).toBe(2);
+  expect(result.stdout).toBe("");
+  expect(result.stderr).toContain("invalid Pages deployment");
+});
+
+test("invalid or mismatched deployment fields fail before fetching logs", async () => {
+  for (const record of [
+    { ...deployment, latest_stage: { name: "build", status: {} } },
+    { ...deployment, latest_stage: { name: "build", status: "unknown" } },
+    { ...deployment, latest_stage: { name: "", status: "success" } },
+    { ...deployment, id: {} },
+    { ...deployment, id: "different-deployment" },
+    { ...deployment, url: "not a URL" },
+    { ...deployment, created_on: "invalid" },
+  ]) {
+    let calls = 0;
+    await expect(readPagesStatus("account", "project", "fixture", deployment.id, async () => {
+      calls++;
+      return Response.json({ success: true, result: record });
+    })).rejects.toThrow("invalid Pages deployment");
+    expect(calls).toBe(1);
   }
 });

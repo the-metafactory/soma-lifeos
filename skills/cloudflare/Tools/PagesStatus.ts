@@ -7,6 +7,19 @@ interface Deployment {
   latest_stage: { name: string; status: string };
 }
 
+// https://developers.cloudflare.com/api/pages/deployments/methods/list/
+const stageNames = new Set(["queued", "initialize", "clone_repo", "build", "deploy"]);
+const stageStatuses = new Set(["success", "idle", "active", "failure", "canceled", "skipped"]);
+
+function isDeployment(value: unknown): value is Deployment {
+  if (!value || typeof value !== "object") return false;
+  const { id, url, created_on, latest_stage } = value as Partial<Deployment>;
+  return typeof id === "string" && /^[a-zA-Z0-9_-]+$/.test(id)
+    && typeof url === "string" && URL.canParse(url) && new URL(url).protocol === "https:"
+    && typeof created_on === "string" && Number.isFinite(Date.parse(created_on))
+    && !!latest_stage && stageNames.has(latest_stage.name) && stageStatuses.has(latest_stage.status);
+}
+
 interface DeploymentLog {
   message: string;
   ts?: string | number;
@@ -50,22 +63,30 @@ export async function readPagesStatus(
     const body: Envelope<T> = await response.json().catch((error: unknown) => {
       throw new Error(`${operation} returned an invalid response (HTTP ${response.status})`, { cause: error });
     });
-    if (!response.ok || !body.success || body.result == null) {
+    if (!response.ok || body.success !== true || body.result == null) {
       const errors = body.errors?.map(({ code, message }) => `${code}: ${message}`).join("; ");
       throw new Error(`${operation} failed (HTTP ${response.status})${errors ? `: ${errors}` : ""}`);
     }
     return body.result;
   }
 
-  const deployment = deploymentId
-    ? await get<Deployment>(
+  let deployment: unknown;
+  if (deploymentId !== undefined) {
+    deployment = await get<unknown>(
       new URL(`${deployments}/${encodeURIComponent(deploymentId)}`),
       "Read Pages deployment",
-    )
-    : (await get<Deployment[]>(deployments, "List Pages deployments"))[0];
-
-  if (!deployment?.id || !deployment.latest_stage?.status) {
-    throw new Error("Cloudflare returned no Pages deployment with a known stage status");
+    );
+  } else {
+    const latest = new URL(deployments);
+    latest.searchParams.set("per_page", "1");
+    const results = await get<unknown>(latest, "List Pages deployments");
+    if (!Array.isArray(results) || results.length === 0) {
+      throw new Error("Cloudflare returned no Pages deployments");
+    }
+    deployment = results[0];
+  }
+  if (!isDeployment(deployment) || (deploymentId !== undefined && deployment.id !== deploymentId)) {
+    throw new Error("Cloudflare returned an invalid Pages deployment");
   }
 
   const failed = deployment.latest_stage.status === "failure";
