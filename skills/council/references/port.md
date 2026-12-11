@@ -10,6 +10,7 @@ Five of the six upstream files are present under their upstream names: `SKILL.md
 - `## Ideal State` is `## Ideal result`. In `SKILL.md` it holds the text confirmed in S19-pre; the upstream bullets that still apply are under `## Guards`.
 - Members run as the host's own subagents instead of upstream's direct model calls split across two vendors. The transcript says the members share one model lineage, and each member is told to return only its statement.
 - A host that runs fewer subagents at once than there are seats runs a round in batches, each member still blind to that round's other statements.
+- Each member starts without the parent conversation's history, because a host that passes it on would show later batches the statements of earlier ones.
 - Model levels, model names, the launch command and upstream's timing for the single Quick round go with the direct calls.
 - The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description, `effort` and `context` stay as this member had them.
 - The gotcha about the cost of subagent members is dropped, because it compared them with the direct calls.
