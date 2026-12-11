@@ -30,8 +30,6 @@ artifacts:
     description: "Automate real Chrome sessions and record, replay, and verify browser workflows."
   - path: skills/webdesign
     description: "Create, refine, export, integrate, and verify web interfaces through Claude Design."
-  - path: skills/telos
-    description: "Analyze personal goals and project context, and create reports and dashboards."
   - path: skills/knowledge
     description: "Manage and search a typed knowledge archive with linked notes and provenance."
   - path: skills/migrate
@@ -68,8 +66,6 @@ artifacts:
     description: "Create, validate, improve, and maintain agent skills."
   - path: skills/prompting
     description: "Build and validate reusable prompts and structured templates."
-  - path: skills/evals
-    description: "Evaluate agent behavior with scenarios, graders, and regression suites."
   - path: skills/loop
     description: "Run iterative agent work against explicit completion criteria."
   - path: skills/optimize
