@@ -1,4 +1,7 @@
 import { expect, test } from "bun:test";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { readPagesStatus } from "../skills/cloudflare/Tools/PagesStatus";
 
 const deployment = {
@@ -46,4 +49,61 @@ test("failed Pages API responses retain the service error", async () => {
       errors: [{ code: 10000, message: "Authentication error" }],
     }, { status: 403 });
   })).rejects.toThrow("List Pages deployments failed (HTTP 403): 10000: Authentication error");
+});
+
+function runStatusCli(fixture: { logs?: unknown; error?: string }) {
+  const directory = mkdtempSync(join(tmpdir(), "cloudflare-status-"));
+  try {
+    const preload = join(directory, "fixture.ts");
+    writeFileSync(preload, `
+      const deployment = ${JSON.stringify(deployment)};
+      const fixture = ${JSON.stringify(fixture)};
+      globalThis.fetch = async (url) => {
+        if (String(url).endsWith("/history/logs")) {
+          if (fixture.error) throw new Error(fixture.error);
+          return Response.json({ success: true, result: { data: fixture.logs } });
+        }
+        return Response.json({ success: true, result: deployment });
+      };
+    `);
+    const result = Bun.spawnSync([
+      process.execPath, "--preload", preload,
+      resolve(import.meta.dir, "../skills/cloudflare/Tools/PagesStatus.ts"),
+      "account", "project", deployment.id,
+    ], { env: { CLOUDFLARE_API_TOKEN: "fixture" }, stdout: "pipe", stderr: "pipe" });
+    return {
+      exitCode: result.exitCode,
+      stdout: result.stdout.toString(),
+      stderr: result.stderr.toString(),
+    };
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+test("the CLI preserves failed deployment status when log retrieval times out", () => {
+  const result = runStatusCli({ error: "Log request timed out" });
+  expect(result.stdout).toContain(`Deployment: ${deployment.id}`);
+  expect(result.stdout).toContain(`URL: ${deployment.url}`);
+  expect(result.stdout).toContain("Stage: build (failure)");
+  expect(result.stderr).toContain("Log request timed out");
+  expect(result.exitCode).toBe(1);
+});
+
+test("the CLI preserves failed deployment status when the service returns invalid logs", () => {
+  const result = runStatusCli({ logs: null });
+  expect(result.stdout).toContain(`Deployment: ${deployment.id}`);
+  expect(result.stderr).toContain("invalid logs");
+  expect(result.exitCode).toBe(1);
+});
+
+test("the CLI escapes terminal controls in log timestamps and messages", () => {
+  const result = runStatusCli({ logs: [
+    { ts: "time\r\u001b[2J", message: "error\u001b]52;c;clipboard\u0007\u009b2K\nnext" },
+    { timestamp: "fallback\b", message: "second\u007f" },
+  ] });
+  expect(result.stdout).toContain("[time\\u000d\\u001b[2J] error\\u001b]52;c;clipboard\\u0007\\u009b2K\\u000anext");
+  expect(result.stdout).toContain("[fallback\\u0008] second\\u007f");
+  expect(result.stdout).not.toMatch(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f]/);
+  expect(result.exitCode).toBe(1);
 });
