@@ -37,7 +37,7 @@ artifacts:
   - path: skills/cloudflare
     description: Deploy, verify or troubleshoot Cloudflare Workers and Pages sites.
   - path: skills/utilities
-    description: "Route document processing, parsing, audio editing, Fabric patterns, and developer tools."
+    description: "Route parsing, audio editing, Fabric patterns, and developer tools."
   - path: skills/security-updates
     description: Collect ranked security news, research and breach reports with persistent deduplication.
   - path: skills/speaking
@@ -58,6 +58,8 @@ artifacts:
     description: "Compose custom agents and coordinate parallel agent teams."
   - path: skills/delegation
     description: "Delegate work with clear scope, context, and completion criteria."
+  - path: skills/documents
+    description: Create, edit, validate, and extract content from DOCX, PDF, PPTX, and XLSX files.
   - path: skills/create-cli
     description: "Create and extend command-line tools with reusable design patterns."
   - path: skills/create-skill
