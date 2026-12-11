@@ -30,7 +30,7 @@ effort: medium
 A custom role or named team fits the task, with distinct responsibilities and an explicit coordination boundary. An observer audit returns a read-only continue, halt, or escalate judgment grounded in the activity record.
 
 **Auto-routes when user mentions custom agents, agent creation, or specialized personalities.**
-**Does NOT handle agent teams/swarms — "agent team" or "swarm" = built-in Claude Code `TeamCreate` tool.**
+**A named team here is a predefined collection of roles. Route requests for ad-hoc teams or swarms with shared tasks and messaging to Delegation for `TeamCreate`.**
 
 ## Configuration: Base + User Merge
 
