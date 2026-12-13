@@ -1,5 +1,3 @@
-Adapted from LifeOS `Superior` by Daniel Miessler, `danielmiessler/PAI` at commit `fb9aef4640a73feae4c2e6483b26f58491ce2665` (`LifeOS/install/skills/Superior/`); MIT license in [NOTICE.md](../../../NOTICE.md).
-
 # Superior
 
 Ask how a far more capable mind would build the thing, then list the gaps
@@ -98,5 +96,3 @@ using an explicit unknown or no-material-gap finding where appropriate.
 
 **Biggest lift:** <one gap, expected benefit and uncertainty>
 ```
-
-Use the parent skill's existing execution log after completion.
