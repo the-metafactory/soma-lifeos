@@ -69,7 +69,7 @@ Each agent gets one focused angle and returns as soon as it has findings. **Hard
 
 **Synthesis rules:**
 
-- **Upgrade/downgrade confidence** (tags as defined in `Verify.md` § Output format): Explorer claim `[MED]` + verifier confirmed → `[HIGH]`. Explorer claim `[HIGH]` + verifier contradicted → `[CONFLICT]`
+- **Raise or lower confidence** (tags as defined in `Verify.md` § Output format): Explorer claim `[MED]` + verifier confirmed → `[HIGH]`. Explorer claim `[HIGH]` + verifier contradicted → `[CONFLICT]`
 - **URL check:** every remaining URL goes through the verifier in `../UrlVerificationProtocol.md`; an UNSUPPORTED result is unverified until the page itself has been read, and a URL that does not support its claim is dropped.
 
 Results take ~60-90 seconds; the verifiers run in parallel with the explorers.

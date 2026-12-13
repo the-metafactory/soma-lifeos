@@ -22,15 +22,15 @@ Structured knowledge, signal points and actionable recommendations extracted fro
 **Focus domains:** security, business, research, wisdom, general (auto-detected if not specified)
 
 If `--focus` is not specified, auto-detect from content:
-- **Security**: vulnerability, hack, exploit, cybersecurity, attack, defense
-- **Business**: money, revenue, profit, market, strategy, business
-- **Research**: study, experiment, methodology, findings, academic
-- **Wisdom**: philosophy, principle, life, wisdom, insight, experience
-- **General**: everything else
+- Security: vulnerability, hack, exploit, cybersecurity, attack, defense
+- Business: money, revenue, profit, market, strategy, business
+- Research: study, experiment, methodology, findings, academic
+- Wisdom: philosophy, principle, life, wisdom, insight, experience
+- General: everything else
 
 ### Tool contract
 
-Invocation shape: `<source> [--focus=<domain>]`, reached through the Research skill (no slash command exists for it).
+Invocation shape: `<source> [--focus=<domain>]`, reached through this skill (no slash command exists for it).
 
 **YouTube Videos** (youtube.com, youtu.be):
 ```bash
