@@ -5,6 +5,10 @@ description: "Visual and video content creation: generated images, diagrams, inf
 
 # Media
 
+## Ideal result
+
+The request is routed to the appropriate visual or video capability and produces a reviewable artifact matching the agreed brief, format and intended use. Material production gaps are visible in the handoff.
+
 Unified skill for visual and video content creation.
 
 ## Workflow Routing

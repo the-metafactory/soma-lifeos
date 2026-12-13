@@ -5,6 +5,10 @@ description: "Collect a ranked security news digest with breach reports, researc
 
 # Security updates
 
+## Ideal result
+
+A local, ranked digest links public reporting and identifies unavailable sources. It distinguishes a successful check with no new items from a collection failure. External publication uses a preview and principal confirmation.
+
 Run commands from this member directory. Bun is the only runtime requirement.
 
 1. Run `bun Tools/Collect.ts`. It fetches every entry in [sources.json](sources.json), prints a digest of up to 32 new items, and saves seen-state and the digest under the Soma home. A second run with unchanged sources reports **No new items since last check**.

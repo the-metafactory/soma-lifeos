@@ -5,6 +5,10 @@ effort: medium
 ---
 # CreateCLI
 
+## Ideal result
+
+A usable TypeScript CLI fits the command's complexity, with clear help, argument validation, predictable output and errors, and a verified invocation for the new or changed behavior.
+
 **Automated CLI Generation System**
 
 Generate production-ready TypeScript CLIs with comprehensive documentation, type safety, error handling, and CLI-First Architecture principles.

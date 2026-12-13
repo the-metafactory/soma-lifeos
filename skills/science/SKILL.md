@@ -1,185 +1,54 @@
 ---
 name: science
-description: "The scientific method as a problem-solving algorithm: define the goal, generate at least 3 hypotheses, design experiments, measure, analyze and iterate; with quick-diagnosis and structured-investigation shortcuts. Use to test what might work through experiments."
+description: "The scientific method as a problem-solving algorithm: define the goal, generate at least 3 hypotheses and find the evidence that tells them apart; with quick-diagnosis and structured-investigation shortcuts. Use to diagnose or investigate why something happens."
 effort: high
 ---
-# Science - The Universal Algorithm
 
-**The scientific method applied to everything. The meta-skill that governs all other skills.**
+# Science
 
-## Optional Integrations
+Applies the scientific method to understanding a problem: a checkable goal fixed before evidence, competing falsifiable hypotheses, the evidence that tells them apart, and a decision on what to do next. DefineGoal frames the problem, QuickDiagnosis handles timeboxed debugging, and StructuredInvestigation runs the whole loop at working grade or research grade. Improving a target by measured experiment (hypotheses for a change, experiment design, reading results, iterating) is a hill-climb, a separate measured-improvement loop (the Hillclimb playbook card, where installed); a climb that stalls on a wrong frame comes back here.
 
-Check availability before using these integrations in any workflow:
+## Ideal result
 
-- `development` is optional. If unavailable, use the host's code tools and Git worktrees for isolated experiments.
+A verdict that traces to evidence judged against a goal and falsifiable hypotheses fixed before the evidence was collected. Null and inconclusive results stay visible, and the run ends in a next action or a decision to stop.
+
+## Guards
+
+- Rigor matches the stakes: a quick diagnosis stays timeboxed, a complex problem leaves an auditable record, and a research-grade question gets pre-registration and independent review.
+- Goal achievement and hypothesis support are judged separately.
+- A question that turns into "make this measured number better" leaves Science for a hill-climb with its goal and hypotheses attached.
+- Measurements are specific and reproducible. "It seems better" is not a measurement.
+
+## Tools
+
 - `research` is optional. If unavailable, gather and cite sources with the host's web tools.
+- `council` is optional. If unavailable, ask the principal or a reviewer who did not do the work for the other perspectives.
+- `interceptor` is optional. If unavailable, use the host's browser tools.
+- A hill-climb is optional. If none is installed, run a measured-improvement question through StructuredInvestigation: lock the goal and hypotheses first, then measure each change against them.
 
 Report any fallback used in the result.
 
-## The Universal Cycle
+## Intent Routing
 
-```
-GOAL -----> What does success look like?
-   |
-OBSERVE --> What is the current state?
-   |
-HYPOTHESIZE -> What might work? (Generate MULTIPLE)
-   |
-EXPERIMENT -> Design and run the test
-   |
-MEASURE --> What happened? (Data collection)
-   |
-ANALYZE --> How does it compare to the goal?
-   |
-ITERATE --> Adjust hypothesis and repeat
-   |
-   +------> Back to HYPOTHESIZE
-```
+| Intent | Trigger | File |
+|----------|---------|------|
+| **DefineGoal** | "define the goal", "what are we trying to achieve" | `Intents/DefineGoal.md` |
+| **QuickDiagnosis** | Quick debugging (15-min rule); not for an obvious five-minute fix or creative/generative work, which need no ceremony | `Intents/QuickDiagnosis.md` |
+| **StructuredInvestigation** | "investigate", complex or research-grade investigation | `Intents/StructuredInvestigation.md` |
 
-**The goal is CRITICAL.** Without clear success criteria, you cannot judge results.
+Experiment requests ("what might work", "how do we test", "iterate", "analyze the results", "optimize") on a target with a measurement are a hill-climb, not a Science intent.
 
----
-
-## Workflow Routing
-
-**Output when executing:** `Running the **WorkflowName** workflow in the **science** skill to ACTION...`
-
-### Core Workflows
-
-| Trigger | Workflow |
-|---------|----------|
-| "define the goal", "what are we trying to achieve" | `Workflows/DefineGoal.md` |
-| "what might work", "ideas", "hypotheses" | `Workflows/GenerateHypotheses.md` |
-| "how do we test", "experiment design" | `Workflows/DesignExperiment.md` |
-| "what happened", "measure", "results" | `Workflows/MeasureResults.md` |
-| "analyze", "compare to goal" | `Workflows/AnalyzeResults.md` |
-| "iterate", "try again", "next cycle" | `Workflows/Iterate.md` |
-| Full structured cycle | `Workflows/FullCycle.md` |
-
-### Diagnostic Workflows
-
-| Trigger | Workflow |
-|---------|----------|
-| Quick debugging (15-min rule) | `Workflows/QuickDiagnosis.md` |
-| Complex investigation | `Workflows/StructuredInvestigation.md` |
-
----
-
-## Resource Index
-
-| Resource | Description |
-|----------|-------------|
-| `METHODOLOGY.md` | Deep dive into each phase |
-| `Protocol.md` | How skills implement Science |
-| `Templates.md` | Goal, Hypothesis, Experiment, Results templates |
-| `Examples.md` | Worked examples across scales |
-
----
-
-## Domain Applications
-
-| Domain | Manifestation | Related Skill |
-|--------|---------------|---------------|
-| **Coding** | TDD (Red-Green-Refactor) | development |
-| **Products** | MVP -> Measure -> Iterate | development |
-| **Research** | Question -> Study -> Analyze | research (optional) |
-| **Decisions** | Options -> council -> Choose | council |
-
----
-
-## Scale of Application
-
-| Level | Cycle Time | Example |
-|-------|-----------|---------|
-| **Micro** | Minutes | TDD: test, code, refactor |
-| **Meso** | Hours-Days | Feature: spec, implement, validate |
-| **Macro** | Weeks-Months | Product: MVP, launch, measure PMF |
-
----
-
-## Integration Points
-
-| Phase | Skills to Invoke |
-|-------|-----------------|
-| **Goal** | council for validation |
-| **Observe** | Research for context |
-| **Hypothesize** | council for ideas, red-team for stress-test |
-| **Experiment** | Development (Worktrees) for parallel tests |
-| **Analyze** | council for multi-perspective analysis |
-
----
-
-## Key Principles (Quick Reference)
-
-1. **Goal-First** - Define success before starting
-2. **Hypothesis Plurality** - NEVER just one idea (minimum 3)
-3. **Minimum Viable Experiments** - Smallest test that teaches
-4. **Falsifiability** - Experiments must be able to fail
-5. **Measure What Matters** - Only goal-relevant data
-6. **Honest Analysis** - Compare to goal, not expectations
-7. **Rapid Iteration** - Cycle speed > perfect experiments
-
----
-
-## Anti-Patterns
-
-| Bad | Good |
-|-----|------|
-| "Make it better" | "Reduce load time from 3s to 1s" |
-| "I think X will work" | "Here are 3 approaches: X, Y, Z" |
-| "Prove I'm right" | "Design test that could disprove" |
-| "Pretend failure didn't happen" | "What did we learn?" |
-| "Keep experimenting forever" | "Ship and learn from production" |
-
----
-
-## Quick Start
-
-1. **Goal** - What does success look like?
-2. **Observe** - What do we know?
-3. **Hypothesize** - At least 3 ideas
-4. **Experiment** - Minimum viable tests
-5. **Measure** - Collect goal-relevant data
-6. **Analyze** - Compare to success criteria
-7. **Iterate** - Adjust and repeat
-
-**The answer emerges from the cycle, not from guessing.**
-
-## Gotchas
-
-- **Hypothesis-test-analyze is the core loop.** Don't skip the hypothesis step — going straight to testing is just trial-and-error, not science.
-- **Minimum 3 hypotheses before testing.** Single-hypothesis testing is confirmation bias.
-- **Measurements must be specific and reproducible.** "It seems better" is not a measurement.
-- **Full cycle is for systematic investigation.** For quick debugging, use quick diagnosis mode.
+| File | Read when |
+|------|-----------|
+| `Methodology.md` | running or measuring an investigation: execution invariants and tool routing |
+| `Protocol.md` | handing work to a specialist skill, sizing formality by scale, or receiving a stalled climb; also the contract a skill follows when its body says it implements the Science protocol |
+| `Templates.md` | a record's status values or its compact form |
+| `Examples.md` | interpreting improvement when the goal is still unmet, or an aggregate score against failed criteria |
 
 ## Examples
 
-**Example 1: Quick diagnosis**
-```
-User: "figure out why Surface time filters show stale items"
-→ Quick diagnosis mode
-→ Hypothesis: timestamp format mismatch in D1
-→ Test: query D1 for actual stored format
-→ Analyze: compare stored vs expected format
-→ Result: ISO string vs Unix timestamp mismatch
-```
+- "Why is this test flaky?" → QuickDiagnosis: a one-sentence GOAL, H1-H3 with falsifiers, the cheapest discriminating test first.
 
-**Example 2: Full systematic investigation**
-```
-User: "experiment with different prompt structures for better output"
-→ Full cycle mode
-→ 3+ hypotheses generated
-→ Controlled experiments with measurements
-→ Analysis identifies winning approach
-→ Iterates until convergence
-```
+- "What might work to cut churn?" → a hill-climb: churn is a measured product number, so it is a metric climb.
 
-## Execution Log
-
-After each workflow, build a record with the actual UTC timestamp, workflow name, brief input summary, status (`ok` or `error`), and elapsed seconds:
-
-```json
-{"ts":"ISO8601","skill":"science","workflow":"WORKFLOW_USED","input":"brief summary","status":"ok","duration_s":0}
-```
-
-Serialize the record with `JSON.stringify(record) + "\n"`. Prefer the host's append-capable file-write tool to append it to `memory/SKILLS/science/execution.jsonl` under the Soma home, creating the parent directory if needed. If only replacement writes are available, write this single record to a new `execution-<UTC timestamp>-<unique suffix>.jsonl` in the same directory without replacing any existing file. Use a filename-safe UTC timestamp and a fresh random suffix. Keep all user-derived values in the JSON data, outside shell commands. Logging is complete when the written line parses as one JSON object and prior files and entries are preserved.
+- A weeks-long decision needing methodology review and statistical rigor → StructuredInvestigation at research grade: pre-registered goal, five or more hypotheses, independent review recorded.

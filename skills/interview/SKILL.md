@@ -5,6 +5,10 @@ description: "Phased conversational interview across PAI context files: TELOS, I
 
 # Interview — phased conversational context review + fill
 
+## Ideal result
+
+The principal has reviewed or filled the agreed personal-context areas. The record reflects statements they confirmed, leaves unanswered points visible, preserves required backups, and identifies what changed.
+
 ## What this skill does
 
 Runs a **phased conversational interview** across every PAI context file. Phase 1 (foundational TELOS) is the core — the DA always reviews it first, even if files look "complete," because foundational context is never actually done. Only after Phase 1 does the interview move to IDEAL_STATE dimensions, preferences, and identity.

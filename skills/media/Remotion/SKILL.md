@@ -5,6 +5,10 @@ description: Programmatic video creation with React. USE WHEN video, animation, 
 
 # Remotion
 
+## Ideal result
+
+The requested React-based composition is runnable and produces a checked preview or render with the agreed duration, dimensions, assets, and motion. The result identifies any missing input or render failure.
+
 Create professional videos programmatically with React.
 
 ## Customization

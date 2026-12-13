@@ -6,6 +6,10 @@ description: "Open-source intelligence on people, companies, domains and threat 
 
 # OSINT and People Search
 
+## Ideal result
+
+The handoff identifies the permitted purpose, subjects, information categories and approval boundary. It states what remains outside scope and records a stop or escalation when authority or privacy protections are unresolved.
+
 Public-source intelligence and ethical people-finding workflows.
 
 ## Workflow Routing

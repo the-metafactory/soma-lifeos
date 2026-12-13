@@ -6,6 +6,10 @@ effort: medium
 
 # Delegation — Agent Orchestration & Parallelization
 
+## Ideal result
+
+Work is assigned with clear ownership and integration points. The execution arrangement fits the work's state dependencies, and the caller receives a consolidated result with verification and remaining blockers.
+
 **Auto-invoked by the Algorithm when work can be parallelized or requires agent specialization.**
 
 ## 🚨 CRITICAL ROUTING — Two COMPLETELY Different Systems

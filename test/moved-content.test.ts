@@ -5,9 +5,9 @@ import { join, relative, resolve } from "node:path";
 const members = [
   "aperture-oscillation", "be-creative", "council", "first-principles", "red-team",
   "root-cause-analysis", "science", "systems-thinking", "apify", "bright-data", "browser",
-  "interceptor", "webdesign",
+  "interceptor", "webdesign", "art",
 ];
-const reported = ["red-team", "systems-thinking"];
+const reported = ["council", "systems-thinking", "art", "webdesign", "science", "first-principles", "be-creative", "red-team"];
 const root = resolve(import.meta.dir, "..", "skills");
 
 // The pinned upstream path is provenance only in these two places; anywhere else it is a reference.
@@ -129,15 +129,6 @@ test("moved members expose each skill name exactly once", () => {
   }
 });
 
-test("council execution steps support composing prompts without agents", () => {
-  for (const [file, step] of [["Debate", "Step 0"], ["Quick", "Step 1"]]) {
-    const workflow = readFileSync(join(root, "council", "Workflows", `${file}.md`), "utf8");
-    const composition = workflow.split(`### ${step}:`)[1]?.split("### Step")[0] ?? "";
-    expect(composition).toContain("When the optional agents skill is installed");
-    expect(composition).toContain("Otherwise write the prompt directly");
-  }
-});
-
 test("model-invoked descriptions retain explicit routing triggers", () => {
   for (const member of ["council", "webdesign"]) {
     const content = readFileSync(join(root, member, "SKILL.md"), "utf8");
@@ -145,18 +136,11 @@ test("model-invoked descriptions retain explicit routing triggers", () => {
   }
 });
 
-test("science runs prompt experiments with the host's tools", () => {
-  const experiment = readFileSync(join(root, "science", "Workflows", "DesignExperiment.md"), "utf8");
-  const section = experiment.split("### Prompt Experiments")[1]?.split("### Feature Experiments")[0] ?? "";
-  expect(section).toContain("the host's tools");
-  expect(section).not.toMatch(/evals skill|skills\/evals|eval suite/);
-});
-
 test("external thinking integrations have explicit optional fallbacks", () => {
   const integrations = new Map([
     ["be-creative", ["research", "art"]],
-    ["council", ["research", "agents"]],
-    ["science", ["research"]],
+    ["council", ["research"]],
+    ["science", ["research", "council", "interceptor"]],
     ["systems-thinking", ["art"]],
   ]);
   for (const [member, names] of integrations) {

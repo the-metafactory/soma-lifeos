@@ -1,27 +1,23 @@
 schema: arc/v1
 name: science
-version: 0.1.0
+version: 0.2.0
 type: skill
 tier: custom
-description: "Apply hypotheses, experiments and measured iteration to problem solving."
+description: "Diagnose and investigate problems with a locked goal, falsifiable hypotheses and discriminating evidence."
 license: MIT
 author:
   name: The MetaFactory
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/Science/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/Science
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
-      - ~/.soma/memory/SKILLS/science/execution.jsonl
-      - ~/.soma/memory/SKILLS/science/execution-*.jsonl
       - "./**"
     write:
       - "./**"
-      - ~/.soma/memory/SKILLS/science/execution.jsonl
-      - ~/.soma/memory/SKILLS/science/execution-*.jsonl
   network: []
   bash:
     allowed: true

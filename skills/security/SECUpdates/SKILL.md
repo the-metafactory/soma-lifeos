@@ -15,6 +15,10 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 # SECUpdates Skill
 
+## Ideal result
+
+The request stays within the approved public reporting sources, audience and distribution scope. Any proposed external release or expansion of access is routed for approval.
+
 **Purpose:** Aggregate security news from multiple sources into crisp, ranked updates across three categories.
 
 ## Sources

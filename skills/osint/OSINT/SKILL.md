@@ -4,6 +4,10 @@ description: Open source intelligence gathering. USE WHEN OSINT, due diligence, 
 ---
 # OSINT Skill
 
+## Ideal result
+
+The handoff records documented authorization, permitted subjects and public-information categories, use limits, and privacy conditions. Work outside the approved boundary is recorded as a stop or escalation.
+
 Open Source Intelligence gathering for authorized investigations.
 
 ---

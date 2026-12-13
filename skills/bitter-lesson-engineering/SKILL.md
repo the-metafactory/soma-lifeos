@@ -5,6 +5,10 @@ description: "Audit an instruction file for over-prompting, redundancy and unnec
 
 # Bitter lesson engineering
 
+## Ideal result
+
+The named instruction document has a reviewable inventory of what to cut and keep, with evidence for each decision and acceptance conditions and guards preserved in the proposed result.
+
 Audit an explicitly supplied instruction file, rule by rule. The core question is: would a smarter model make this instruction unnecessary?
 
 ## Target and scope

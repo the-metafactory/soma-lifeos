@@ -10,19 +10,14 @@ author:
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/Council/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/Council
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
-      - ~/.soma/memory/SKILLS/council/execution.jsonl
-      - ~/.soma/memory/SKILLS/council/execution-*.jsonl
       - "./**"
-      - ~/.soma/skills/agents/**
     write:
       - "./**"
-      - ~/.soma/memory/SKILLS/council/execution.jsonl
-      - ~/.soma/memory/SKILLS/council/execution-*.jsonl
   network: []
   bash:
     allowed: true

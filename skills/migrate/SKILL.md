@@ -5,6 +5,10 @@ description: "Intake external content (markdown, CLAUDE.md, cursorrules, Obsidia
 
 # Migrate — external-content intake and classification
 
+## Ideal result
+
+The import has a reviewable disposition for each item, with provenance and a destination in the agreed taxonomy. The committed result reflects only eligible or explicitly approved placements, with unresolved classifications left visible.
+
 ## What this skill does
 
 Migrates content into the PAI structure from external sources. Unlike `/interview` (which asks the user questions to fill gaps), `/migrate` **already has the content** — it just needs to classify each chunk and route it to the right PAI destination.

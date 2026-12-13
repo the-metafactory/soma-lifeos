@@ -1,78 +1,59 @@
-# council Members
+# Council Members
 
-Compose each council member with the optional agents skill's ComposeAgent tool when installed; otherwise write a role-and-trait prompt directly. They are NEVER built-in agent types.
+Council members are personas you write inline, tailored to the topic, then run as the host's own subagents (§ Launch).
 
-## CRITICAL: No Built-In Agent Types
+## Why inline briefs
 
-**NEVER use built-in agent types (Architect, Designer, Engineer, PerplexityResearcher, Silas, etc.) for council members.** Built-in types are generic — they have no knowledge of the debate topic and produce shallow, generic perspectives.
+A model called with no persona has no stake in the topic and produces bland agreement. Council needs members who disagree on the merits. The friction comes from each member having a distinct role, expertise, and stance — which you supply in the brief.
 
-council members need topic-specific role-and-trait prompts so they have:
-- Unique personalities and voices matched to the debate
-- Domain expertise relevant to the specific topic
-- Distinct analytical approaches that create genuine friction
+## How to Create Council Members
 
-## How to Create council Members
+### Choosing perspectives
 
-### Step 1: Analyze the Topic
-
-Before composing agents, determine what perspectives would create the most productive friction for THIS specific debate. Don't use generic roles — design roles around the topic.
+Design the roles around the perspectives that create the most productive friction for this specific debate, not from a generic list.
 
 **Example — "Should we use WebSockets or SSE?"**
-- Agent 1: Real-time systems architect (traits: `technical,analytical,systematic`)
-- Agent 2: Frontend DX advocate (traits: `ux,enthusiastic,pragmatic`)
-- Agent 3: Ops/reliability skeptic (traits: `technical,skeptical,cautious`)
-- Agent 4: Industry researcher (traits: `research,comparative,thorough`)
+- Real-time systems architect who defends push-first bidirectional transport
+- Frontend-DX advocate who wants the simplest thing that ships
+- Ops/reliability skeptic who distrusts long-lived connections
+- Industry researcher who weighs precedent and adoption data
 
 **Example — "Is AI overhyped?"**
-- Agent 1: AI infrastructure builder (traits: `technical,enthusiastic,systematic`)
-- Agent 2: Security practitioner skeptic (traits: `security,skeptical,meticulous`)
-- Agent 3: Pragmatic engineer (traits: `technical,pragmatic,analytical`)
-- Agent 4: Evidence-based researcher (traits: `research,analytical,comparative`)
+- AI infrastructure builder who ships with these tools daily
+- Security practitioner skeptic who has seen the failure modes
+- Pragmatic engineer focused on real-world trade-offs
+- Evidence-based researcher who wants the numbers
 
-### Step 2: Compose Each Agent
+### The brief
 
-When the optional agents skill is installed, run the command below. Otherwise write the prompt directly using the selected role, traits, and debate question, then continue to Step 3.
+Each member gets 2–4 sentences: a name, their role/expertise, the stance they hold, and what they'll push on and attack. That paragraph is the whole persona.
 
-```bash
-bun run ~/.soma/skills/agents/Tools/ComposeAgent.ts \
-  --traits "technical,analytical,systematic" \
-  --task "Debate: Should we use WebSockets or SSE?" \
-  --output json
-```
+Example brief:
+> **Mara — real-time systems architect.** Believes push-first. Will defend WebSocket bidirectionality and attack SSE's connection-count limits and reconnection story. Speaks precisely, cites protocol behavior.
 
-Each call returns: name, voice, voice_id, color, traits, and a full prompt with unique personality.
+### Seats
 
-### Step 3: Launch with general-purpose
+A council has four seats. A member the user describes takes a seat. When the user describes fewer than four, write briefs for the remaining seats; when they describe more than four, add a seat for each, and every one of them runs and appears in the transcript and verdict.
 
-**ALWAYS use `subagent_type: "general-purpose"` — NEVER use static types.**
+### Launch: one subagent per member
 
-```typescript
-Agent({
-  description: "council member 1 - systems architect",
-  prompt: <composedAgentPrompt + round instructions + topic context>,
-  subagent_type: "general-purpose",
-  model: "sonnet"
-})
-```
+Run each member as one subagent on the host's agent tool, with the brief plus the round block as its prompt, all members of a round in parallel. When the host runs fewer subagents at once than there are seats, launch the round in batches: no prompt carries another member's output from the same round, and the round ends only when every seat has returned or is reported missing. Use the general-purpose agent type, never a specialised built-in type, and pin no model.
+
+- **Fresh context:** start every member with none of this conversation's history, so its prompt is all it knows. Some hosts hand a subagent the parent's whole conversation by default, including statements already collected; turn that off at launch. If the host cannot, the transcript says which members saw other statements and so were not independent.
+- **Text in, text out:** every round already carries the prior transcript in its prompt, so a member needs no tools unless it must fetch something live (a current number, a doc).
+- **Statement only:** tell each member to return only its statement. A subagent member can otherwise wrap its answer in a report about itself.
+- **One lineage:** the members share one model lineage and so its blind spots. The transcript says so.
+- **Missing member:** report a member that failed in the transcript, then re-run it or proceed without it.
 
 ## Default Perspective Slots
 
-When the user doesn't specify council members, compose 4 agents covering these perspective types (but with topic-specific traits):
+When the user doesn't specify members, cover these four perspectives — but write each one tailored to the topic, not as a generic role:
 
-| Slot | Purpose | Example Trait Combos |
-|------|---------|---------------------|
-| **Builder** | Has built things in this domain | `technical,enthusiastic,systematic` |
-| **Skeptic** | Challenges assumptions, finds flaws | `[domain],skeptical,meticulous` |
-| **Pragmatist** | Implementation reality, trade-offs | `technical,pragmatic,analytical` |
-| **Analyst** | Data, precedent, external evidence | `research,analytical,comparative` |
+| Slot | Purpose |
+|------|---------|
+| **Builder** | Has built things in this domain; argues from what actually ships |
+| **Skeptic** | Challenges assumptions, finds the flaws and failure modes |
+| **Pragmatist** | Implementation reality, cost, and trade-offs |
+| **Analyst** | Data, precedent, and external evidence |
 
-The specific traits should be tailored to the topic, not generic.
-
-## Anti-Patterns
-
-| Scenario | WRONG | RIGHT |
-|----------|-------|-------|
-| Any council debate | `Agent(subagent_type="Architect")` | Topic-specific prompt → `Agent(subagent_type="general-purpose")` |
-| Security topic | `Agent(subagent_type="Silas")` | Role prompt with `security,adversarial,bold` traits |
-| Design question | `Agent(subagent_type="Designer")` | Role prompt with `ux,enthusiastic,exploratory` traits |
-| Research needed | `Agent(subagent_type="PerplexityResearcher")` | Role prompt with `research,thorough,comparative` traits |
+The slots are a starting guide. Adjust the mix to the topic — a pure design question may want two builders and a user advocate instead.

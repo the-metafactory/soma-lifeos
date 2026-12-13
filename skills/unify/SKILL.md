@@ -5,6 +5,10 @@ description: "Check whether rules, skills and goals work in harmony; use for a h
 
 # Unify
 
+## Ideal result
+
+A checked, read-only report compares the agreed rules, skills and goals, cites both paths and line ranges for conflicts, and identifies useful tensions and coverage gaps. Changes require separate authorization.
+
 Find where inputs reinforce each other, sustain a useful tension, duplicate a job,
 drift in meaning, or demand incompatible outcomes. Judge aims and mechanisms,
 not just similar words. Keep recommendations read-only until the principal

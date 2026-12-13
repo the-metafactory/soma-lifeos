@@ -5,6 +5,10 @@ description: Find conference calls for papers by topic and region, prioritize de
 
 # Speaking
 
+## Ideal result
+
+Opportunity discovery lists verified open calls ranked by deadline, with topic fit, location, organizer link and payment status. A requested draft fits the selected call, grounds personal claims in supplied facts, and stays local until the principal approves submission.
+
 ## Find open calls
 
 1. Read the effective config: `--config PATH`, otherwise `config.json` under the private state directory if present, otherwise the bundled [config.json](config.json). It owns the topics, matching terms, region and monitored organizer pages. Run tools from this member directory with Bun.

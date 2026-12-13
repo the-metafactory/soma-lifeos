@@ -6,9 +6,9 @@ const root = resolve(import.meta.dir, "..", "skills");
 
 const gated: { path: string; action: RegExp }[] = [
   { path: "webdesign/Workflows/DeployDesign.md", action: /wrangler pages deploy\b|vercel deploy|netlify deploy|gh workflow run|aws s3 sync/ },
-  { path: "utilities/Cloudflare/SKILL.md", action: /wrangler (?:pages )?deploy\b/ },
-  { path: "utilities/Cloudflare/Workflows/Create.md", action: /wrangler deploy/ },
-  { path: "utilities/Cloudflare/Workflows/Troubleshoot.md", action: /push fixes|Commit and push/ },
+  { path: "cloudflare/SKILL.md", action: /wrangler (?:pages )?deploy\b/ },
+  { path: "cloudflare/Workflows/Create.md", action: /wrangler deploy/ },
+  { path: "cloudflare/Workflows/Troubleshoot.md", action: /push fixes|Commit and push/ },
 ];
 
 for (const { path, action } of gated) {

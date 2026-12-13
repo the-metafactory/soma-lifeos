@@ -4,6 +4,10 @@ description: "Ethical people-finding via parallel agents across people search, s
 ---
 # PrivateInvestigator - Ethical People Finding
 
+## Ideal result
+
+The intake records the legitimate purpose, authority, consent and privacy constraints before any people-related work. It identifies when a request must stop and who can resolve uncertainty.
+
 ## Core Principle
 
 **PUBLIC DATA ONLY** - No hacking, pretexting, or authentication bypass. All techniques are legal and ethical.
