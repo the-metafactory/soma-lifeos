@@ -10,23 +10,17 @@ author:
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/BeCreative/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/BeCreative
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
-      - ~/.soma/memory/SKILLS/be-creative/execution.jsonl
-      - ~/.soma/memory/SKILLS/be-creative/execution-*.jsonl
       - ~/.soma/memory/SKILLS/be-creative/synthetic-data/**
       - "./**"
     write:
       - "./**"
-      - ~/.soma/memory/SKILLS/be-creative/execution.jsonl
-      - ~/.soma/memory/SKILLS/be-creative/execution-*.jsonl
       - ~/.soma/memory/SKILLS/be-creative/synthetic-data/**
-  network:
-    - host: generativelanguage.googleapis.com
-      reason: Send the problem statement to Gemini through the llm CLI in the TechnicalCreativityGemini3 workflow.
+  network: []
   bash:
     allowed: true
   secrets: []
