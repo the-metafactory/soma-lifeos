@@ -39,10 +39,11 @@ A raw fetch gives the page rather than a summary. Each redirect hop is checked b
 
    Every request gets its own body file, so parallel checks never read each other's page. A `curl` that fails prints nothing, and there is no body to check.
 
-3. On a 3xx, the printed redirect URL is the new `$URL`: go back to step 1, at most 5 hops. Otherwise this is the final URL. On a 2xx, search the body file this request printed (`$PAGE`):
+3. On a 3xx, the printed redirect URL is the new `$URL`: go back to step 1, at most 5 hops. Otherwise this is the final URL. On a 2xx, search the body file this request printed. A later shell call does not keep `page`, so set it to that path again:
 
    ```bash
-   rg -i -F -- "$PHRASE" "$PAGE"
+   page='<body path printed in step 2>'
+   rg -i -F -- "$PHRASE" "$page"
    ```
 
 Put `$URL` and `$PHRASE` in through quoted heredocs, since both come from outside.
