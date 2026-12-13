@@ -1,5 +1,3 @@
-Adapted from LifeOS `Pareto` by Daniel Miessler, `danielmiessler/PAI` at commit `fb9aef4640a73feae4c2e6483b26f58491ce2665` (`LifeOS/install/skills/Pareto/`); MIT license in [NOTICE.md](../../../NOTICE.md).
-
 # Pareto
 
 Map a topic's vital few: the people, sources and ideas that explain most of it,
@@ -14,33 +12,33 @@ there is no reasonable default. Record the research date and scope before the
 sweep. A specific factual question belongs to a normal research depth mode;
 entity due diligence follows the OSINT routing in `../SKILL.md`.
 
-## 2. Sweep with research's existing agents
+## 2. Sweep with four lenses
 
-Use the agent dispatch pattern in `StandardResearch.md`, with these four lenses:
+One pass per lens, as subagents where the host has them and as search calls in the session where it does not:
 
-| Existing agent | Research question |
+| Vendor | Research question |
 | --- | --- |
-| ClaudeResearcher | Which foundational people, sources and ideas shaped this topic, and what was the past consensus? |
-| GeminiResearcher | What is today's mainstream view, and which communities or perspectives does it overlook? |
-| GrokResearcher | Who is ahead of or challenging the mainstream, what are they arguing, and what evidence distinguishes their work? |
-| PerplexityResearcher | Which recent primary publications, projects or results show the topic's current direction? |
+| Claude | Which foundational people, sources and ideas shaped this topic, and what was the past consensus? |
+| Gemini | What is today's mainstream view, and which communities or perspectives does it overlook? |
+| Grok | Who is ahead of or challenging the mainstream, what are they arguing, and what evidence distinguishes their work? |
+| Perplexity | Which recent primary publications, projects or results show the topic's current direction? |
 
-Give each agent the scope, its lens and one focused search query. Ask for up to
+Give each pass the scope, its lens and one focused search query. Ask for up to
 three strong candidates rather than a long link list. Each candidate must include
 its title, person or project, URL, source publication date (or "unknown"), central
 idea, reason it matters and confidence tag. Reach is optional and must carry its
 source and observation date; "unknown" is preferable to an invented metric.
 
-Use only the search, fetch and verification capabilities already used by research.
-If a named agent is unavailable, assign its lens to an available research agent,
+Use only the search, fetch and verification capabilities the other research intents use.
+If a named vendor is unavailable, assign its lens to an available one,
 or perform that search directly with the host's existing web search. Name the
-actual agents and fallbacks in the report; never imply independent cross-checking
+actual vendors and fallbacks in the report; never imply independent cross-checking
 when one researcher covered all lenses. A failed source narrows coverage rather
 than aborting the run. Record every failed or unread source.
 
 Finish this step with a deduplicated candidate set and a coverage record. If an
 era or frontier claim lacks evidence, allow one focused follow-up round using
-the same agents and capabilities, then report the remaining gap.
+the same passes and capabilities, then report the remaining gap.
 
 ## 3. Select the vital few
 
@@ -105,6 +103,5 @@ Before delivery, check that all sections are present, each era claim has a dated
 citation or an explicit evidence gap, and frontier claims explain their departure
 from the mainstream. Remove unverifiable links and qualify affected claims.
 
-Save reports and working notes according to the Pareto rule in
-[File Organization](../SKILL.md#file-organization), then append the run's entry
-as described in [Execution Log](../SKILL.md#execution-log).
+Save the report and working notes in the run's work directory, or where the
+request names.
