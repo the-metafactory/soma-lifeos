@@ -35,6 +35,8 @@ Attacks an argument from many diverse perspectives and returns its strongest obj
 
 **Claims attacked:** [numbered atomic claims]
 
+**Findings in descending severity:**
+
 1. [Severity: critical | high | medium | low] [The objection, one or two sentences]
    Breaks: [claim #N: the claim or rule it attacks]
    Fix: [remediation within the stated constraints]
@@ -78,7 +80,7 @@ Attacks an argument from many diverse perspectives and returns its strongest obj
 **Assessment:** [One sentence on the argument's fundamental soundness after analysis]
 ```
 
-Each point is self-contained, uses plain language, attacks a real weakness, and builds toward the strongest possible objection. The sequence should escalate in impact and make the reader say "I hadn't thought of that."
+Each point is self-contained, uses plain language, and names the claim or checkpoint it breaks and a concrete fix that fits the brief. Lead with the fundamental flaw and order the remaining objections by descending severity.
 
 ## Tool contract
 

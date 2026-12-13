@@ -25,6 +25,8 @@ It finds the flaw that would collapse the argument among the claims the argument
 ## Guards
 
 - Every attack lands on the claims the argument rests on, never a pile of nitpicks, and noise is discarded from the ranking.
+- Lead the final critique with the failure that would collapse the argument. Put the remaining findings in explicitly labelled descending severity order. For every finding, including the lead, give the claim or checkpoint it breaks (with its identifier when available), why it fails, and one concrete fix. Keep these details when combining subagent findings into the final reply.
+- Check each proposed fix against the stated requirements. If a requirement prevents a fix, name the conflict and give a concrete way to contain or verify the failure within the current constraints. Flag any change to the requirements as a decision for the principal.
 - Length follows the requested depth: a quick or inline pass returns the 4-6 strongest objections; a full stress test returns a steelman and a counter-argument (8 points each); designing something new returns one synthesized solution from competing proposals.
 - When the caller says inline or no agents, nothing is dispatched: no subagent is spawned.
 
