@@ -1,6 +1,6 @@
-# Static local paths and fixed service hosts only. These mechanical copies retain
-# source integrations; a capability-enforcing host must separately grant selected
-# input/output paths, legacy context/data paths, and research or lookup hosts.
+# No fixed network host or secret is declared. A capability-enforcing host must
+# separately grant research hosts, selected input and output paths, and any API
+# key a route reads from the environment.
 schema: arc/v1
 name: research
 version: 0.1.0
@@ -13,8 +13,8 @@ author:
   github: the-metafactory
 upstream:
   repo: danielmiessler/PAI
-  path: Packs/Research/src
-  commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+  path: LifeOS/install/skills/Research
+  commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
 capabilities:
   filesystem:
     read:
@@ -23,8 +23,6 @@ capabilities:
     write:
       - ./**
       - /tmp/**
-      - "${SOMA_HOME}/memory/SKILLS/research/**"
-      - "${SOMA_HOME}/memory/SKILLS/execution.jsonl"
   network:
     []
   bash:
