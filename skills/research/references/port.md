@@ -35,3 +35,7 @@ Ported from `danielmiessler/PAI`, `LifeOS/install/skills/Research`, commit `fb9a
 - `Workflows/Enhance.md`: upstream routes content enhancement to the Fabric `improve_writing` pattern.
 - `MigrationNotes.md`: history of an earlier installation's migration.
 - The `Execution Log` section. Logs already written stay where they are.
+
+## Private evaluation evidence
+
+The three past research requests, their seeded background files, both concatenated markdown variants, the rubric, transcripts and report stay under the Soma home's `evals/ablation/`. The rubric is the ideal result of S20-pre D23 alone, per the principal's ruling on node #57.
