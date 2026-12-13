@@ -10,7 +10,7 @@ A small seed corpus expanded into a diverse, schema-valid, deduplicated N-exampl
 - Every accepted example passed all three acceptance checks: schema validation, near-duplicate dedupe (rejected when `Tools/Diversity.ts dedupe` gives TF-IDF cosine > 0.85 against any seed or accepted example), and confidence sanity (dropped when the model assigned `confidence > 0.20`, too typical, probably a rephrased seed).
 - Every turn after the first had all examples accepted so far in its input and sampled from confidence < 0.10, and later turns' accepted examples sit further into the tails than earlier ones, pushed outward as the corpus grew.
 - The run stopped when any termination condition was true (target N reached; the last turn rejected ≥40% of generations as semantic duplicates; three consecutive turns produced <2 accepted examples), and a diversity-collapse stop left a clear note in `summary.md` giving the actual diversity ceiling for this seed.
-- `summary.md` reports the diversity index (`Tools/Diversity.ts index`, 1 minus mean pairwise TF-IDF cosine) for the seed and for the final corpus, and the corpus index is the higher of the two.
+- `summary.md` reports the diversity index (`Tools/Diversity.ts index`, 1 minus mean pairwise TF-IDF cosine) for the seed and for the final corpus, and the corpus index is the higher of the two. A `null` index (fewer than two examples) does not meet this.
 - `seed.json`, `schema.json`, `generations.jsonl` (every accepted example with provenance), `rejected.jsonl` (every rejected example with reason) and `summary.md` (final stats) exist under `memory/SKILLS/be-creative/synthetic-data/{slug}/` under the Soma home (`$SOMA_HOME`, default `~/.soma`), and the response points the user at them.
 
 ## Anti-criteria

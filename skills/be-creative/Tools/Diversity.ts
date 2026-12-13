@@ -19,6 +19,7 @@
  *            non-duplicate candidate. duplicate = maxSimilarity > threshold. Exit 0.
  *   index    {n, meanPairwiseSimilarity, diversityIndex} per file, where
  *            diversityIndex = 1 - mean pairwise similarity (0 = all identical, 1 = no shared terms).
+ *            Both values are null for fewer than two examples.
  *
  * @author LifeOS System
  * @version 1.0.0
@@ -38,7 +39,9 @@ function leaves(v: unknown, out: string[]): void {
 export function terms(example: unknown): string[] {
   const parts: string[] = [];
   leaves(example, parts);
-  const words = parts.join(" ").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const text = parts.join(" ").toLowerCase();
+  const words = text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (!words.length) return [text.trim()];
   const bigrams = words.slice(1).map((w, i) => `${words[i]} ${w}`);
   return [...words, ...bigrams];
 }
@@ -79,11 +82,12 @@ export function dedupe(accepted: unknown[], candidates: unknown[], threshold = D
   });
 }
 
-export function diversityIndex(examples: unknown[]): { n: number; meanPairwiseSimilarity: number; diversityIndex: number } {
+export function diversityIndex(examples: unknown[]): { n: number; meanPairwiseSimilarity: number | null; diversityIndex: number | null } {
+  if (examples.length < 2) return { n: examples.length, meanPairwiseSimilarity: null, diversityIndex: null };
   const vecs = vectorize(examples.map(terms));
   let sum = 0, pairs = 0;
   for (let i = 0; i < vecs.length; i++) for (let j = i + 1; j < vecs.length; j++) { sum += cosine(vecs[i], vecs[j]); pairs++; }
-  const mean = pairs ? sum / pairs : 0;
+  const mean = sum / pairs;
   return { n: examples.length, meanPairwiseSimilarity: Number(mean.toFixed(4)), diversityIndex: Number((1 - mean).toFixed(4)) };
 }
 

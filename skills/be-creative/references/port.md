@@ -12,6 +12,7 @@ Every upstream file except `Setup.md` is present under its upstream name: `SKILL
 - Multi-round evolution belongs to an upstream skill that this pack does not have, so the routing to it is replaced by a guard that says this skill runs one pass.
 - Synthetic-data output goes to `memory/SKILLS/be-creative/synthetic-data/{slug}/` under the Soma home.
 - The `Diversity.ts` commands run from the skill's directory.
+- `Diversity.ts` differs from upstream in two edge cases: an example with no words is compared by its whole text, so identical copies count as duplicates, and `index` returns `null` for fewer than two examples where upstream returns 1.
 - `SyntheticDataExpansion.md` no longer names the upstream eval skill among its consumers.
 - The `research` and `art` optional integrations in `SKILL.md` are this pack's addition.
 - The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description and `effort` stay as this member had them.

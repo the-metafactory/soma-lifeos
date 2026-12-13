@@ -38,6 +38,20 @@ test("dedupe rejects a copy of an accepted example or an earlier candidate and k
   expect(lines(result.out).map(row => [row.duplicate, row.nearest])).toEqual([[true, 0], [false, null], [true, 2]]);
 });
 
+test("identical examples without any words count as duplicates", () => {
+  const accepted = file("emoji-accepted.json", JSON.stringify(["🎉🎉"]));
+  const candidates = file("emoji-candidates.json", JSON.stringify(["🎉🎉", "?!", "?!", "🚀"]));
+  const result = run("dedupe", "--accepted", accepted, "--candidates", candidates);
+  expect(lines(result.out).map(row => row.duplicate)).toEqual([true, false, true, false]);
+  expect(lines(run("index", file("emoji-same.json", '["🎉", "🎉"]')).out)[0].diversityIndex).toBe(0);
+});
+
+test("index is null for fewer than two examples", () => {
+  const result = run("index", file("empty.jsonl", ""), file("single.json", '["red apple pie"]'));
+  expect(result.code).toBe(0);
+  expect(lines(result.out).map(row => [row.n, row.diversityIndex])).toEqual([[0, null], [1, null]]);
+});
+
 test("a malformed input file exits non-zero and names the file", () => {
   const broken = file("broken.jsonl", '{"example": "unterminated\n');
   const result = run("index", broken);
