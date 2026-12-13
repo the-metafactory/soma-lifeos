@@ -80,11 +80,14 @@ Layer 3: Skill("bright-data") or Skill("apify"), used within the target site's t
 **Pre-fetch: Markdown Content Negotiation (Cloudflare).** Sites behind Cloudflare (Pro+) that have enabled [Markdown for Agents](https://blog.cloudflare.com/markdown-for-agents/) serve server-side converted markdown via `Accept: text/markdown`. Non-Cloudflare sites simply ignore the header -- zero downside. The `bright-data` skill runs the same pre-check.
 
 ```bash
-curl -q -sS --globoff --noproxy '*' --connect-to "::$IP:" --proto '=https,http' -H "Accept: text/markdown" -D headers.txt -o response.md -w '%{http_code} %{redirect_url}\n' "$URL"
-head -5 response.md
+body=$(mktemp /tmp/research-body.XXXXXX) && headers=$(mktemp /tmp/research-headers.XXXXXX) &&
+  result=$(curl -q -sS --globoff --noproxy '*' --connect-to "::$IP:" --proto '=https,http' -H "Accept: text/markdown" -D "$headers" -o "$body" -w '%{http_code} %{redirect_url}' "$URL") &&
+  printf 'result %s\nbody %s\nheaders %s\n' "$result" "$body" "$headers" &&
+  case $result in 2??\ *) head -5 "$body" ;; esac
 ```
 
-- `$URL` goes in through a quoted heredoc, `$IP` and any redirect follow `../UrlVerificationProtocol.md` § Route notes (each hop checked before it is requested), and `response.md` keeps the whole body for extraction and archiving
+- `$URL` goes in through a quoted heredoc, `$IP` and any redirect follow `../UrlVerificationProtocol.md` § Route notes (each hop checked before it is requested), and the printed `body` file holds the whole response for extraction and archiving
+- Every request gets its own files. Use a body only when `curl` succeeded with a 2xx status, then copy it into the run's work directory under a name for that URL
 - Also check `Content-Type: text/markdown` header and `x-markdown-tokens` header
 - Cloudflare may report `content-type: text/html` even when the body is markdown, so judge by the body format, not the header
 - If body is HTML → proceed to WebFetch as normal

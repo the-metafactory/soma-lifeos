@@ -1,6 +1,6 @@
 # Verify
 
-Research findings checked by an independent verifier, every claim confidence-tagged and every contradiction flagged with both sides.
+Research findings checked at the tier the research mode calls for, every claim confidence-tagged and every contradiction flagged with both sides.
 
 ## Guards
 
@@ -11,7 +11,7 @@ Research findings checked by an independent verifier, every claim confidence-tag
 
 ### What the run produces
 
-- The verdicts come from a verifier independent of the explorer, which never saw the explorer's reasoning, so it carries no confirmation bias from the exploration. A claim-level verifier (standalone, Deep) gets the final claims and judges each atomic sub-claim on its own; Extensive's verifiers get the topic only and research it blind.
+- Where a mode spawns verifier agents, they are independent of the explorers and never see their reasoning, so they carry no confirmation bias from the exploration. A claim-level verifier (standalone) gets the final claims and judges each atomic sub-claim on its own; Extensive's verifiers get the topic only and research it blind. Deep spawns no verifier agent: the run spot-checks each profile's claims itself.
 - Verification effort goes to the claims most likely to be wrong, in the priority order under Tool contract (quantitative, causal, recency, specificity), not to general statements or widely-known facts.
 - Every claim carries a confidence tag from the scoring table under Output format, and a claim with missing confidence metadata is `[LOW]`.
 - When multiple agents' results are available, every pair of claims from any agents asserting opposite conclusions on the same topic is flagged `[CONFLICT]` with both claims and their sources in the conflict output format; a `[CONFLICT]` item may get one targeted follow-up query.
@@ -50,7 +50,8 @@ Research findings checked by an independent verifier, every claim confidence-tag
 | Quick | Tier 1 | One agent, so every delivered URL is fetched and matched; the official venue page settles existence and hours (SKILL.md § Gotchas) |
 | Standard | Tier 1 + synthesis cross-check | Lightweight |
 | Extensive | Tier 1 + 2 topic-level verifiers | They run beside the explorers and never see their claims: a claim they did not reach is not verifier-checked and keeps its tag |
-| Deep | Tier 1 + Tier 2 + Tier 3 | Iterative, verification between rounds |
+| Deep | Tier 1 + Tier 2 | 2-3 quantitative claims per profile, spot-checked between rounds |
+| Standalone | Tier 1 + Tier 3 | The claims already exist, so a verifier can take each one |
 
 #### Graceful Degradation
 
@@ -66,7 +67,7 @@ This table is the one definition of the four tags; every mode tags against it.
 
 | Tag | Meaning | Criteria |
 |-----|---------|----------|
-| `[HIGH]` | Independently confirmed | Confirmed by something other than the agent that first reported it: a second vendor's agent (Standard, Extensive explorers), a verifier (Extensive, Deep), or a fetched source that states it (WebFetch, document, the venue's own page) |
+| `[HIGH]` | Independently confirmed | Confirmed by something other than the agent that first reported it: a second vendor's agent (Standard, Extensive explorers), a verifier (Extensive, standalone), a spot check (Deep), or a fetched source that states it (WebFetch, document, the venue's own page) |
 | `[MED]` | Reported, not independently confirmed | One agent's finding, plausible, with no second source; or some sub-claims confirmed and others unverifiable |
 | `[LOW]` | Unverified | No confirmation found, contradicted by other sources, or a Grok-only finding not yet confirmed elsewhere |
 | `[CONFLICT]` | Sources disagree | Two or more agents or sources made contradictory claims on this topic; both sides are shown |

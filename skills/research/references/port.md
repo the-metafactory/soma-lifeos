@@ -22,6 +22,8 @@ Ported from `danielmiessler/PAI`, `LifeOS/install/skills/Research`, commit `fb9a
 
 - `## Ideal State` in `SKILL.md` is `## Ideal result`, holding the principal-confirmed text (S20-pre D23). The upstream bullets that still apply are under `## Guards`, as is URL verification.
 - In the intents, upstream's ideal state, inputs, tool contract and output format sit under `## Route notes`; anti-criteria and safety gates sit under `## Guards`. Depth tiers and vendor rosters are route notes: a vendor the host lacks is substituted and named.
+- Upstream's verification table gives Deep all three tiers, but its DeepInvestigation intent only spot-checks. The table now says Tier 1 and Tier 2 for Deep and gives the claim-level verifier (Tier 3) to standalone verification.
+- Raw fetches write to a new temporary file per request.
 - Upstream's vendor search tools and named researcher agent types are replaced by whatever search tool, CLI, API or subagent the host has.
 - The user-customization overlay (`PREFERENCES.md`) is omitted, because Soma has no such overlay. Styles and counts come from the request.
 - Research files, vaults and reports go in the run's work directory or where the request names.
