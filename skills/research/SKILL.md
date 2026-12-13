@@ -26,7 +26,7 @@ An answer to the question that was asked. Every claim links to a source that was
 - A claim that a venue exists, is open, keeps certain hours or books a certain way matches the official page of the venue or its host property.
 - Due diligence, background checks and people lookup go to the `osint` skill, not this one.
 - When the caller says inline or no agents, no subagent is spawned.
-- **X/Twitter URL gate, before anything else.** When the request contains an `x.com` or `twitter.com` URL, do not point generic research at it: X blocks page fetching. Take the first path that is available and say in the answer which one and why: (1) an installed X reader skill; (2) the X API v2 with `X_BEARER_TOKEN` from the environment; (3) the user's own exported X data; (4) none: say that X does not allow automated reads here and ask for the post text. Research the rest of the request either way.
+- **URL gate for X (Twitter), before anything else.** When the request contains an `x.com` or `twitter.com` URL, do not point generic research at it: X blocks page fetching. Take the first path that is available and say in the answer which one and why: (1) an installed X reader skill; (2) the X API v2 with `X_BEARER_TOKEN` from the environment; (3) the user's own exported X data; (4) none: say that X does not allow automated reads here and ask for the post text. Research the rest of the request either way.
 
 ## Intent Routing
 
