@@ -80,11 +80,11 @@ Attacks an argument from many diverse perspectives and returns its strongest obj
 **Assessment:** [One sentence on the argument's fundamental soundness after analysis]
 ```
 
-Each point is self-contained, uses plain language, and names the claim or checkpoint it breaks and a concrete fix that fits the brief. Lead with the fundamental flaw and order the remaining objections by descending severity.
+Each point is self-contained and uses plain language. Each counter-argument point also carries its severity, the claim or checkpoint it breaks and a concrete fix that fits the brief; the 12-16 words count the objection alone. Lead with the fundamental flaw and order the remaining objections by descending severity.
 
 ## Tool contract
 
-**Dispatch parallel adversarial personas** (full or quick pass, never inline) as the host's own subagents, all launched in parallel. Each gets its persona brief, the full argument, the claim decomposition and the attack instructions. A persona that needs live evidence (a precedent, a current number) looks it up in its own run.
+**Dispatch parallel adversarial personas** (full or quick pass, never inline) as the host's own subagents, all launched in parallel. Each gets its persona brief, the full argument, the claim decomposition and the attack instructions. Personas work from the supplied material and local files only, because this member declares no network access. Where a claim turns on live evidence (a precedent, a current number), the finding says it is unverified.
 
 Pick personas whose angles differ and fit the argument: engineers (technical and logical rigor), architects (structural and systemic issues), pentesters (adversarial and security thinking), and interns (fresh eyes and unconventional angles). Each persona returns its strongest point for the argument and its strongest point against it, each tied to a claim number, plus a one-sentence verdict.
 
@@ -114,22 +114,33 @@ The steelman and counter-argument, rendered as the deliverable in the Output for
 7. Engineering teams lose motivation when forced to ship work they know is incomplete and buggy.
 8. The real risk isn't delay—it's launching something we'll have to apologize for publicly later.
 
+**Claims attacked:** 1. The added features decide success. 2. The market will wait six months. 3. The six-month estimate holds. 4. Release is a single, final bet.
+
 **Counter-Argument (8 points, 12-16 words each):**
 
-1. This assumes we know which features matter—but only real users reveal what actually drives value.
-2. Every month of delay is a month competitors can capture market share we'll never recover.
-3. Amazon, Google, and Facebook all shipped embarrassingly incomplete v1 products that dominated their markets.
-4. The argument conflates "more features" with "better product"—complexity often destroys rather than creates value.
-5. Six months assumes accurate estimation—software projects routinely take 2-3x longer than predicted anyway.
-6. We can add features after launch; we cannot add back the time lost to a delayed launch.
-7. Customer feedback on a live product is worth more than six months of internal speculation.
-8. The fundamental error: treating product development as a single bet rather than an iterative learning process.
+1. [critical, claim 4] Treating launch as one final bet discards the learning only shipping provides.
+   Fix: Release to a limited group now and decide later features from their use.
+2. [critical, claim 1] Nobody knows which features matter until real users show what drives value.
+   Fix: Name the evidence each feature needs, and drop those without it.
+3. [high, claim 2] Every month of delay lets competitors take market share we may not recover.
+   Fix: Ship the current core and set dated releases for the missing features.
+4. [high, claim 3] A six-month estimate is a guess, and software work often runs much longer.
+   Fix: Set a fixed launch date and cut scope, not the date, when work slips.
+5. [high, claim 1] Adding features assumes quality follows quantity, though complexity can destroy user value.
+   Fix: Limit additions to the top complaints and test each with beta users.
+6. [medium, claim 4] Features can be added after launch, but time lost to delay cannot.
+   Fix: Split the list into launch blockers and follow-ups, with owners and dates.
+7. [medium, claim 2] The plan names no market signal that would end the delay early.
+   Fix: Agree now which competitor move or customer loss triggers an immediate release.
+8. [medium, claim 1] Six months of internal debate teaches less than feedback on a live product.
+   Fix: Put monthly builds before beta users and reorder the list from results.
 ```
 
 ## References
 
 **This intent requires:**
 - The host's subagents for the parallel personas (full or quick pass)
-- The `first-principles` skill for Deconstruct (decomposition) and Challenge (constraint classification)
+
+**Optional:** the `first-principles` skill for Deconstruct (decomposition) and Challenge (constraint classification). Without it, decompose and classify directly, as `SKILL.md` says.
 
 `research` and `extract-wisdom` pairings are in `Integration.md`.

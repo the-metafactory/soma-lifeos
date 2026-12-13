@@ -12,7 +12,7 @@ Attacks ideas, strategies, plans, designs and judgment-layer question sets to fi
 
 `first-principles` is optional. If unavailable, decompose the argument and classify its constraints directly.
 
-`research` is optional. If unavailable, gather context and precedents with the host's tools.
+`research` is optional. If unavailable, gather context and precedents from the supplied material and local files, and report what stays unverified.
 
 `extract-wisdom` is optional. If unavailable, pick the highest-signal critiques directly.
 

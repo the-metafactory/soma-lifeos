@@ -7,7 +7,7 @@ Competing agents plus a critic produce a synthesis superior to any single propos
 - Competing proposals from 2-3 distinct perspectives exist before the critique, each a complete, specific and defensible solution that optimizes for its own persona's priorities and genuinely represents its perspective as a real alternative, not a strawman.
 - In the three-round protocol, each proposal was produced without sight of the others, and the critic wrote none of them, so no proposal is judged by its own author.
 - A critique of every proposal exists before the synthesis and covers what each got right (genuine strengths, specific), what each got wrong (flaws, gaps, what it conveniently ignored, where its perspective blinds it), the uncomfortable truth none of them addressed, and which has the strongest foundation and why.
-- For every proposal, the critique names at least one real flaw that would change its outcome if left unfixed, not just a nitpick, and acknowledges at least one real strength; it is harsh but fair.
+- For every proposal, the critique names each real flaw that would change its outcome if left unfixed, not nitpicks, and its real strengths; where it finds no such flaw, it says so instead of inflating a minor objection. It is harsh but fair.
 - The final output is a single unified solution that addresses the valid criticisms, incorporates the best elements from each proposal, and resolves the tensions between perspectives.
 - The synthesis beats every individual proposal on the flaws the critique named, rather than blending them, and the final output withstands scrutiny.
 - Remaining trade-offs are acknowledged honestly, without pretending tensions are fully resolved.
@@ -58,7 +58,7 @@ Uncomfortable truth: None addressed the question of "what happens when we NEED t
 
 **Round 3 Synthesis:**
 
-Start with A's JWT approach (pragmatic), add B's short-lived tokens (15 min) and audit logging (security), implement C's emergency revocation list (skeptic's concern). Defer full OAuth until public API launch.
+Start with A's JWT approach (pragmatic), add B's short-lived tokens (15 min) and audit logging (security), add an emergency revocation list, which no proposal had, to answer the critique's uncomfortable truth. Defer full OAuth until public API launch.
 
 ## References
 

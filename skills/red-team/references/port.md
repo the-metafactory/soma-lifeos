@@ -20,6 +20,9 @@ Present under their upstream names: `SKILL.md`, `Integration.md`, `Philosophy.md
 - Skill names are the Soma names. `first-principles`, `research` and `extract-wisdom` are optional with fallbacks.
 - `## Ideal State` is `## Ideal result`. In `SKILL.md` it holds the text confirmed in S19-pre; the upstream bullets that still apply are under `## Guards`.
 - The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description and `effort` stay as this member had them.
+- Personas do not look up live evidence, because this member declares no network access; upstream lets them.
+- `Intents/AdversarialValidation.md` lets the critic report that a proposal has no material flaw, where upstream requires at least one per proposal. Its example no longer credits one proposal with a safeguard none proposed.
+- The full-pass example in `Intents/ParallelAnalysis.md` leads with the fundamental flaw and gives each counter-argument point a severity, claim and fix.
 - `SKILL.md` keeps this member's gotcha about prototyping an engineering approach before red-teaming it, which upstream does not have.
 
 ## Files from the earlier port that are gone
