@@ -4,7 +4,7 @@
 
 | Trigger | Mode | Roster | Verification |
 |---------|------|--------|--------------|
-| "quick research", "minor research" | Quick | one search call, no agent | each URL checked; the venue's own page for existence and hours |
+| "quick research", "minor research" | Quick | one discovery query, no agent | each URL checked; the venue's own page for existence and hours |
 | "research", "research this" | Standard | four vendors as tool calls, plus Grok when X is a plausible source | cross-check in synthesis |
 | "extensive research" | Extensive | 7 explorers + 2 verifiers | two verifier subagents beside the explorers |
 | "deep investigation", "investigate [topic]" | Deep | progressive iteration | profile spot checks |

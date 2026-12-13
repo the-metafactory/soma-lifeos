@@ -5,7 +5,7 @@ Which intent a request lands on and what comes back.
 **Everyday look-up**
 ```
 User: "quick research: what restaurants are at the Example Bay resort?"
-→ QuickResearch (one search call, no agent)
+→ QuickResearch (one discovery query, no agent)
 → The current list, each restaurant checked against the resort's own dining page, every link verified
 ```
 

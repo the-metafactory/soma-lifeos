@@ -17,7 +17,7 @@ A verified, confidence-tagged research report from 7 explorers and 2 blind verif
 - The verifiers worked blind to the explorers: their prompts are topic-level, and they had no access to explorer reasoning, only the topic and their own research.
 - Seven unique explorer angles, each a diverse research direction, and the two verification angles existed before any agent launched.
 - When the request carries a sentiment or lived-experience signal, the report also quotes real people's experiences from Reddit and X with URLs, alongside the nine agents' findings. A vendor the host cannot reach is filled by one of its own subagents on that angle, and the report names the swap.
-- Every explorer finding is cross-referenced against the verifier results, its confidence set by the synthesis rules in the Tool contract, and every conflict between explorers or with verifiers shows both sides.
+- Every explorer finding is cross-referenced against the verifier results (the verifiers never saw the claims, so one they did not reach counts as not verifier-checked), its confidence set by the synthesis rules in the Tool contract, and every conflict between explorers or with verifiers shows both sides.
 - Every delivered URL passed the verifier in `../UrlVerificationProtocol.md` (the page body checked against the key phrase its citation depends on, not only by status), and a URL that does not support its claim was dropped.
 - The report arrives within the 120-second hard timeout with non-responsive agents named, and both the saved report and the returned answer carry what Output format names, research metrics included.
 

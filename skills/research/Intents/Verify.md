@@ -11,7 +11,7 @@ Research findings checked by an independent verifier, every claim confidence-tag
 
 ### What the run produces
 
-- The verdicts come from a verifier independent of the explorer: it saw only the final claims, never the explorer's reasoning, and judged each atomic sub-claim on its own, so it carries no confirmation bias from the exploration.
+- The verdicts come from a verifier independent of the explorer, which never saw the explorer's reasoning, so it carries no confirmation bias from the exploration. A claim-level verifier (standalone, Deep) gets the final claims and judges each atomic sub-claim on its own; Extensive's verifiers get the topic only and research it blind.
 - Verification effort goes to the claims most likely to be wrong, in the priority order under Tool contract (quantitative, causal, recency, specificity), not to general statements or widely-known facts.
 - Every claim carries a confidence tag from the scoring table under Output format, and a claim with missing confidence metadata is `[LOW]`.
 - When multiple agents' results are available, every pair of claims from any agents asserting opposite conclusions on the same topic is flagged `[CONFLICT]` with both claims and their sources in the conflict output format; a `[CONFLICT]` item may get one targeted follow-up query.
@@ -49,7 +49,7 @@ Research findings checked by an independent verifier, every claim confidence-tag
 |---------------|-------------------|-----------|
 | Quick | Tier 1 | One agent, so every delivered URL is fetched and matched; the official venue page settles existence and hours (SKILL.md § Gotchas) |
 | Standard | Tier 1 + synthesis cross-check | Lightweight |
-| Extensive | Tier 1 + Tier 3 (2 verifier agents) | Full verification within 9-agent budget |
+| Extensive | Tier 1 + 2 topic-level verifiers | They run beside the explorers and never see their claims: a claim they did not reach is not verifier-checked and keeps its tag |
 | Deep | Tier 1 + Tier 2 + Tier 3 | Iterative, verification between rounds |
 
 #### Graceful Degradation
@@ -88,6 +88,6 @@ The explorer-verifier pattern and the independence rule come from Nomad (arXiv:2
 #### Integration Points
 
 This intent is designed to be called by:
-- **ExtensiveResearch.md** — 2 of 9 agents run as Tier 3 verifiers
+- **ExtensiveResearch.md** — 2 of 9 agents run as topic-level verifiers
 - **DeepInvestigation.md** — Tier 2 verification between Investigate and Progress Check
 - **StandardResearch.md** — Tier 1 inline during synthesis

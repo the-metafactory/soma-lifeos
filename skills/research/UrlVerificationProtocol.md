@@ -26,11 +26,19 @@ A finding that was `[HIGH]` on the strength of a removed URL drops to `[MED]`.
 
 ## Route notes
 
-A raw fetch gives the page rather than a summary:
+A raw fetch gives the page rather than a summary. Each redirect hop is checked before it is requested, so `curl` never follows one itself (no `-L`):
 
-```bash
-curl -sSL --max-time 20 --max-redirs 5 --proto '=https,http' -o page.html -w '%{http_code} %{url_effective}\n' "$URL"
-rg -i -F -- "$PHRASE" page.html
-```
+1. Take the host from `$URL` and resolve every address it has (`dig +short A "$HOST"`, `dig +short AAAA "$HOST"`; an IP literal is its own address). A URL with a user name in it, a host that does not resolve, or any address the first guard forbids is DEAD, and nothing is requested.
+2. Request that one hop, connected to an address just checked (`$IP`, an IPv6 address in brackets):
 
-Put `$URL` and `$PHRASE` in through quoted heredocs, since both come from outside. `curl` follows redirects without checking the destination, so read the final URL it prints against the first guard.
+   ```bash
+   curl -q -sS --globoff --noproxy '*' --connect-to "::$IP:" --max-time 20 --proto '=https,http' -o page.html -w '%{http_code} %{redirect_url}\n' "$URL"
+   ```
+
+3. On a 3xx, the printed redirect URL is the new `$URL`: go back to step 1, at most 5 hops. Otherwise this is the final URL:
+
+   ```bash
+   rg -i -F -- "$PHRASE" page.html
+   ```
+
+Put `$URL` and `$PHRASE` in through quoted heredocs, since both come from outside.

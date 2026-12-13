@@ -105,6 +105,8 @@ Reddit's public JSON endpoints (the `.json` suffix) are the Tier-1 path for ligh
 - Top comments in each thread (sort by score, not chronological).
 - Look for dedicated single-subject threads ("ARTIST_NAME was incredible" → 21 score is a meaningful signal).
 
+**Shell input:** a search query or event name comes from outside, so it goes in through a quoted heredoc and `--data-urlencode` (as under YouTube and X below), never into the URL or inside double quotes. No line of it may be exactly the heredoc delimiter. A subreddit name or a post or video id is used only if it is letters, digits, `_` or `-`.
+
 **Quoting rule:** Quote verbatim from comments with attribution to the thread URL. Fan quotes are the evidence; paraphrasing them launders the signal.
 
 ### Reddit — when the API refuses
@@ -119,7 +121,11 @@ When the API rate-limits, returns 403, or the content needs an authenticated rea
 # Check key
 test -n "$YOUTUBE_API_KEY" && echo "Tier 1 available" || echo "Skip to Tier 2"
 # Search for reactor videos
-curl -s "https://www.googleapis.com/youtube/v3/search?part=snippet&q={event}+reaction&maxResults=10&type=video&order=viewCount&key=$YOUTUBE_API_KEY"
+QUERY=$(cat <<'EVENT'
+{event} reaction
+EVENT
+)
+curl -s --get "https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&type=video&order=viewCount&key=$YOUTUBE_API_KEY" --data-urlencode "q=$QUERY"
 # Pull comments
 curl -s "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId={id}&maxResults=100&order=relevance&key=$YOUTUBE_API_KEY"
 ```
@@ -135,8 +141,13 @@ curl -s "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&video
 **Tier 1 — X API v2 recent-search (default path).** Credentials live in env: `TWITTER_API_KEY`, `X_BEARER_TOKEN`, `TWITTER_CLIENT_ID/SECRET`. Call the recent-search endpoint directly via `curl` (or wrap it in a private skill — check for an installed skill that already wraps it before reinventing).
 
 ```bash
-curl -s -H "Authorization: Bearer $X_BEARER_TOKEN" \
-  "https://api.twitter.com/2/tweets/search/recent?query=$(echo {event} | jq -sRr @uri)&max_results=50&tweet.fields=public_metrics,created_at"
+QUERY=$(cat <<'EVENT'
+{event}
+EVENT
+)
+curl -s --get -H "Authorization: Bearer $X_BEARER_TOKEN" \
+  "https://api.twitter.com/2/tweets/search/recent?max_results=50&tweet.fields=public_metrics,created_at" \
+  --data-urlencode "query=$QUERY"
 ```
 
 Reactions in the first 6 hours after an event are the highest-signal cluster.

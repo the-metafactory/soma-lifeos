@@ -1,10 +1,10 @@
 # Quick Research
 
-A fast answer from one search call and one query, or verbatim fan quotes when the question is about sentiment.
+A fast answer from one discovery query, or verbatim fan quotes when the question is about sentiment.
 
 ## Guards
 
-- No multi-query exploration and no agent: quick mode is 1 tool call, 1 query.
+- No multi-query exploration and no agent: quick mode runs one discovery query. Reading the comments of a thread that query found and checking cited URLs are not further queries.
 - If the Reddit call fails, sentiment mode reports the failure; no scraper is used.
 
 ## Route notes
@@ -18,7 +18,7 @@ A fast answer from one search call and one query, or verbatim fan quotes when th
 
 ### Inputs
 
-**Mode:** One search call in the session, 1 query | **Timeout:** 30 seconds
+**Mode:** One discovery query in the session | **Timeout:** 30 seconds
 
 "quick research" or "minor research", and everyday look-ups that never say "research" (venue, hours, travel, best-of); see SKILL.md § Intent Routing.
 
@@ -26,7 +26,7 @@ A fast answer from one search call and one query, or verbatim fan quotes when th
 
 **READ:** `../SourceRoutingProtocol.md` if not already loaded; the sentiment check is mandatory before any lookup.
 
-- **Signal fires → sentiment-mode.** Skip the search call below. Instead, single-call to Reddit JSON API at the most relevant subreddit + sort: `curl -A "soma-research/1.0" -s "https://www.reddit.com/r/{sub}/top.json?t=week&limit=25"` (or site-wide search if sub is unknown). Parse top 10 posts, pull comments on the highest-signal thread, return verbatim fan quotes with thread URLs and scores. If the call fails, report it.
+- **Signal fires → sentiment-mode.** Skip the search call below. Instead, make one discovery call to the Reddit JSON API at the most relevant subreddit + sort: `curl -A "soma-research/1.0" -s "https://www.reddit.com/r/{sub}/top.json?t=week&limit=25"` (or site-wide search if sub is unknown). Parse top 10 posts, then make one more call for the comments of the highest-signal thread (the thread + comments endpoint in `../SourceRoutingProtocol.md`), and return verbatim fan quotes with thread URLs and scores. If the call fails, report it.
 
 **No signal → one call to a live-web search tool with a single focused query.** Perplexity is the known route where the host has a Perplexity tool or key: live retrieval with built-in citations, and the fastest answer to "what is current". Where it does not, use the host's web search and name it in the answer.
 

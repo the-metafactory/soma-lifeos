@@ -26,7 +26,7 @@ Ported from `danielmiessler/PAI`, `LifeOS/install/skills/Research`, commit `fb9a
 - The user-customization overlay (`PREFERENCES.md`) is omitted, because Soma has no such overlay. Styles and counts come from the request.
 - Research files, vaults and reports go in the run's work directory or where the request names.
 - Fabric calls name the `utilities` skill's Fabric patterns or `extract-wisdom`; Bright Data and Apify calls name `bright-data` and `apify`; the browser is `interceptor`. All are optional.
-- The description drops upstream-era agent counts that the rosters no longer have, and is otherwise the one this member had. `effort` and `context` stay.
+- The description drops upstream-era agent counts that the rosters no longer have, and is otherwise the one this member had. `effort` stays. `context: fork` is dropped: it starts a subagent before the no-agent guard can apply, and the intents that need agents spawn them.
 - The manifest drops the execution-log grants and the write grant for saved reports. It declares no network hosts or secrets, as before: a capability-enforcing host must grant research hosts and any API key the route reads from the environment.
 
 ## Files from the earlier port that are gone

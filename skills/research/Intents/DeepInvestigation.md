@@ -16,7 +16,7 @@ A persistent research vault on a domain, built by progressive deepening: broad l
 - All state lives in the vault on disk, and each run does what the vault's state calls for in the Resumption table under Tool contract (first iteration, continuation, or exit), so the intent stays stateless.
 - On the first iteration, LANDSCAPE.md (from the Extensive Research pattern over the landscape angles), ENTITIES.md and INDEX.md exist in the Output format shapes before any entity deep-dive; the domain template pack, or the closest one, set the entity categories, or they were created dynamically from the landscape research when none matched.
 - Every PENDING entity without a VALUE score carries VALUE and EFFORT scores in ENTITIES.md, and investigation follows the priority order.
-- No category stays under 3 entities without a targeted discovery pass of 2-3 agents, and what that pass finds is in ENTITIES.md as PENDING and scored.
+- No category stays under 3 entities (status != SKIP) without a targeted discovery pass of 2-3 agents, and what that pass finds is in ENTITIES.md as PENDING and scored.
 - Each deep dive produced one comprehensive profile of the highest-priority PENDING entity from the category's profile template, saved under its category, cross-linked to related entities, with ENTITIES.md marking it RESEARCHED with a profile link and INDEX.md listing it in navigation.
 - In iterative mode, before the progress check, the profile's 2-3 most important quantitative claims (numbers, dates, percentages) were verified via a quick WebSearch or WebFetch, verified claims tagged `[HIGH]`, unverifiable claims `[LOW]`, and disagreements between agents noted as `[CONFLICT]`; in single-run mode that verification happens at the end when reviewing the full vault.
 - Each run reports the Breadth and Depth gate result; when both pass, SUMMARY.md exists and INDEX.md carries the final statistics, and a single-run reports what was accomplished and what remains PENDING for a future iterative-mode run.
@@ -52,7 +52,7 @@ All artifacts persist in one vault directory, `{YYYY-MM-DD}_{topic-slug}/`, insi
 |---|---|
 | Neither LANDSCAPE.md nor ENTITIES.md exists | First iteration: landscape, then evaluate, discover and the first deep dive |
 | PENDING entities with CRITICAL/HIGH value in ENTITIES.md | Continuation: deep-dive the next one |
-| All CRITICAL/HIGH done, some category under 3 entities | Continuation: discover for the thin categories |
+| All CRITICAL/HIGH done, some category under 3 entities with status != SKIP | Continuation: discover for the thin categories |
 | Both coverage gates pass | Exit: report completion |
 
 **Domain template pack:** `Templates/{domain}.md` matched to the user's topic (see References). The packs name phases by their old step numbers: Step 1 is the landscape, Step 3 entity discovery, Step 4 the entity deep dive.
@@ -78,7 +78,7 @@ Angles should cover:
 4. HIGH + HARD (worthwhile if time allows)
 5. MEDIUM+ only after all CRITICAL/HIGH done
 
-Check ENTITIES.md for categories with fewer than 3 entities. For each thin category:
+Check ENTITIES.md for categories with fewer than 3 entities (status != SKIP). For each thin category:
 
 **Launch 2-3 targeted researcher subagents**, each briefed: "Find 3-5 notable {entity_category} in the {domain} space. For each: name, one-line description, why they matter, source URL. Already known: {existing entities in this category}. Find new ones."
 

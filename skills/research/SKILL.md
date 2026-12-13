@@ -2,7 +2,6 @@
 name: research
 description: "Use for any request to research a topic. Research and content extraction in 4 depth modes: Quick, Standard (cross-checked), Extensive (independent verifiers), Deep Investigation (iterative vault). All URLs verified; findings confidence-tagged [HIGH/MED/LOW/CONFLICT]."
 effort: high
-context: fork
 ---
 
 # research
@@ -71,7 +70,7 @@ The depth modes scale from one lookup to a multi-session investigation.
 
 | Mode | Known roster | Added verification |
 |------|--------------|--------------------|
-| Quick | one search call (Perplexity where available), no agent | each delivered URL checked |
+| Quick | one discovery query (Perplexity where available), no agent | each delivered URL checked |
 | Standard | four vendors as parallel tool calls (Claude, Gemini, Perplexity, Codex), plus Grok when X is a plausible source; no agents | cross-check in synthesis |
 | Extensive | seven explorer and two verifier subagents across five vendors | verifiers that never see explorer reasoning |
 | Deep Investigation | progressive iteration over a persistent vault | spot checks of each profile |
