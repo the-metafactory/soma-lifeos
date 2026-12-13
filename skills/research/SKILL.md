@@ -34,21 +34,21 @@ An answer to the question that was asked. Every claim links to a source that was
 
 | Intent | Trigger | File |
 |--------|---------|------|
-| **Pareto** | Pareto, vital few, zeitgeist, or where thinking on a topic is heading; overrides the depth defaults | `Intents/Pareto.md` |
-| **QuickResearch** | "quick research", "minor research", everyday look-ups (venue, hours, travel, best-of) | `Intents/QuickResearch.md` |
-| **StandardResearch** | "research", "do research", "research this": the default | `Intents/StandardResearch.md` |
-| **ExtensiveResearch** | "extensive research", "deep research", "comprehensive research" | `Intents/ExtensiveResearch.md` |
-| **DeepInvestigation** | "deep investigation", "investigate [topic]", "map the [X] landscape"; loop-compatible | `Intents/DeepInvestigation.md` |
-| **Verify** | verify findings, cross-check claims, confidence scoring | `Intents/Verify.md` |
-| **ExtractAlpha** | extract alpha, deep analysis, highest-alpha insights | `Intents/ExtractAlpha.md` |
-| **ExtractKnowledge** | extract knowledge from content | `Intents/ExtractKnowledge.md` |
-| **Retrieve** | content that is hard to get (rendered pages, multi-page pulls, refused access) | `Intents/Retrieve.md` |
-| **WebScraping** | web scraping | `Intents/WebScraping.md` |
-| **YoutubeExtraction** | a YouTube URL | `Intents/YoutubeExtraction.md` |
-| **ClaudeResearch** | the host's built-in web search only, no API keys | `Intents/ClaudeResearch.md` |
-| **InterviewResearch** | interview preparation | `Intents/InterviewResearch.md` |
-| **AnalyzeAiTrends** | AI trends across saved news logs | `Intents/AnalyzeAiTrends.md` |
-| **Fabric** | a Fabric pattern; "enhance content" or "improve this" | `Intents/Fabric.md` |
+| Pareto | Pareto, vital few, zeitgeist, or where thinking on a topic is heading; overrides the depth defaults | `Intents/Pareto.md` |
+| QuickResearch | "quick research", "minor research", everyday look-ups (venue, hours, travel, best-of) | `Intents/QuickResearch.md` |
+| StandardResearch | "research", "do research", "research this": the default | `Intents/StandardResearch.md` |
+| ExtensiveResearch | "extensive research", "deep research", "comprehensive research" | `Intents/ExtensiveResearch.md` |
+| DeepInvestigation | "deep investigation", "investigate [topic]", "map the [X] landscape"; loop-compatible | `Intents/DeepInvestigation.md` |
+| Verify | verify findings, cross-check claims, confidence scoring | `Intents/Verify.md` |
+| ExtractAlpha | extract alpha, deep analysis, highest-alpha insights | `Intents/ExtractAlpha.md` |
+| ExtractKnowledge | extract knowledge from content | `Intents/ExtractKnowledge.md` |
+| Retrieve | content that is hard to get (rendered pages, multi-page pulls, refused access) | `Intents/Retrieve.md` |
+| WebScraping | web scraping | `Intents/WebScraping.md` |
+| YoutubeExtraction | a YouTube URL | `Intents/YoutubeExtraction.md` |
+| ClaudeResearch | the host's built-in web search only, no API keys | `Intents/ClaudeResearch.md` |
+| InterviewResearch | interview preparation | `Intents/InterviewResearch.md` |
+| AnalyzeAiTrends | AI trends across saved news logs | `Intents/AnalyzeAiTrends.md` |
+| Fabric | a Fabric pattern; "enhance content" or "improve this" | `Intents/Fabric.md` |
 
 | File | Read when |
 |------|-----------|
