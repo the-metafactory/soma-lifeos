@@ -8,7 +8,7 @@ Every assumption and constraint classified as hard constraint (physics), soft co
 
 - Everything presented as a constraint (requirements, "we have to..." statements, best practices, budget and timeline limits, policy) is listed and classified HARD, SOFT, or ASSUMPTION by the test in the classification table: is it a law of physics, or a choice someone made? A choice can be changed.
 - Every classification carries the evidence that puts it in its bucket; a constraint with no stated reason is not counted as classified.
-- At least one element treated as a hard constraint is reclassified as soft or as an unvalidated assumption, or the analysis states explicitly that every constraint survived the challenge as genuinely immutable and why.
+- Every element treated as a hard constraint that the evidence does not support as hard is reclassified as soft or as an unvalidated assumption; when the evidence supports every original classification, the analysis says so, with the reason, and reclassifies nothing.
 - The output is sized to the question: a brief or inline pass returns the classification with evidence and the constraints worth challenging in a few lines; the full template, with provenance for every SOFT constraint, hidden constraints and recommended actions, is for a full run.
 - Every SOFT constraint is traced to who decided it, why, and whether the original reason still holds.
 - Every ASSUMPTION is paired with its evidence, its counter-evidence, and a test that could disprove it.
@@ -19,7 +19,7 @@ Every assumption and constraint classified as hard constraint (physics), soft co
 ## Anti-criteria
 
 - No policy, convention, choice, or market price is classified HARD; only what would break physics, math, or reality if violated is.
-- No challenge ends with nothing reclassified and no stated reason why nothing could be.
+- No challenge ends with nothing reclassified and no stated reason why the original classifications hold.
 
 ## Output format
 

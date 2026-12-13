@@ -8,6 +8,8 @@ All four upstream files are present under their upstream names: `SKILL.md` and `
 
 - Skill names are the Soma names.
 - `## Ideal State` is `## Ideal result`. In `SKILL.md` it holds the text confirmed in S19-pre. The upstream bullets that still apply, and the three rules upstream lists after The Core Distinction, are under `## Guards`.
+- `Intents/Reconstruct.md` requires a recommended solution to satisfy every hard constraint and achieve the function before simplicity ranks it, because upstream's wording lets an infeasible option win.
+- `Intents/Challenge.md` allows a challenge that reclassifies nothing when the evidence supports every original classification, because upstream's two outcomes leave a correct mix of hard and soft constraints no truthful answer.
 - The full-run template marks each part as serving the function or as convention and compares the rebuilt solution with the current one, to match the confirmed ideal result.
 - The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description and `effort` stay as this member had them.
 - The upstream gotcha about measured keep-content is kept under `## Facts and gotchas`, without the upstream test-suite name.

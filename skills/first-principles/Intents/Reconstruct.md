@@ -7,7 +7,7 @@ An optimal solution built from scratch using only the fundamental truths and har
 - The reconstruction states only the hard constraints it builds on (physics, math, verified facts, true immutable requirements); soft constraints, assumptions and "how it's always been done" are excluded from that list.
 - The function to optimize is defined as an outcome, not a method: "persist and retrieve user data reliably", not "we need a database"; "deploy and scale components independently", not "we need microservices".
 - At least three blank-slate approaches appear, none shaped by the current solution and none dropped for looking infeasible, each checked against: satisfies the hard constraints, achieves the function, simpler than current.
-- The recommended solution is the approach that maximizes simplicity, and the recommendation states its reasoning.
+- The recommended solution is the simplest approach among those that satisfy every hard constraint and achieve the function, and the recommendation states its reasoning; when no approach qualifies, the reconstruction reports that and recommends none.
 - When an analogous problem has been solved in an unrelated field, that solution is applied here (as the snowmobile combined tank treads, a boat motor and a bicycle seat into a new category); no analogy is forced when none helps.
 - When cost is part of the question, the rebuilt solution is costed from material, compute or physical limits, not from the market price or the inherited form.
 - An explicit delta against the current approach is shown: the Current / Reconstructed / Delta comparison across complexity, cost, performance and flexibility, what gets eliminated (complexity that was not fundamental), what is new, and what was actually correct all along.
