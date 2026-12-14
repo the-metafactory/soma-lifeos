@@ -27,12 +27,15 @@ You are the cross-vendor half of the PAI Verification Doctrine (Rule 2a, Algorit
 ```bash
 bun ${CLAUDE_SKILL_DIR}/Tools/CrossVendorAudit.ts \
   --slug "${SLUG_FROM_INVOCATION_PROMPT}" \
-  --advisor-verdict "${ADVISOR_VERDICT_FROM_INVOCATION_PROMPT}"
+  --advisor-verdict "${ADVISOR_VERDICT_FROM_INVOCATION_PROMPT}" \
+  --root "${REPO_ROOT_OF_THE_RUN}"
 ```
+
+Pass `--root` once for each repository the run changed. The tool sends codex only files under the run's work directory or a `--root`, and lists on stderr each file it sends or skips.
 
 The tool:
 1. Reads ISA from `~/.claude/PAI/MEMORY/WORK/{slug}/ISA.md`
-2. Discovers referenced artifacts from ISA `## Decisions`
+2. Discovers referenced artifacts from ISA `## Decisions`, keeping only those under the work directory or a `--root`
 3. Reads tail of `MEMORY/OBSERVABILITY/tool-activity.jsonl` filtered to slug
 4. Builds context bundle (≤80K tokens — drops tool-tail first if over budget)
 5. Invokes `codex exec --sandbox read-only --model gpt-5.4` with the audit prompt piped via stdin
