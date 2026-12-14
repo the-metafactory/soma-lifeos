@@ -14,12 +14,10 @@
 
 ### Installation Details
 
-**Location:** `~/.claude/skills/Webassessment/osint-tools/spiderfoot/`
 
 **Installation Method:**
 ```bash
 # Cloned from GitHub repository
-cd ~/.claude/skills/Webassessment/osint-tools/
 git clone https://github.com/smicallef/spiderfoot.git
 cd spiderfoot
 pip3 install -r requirements.txt
@@ -51,7 +49,6 @@ SpiderFoot requires Python 3.9 (system Python). Use `/usr/bin/python3` explicitl
 
 **Basic scan:**
 ```bash
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 /usr/bin/python3 ./sf.py -s <TARGET> -t <EVENT_TYPES>
 ```
 
@@ -98,7 +95,6 @@ cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 
 **Start web interface:**
 ```bash
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 /usr/bin/python3 ./sf.py -l 127.0.0.1:5001
 ```
 
@@ -178,7 +174,6 @@ cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 
 ### Installation Details
 
-**Location:** `/Applications/Maltego.app`
 
 **Installation Method:**
 ```bash
@@ -197,7 +192,7 @@ brew install --cask maltego
 
 **1. Launch Maltego:**
 ```bash
-open /Applications/Maltego.app
+open -a Maltego
 ```
 
 **2. Create Free Account:**
@@ -360,7 +355,6 @@ open /Applications/Maltego.app
 
 ```bash
 # 1. SpiderFoot reconnaissance
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 /usr/bin/python3 ./sf.py -s target.com -u investigate -o json > target-recon.json
 
 # 2. Process results in Maltego
@@ -387,25 +381,22 @@ Maltego (updated graph) → Final report
 
 **SpiderFoot CLI Scan:**
 ```bash
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 /usr/bin/python3 ./sf.py -s <target> -u passive -o json > output.json
 ```
 
 **SpiderFoot Web UI:**
 ```bash
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 /usr/bin/python3 ./sf.py -l 127.0.0.1:5001
 # Visit: http://127.0.0.1:5001
 ```
 
 **Launch Maltego:**
 ```bash
-open /Applications/Maltego.app
+open -a Maltego
 ```
 
 **Update SpiderFoot:**
 ```bash
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 git pull origin master
 pip3 install -r requirements.txt --upgrade
 ```
@@ -424,7 +415,6 @@ brew upgrade --cask maltego
 **Problem: Module import errors**
 ```bash
 # Solution: Reinstall requirements
-cd ~/.claude/skills/Webassessment/osint-tools/spiderfoot
 pip3 install -r requirements.txt --force-reinstall
 ```
 

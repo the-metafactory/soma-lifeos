@@ -264,7 +264,6 @@ for (const ip of ips) {
 ### For Active Recon
 Requires **security MCP profile**:
 ```bash
-~/.claude/MCPs/swap-mcp security
 # Restart Claude Code
 ```
 
@@ -277,7 +276,6 @@ Requires **security MCP profile**:
 
 ### Report Locations
 - **Iterative Work:** `~/.claude/MEMORY/WORK/{current_work}/scratch/` (tied to work item for learning)
-- **Formal Assessments:** `~/.claude/MEMORY/RESEARCH/YYYY-MM/`
 
 ### Report Structure
 - Executive summary

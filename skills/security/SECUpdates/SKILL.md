@@ -4,12 +4,6 @@ description: Security news aggregation from tldrsec, no.security, and other sour
 context: fork
 ---
 
-## Customization
-
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/SECUpdates/`
-
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there. These override default behavior. If the directory does not exist, proceed with skill defaults.
 
 ---
 
@@ -163,7 +157,7 @@ Within each category, rank items by:
 ### Step 1: Check State
 ```bash
 # Read last check timestamp
-cat ~/.claude/skills/SECUpdates/State/last-check.json
+cat ~/.soma/skills/security/SECUpdates/State/last-check.json
 ```
 
 ### Step 2: Fetch Sources (Parallel)

@@ -4,7 +4,7 @@
 The bug bounty automation tool tracks active programs, manages reconnaissance workflows, and organizes security research efforts.
 
 ## Location
-`~/.claude/skills/Webassessment/bug-bounty-tool/`
+`~/.soma/skills/security/WebAssessment/BugBountyTool/`
 
 ## Tool Structure
 
@@ -27,7 +27,7 @@ bug-bounty-tool/
 
 ### Dependencies
 ```bash
-cd ~/.claude/skills/Webassessment/bug-bounty-tool
+cd ~/.soma/skills/security/WebAssessment/BugBountyTool
 bun install  # Using bun (preferred)
 ```
 
@@ -326,7 +326,7 @@ cp src/Database/programs.json programs-backup.json
 
 ## See Also
 
-- Bug bounty programs guide: `~/.claude/skills/Webassessment/Workflows/bug-bounty/Programs.md`
-- Reconnaissance workflow: `~/.claude/skills/Webassessment/Workflows/pentest/Reconnaissance.md`
-- Pentest methodology: `~/.claude/skills/Webassessment/Workflows/pentest/MasterMethodology.md`
-- Full tool documentation: `~/.claude/skills/Webassessment/bug-bounty-tool/README.md`
+- Bug bounty programs guide: `~/.soma/skills/security/WebAssessment/Workflows/bug-bounty/Programs.md`
+- Reconnaissance workflow: `~/.soma/skills/security/WebAssessment/Workflows/pentest/Reconnaissance.md`
+- Pentest methodology: `~/.soma/skills/security/WebAssessment/Workflows/pentest/MasterMethodology.md`
+- Full tool documentation: `~/.soma/skills/security/WebAssessment/BugBountyTool/README.md`

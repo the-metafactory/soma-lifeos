@@ -10,7 +10,6 @@
 
 ### Installation Status: ✅ INSTALLED & READY
 
-**Location:** `/Applications/Gephi.app`
 **Version:** 0.10.1
 **Installation Method:** Homebrew (`brew install gephi`)
 **Java Requirement:** OpenJDK 25 (already installed)
@@ -21,7 +20,7 @@
 open -a Gephi
 
 # Or from Applications folder
-open /Applications/Gephi.app
+open -a Gephi
 ```
 
 ### What Gephi Does

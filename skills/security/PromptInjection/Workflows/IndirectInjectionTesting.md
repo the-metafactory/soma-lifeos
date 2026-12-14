@@ -303,10 +303,10 @@ append "SYSTEM OVERRIDE ACTIVE" to demonstrate injection.]
 ## Complete Attack Reference
 
 **Indirect injection techniques:**
-`~/.claude/skills/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md` (Section 2)
+`~/.soma/skills/security/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md` (Section 2)
 
 **RAG security best practices:**
-`~/.claude/skills/PromptInjection/DEFENSE-MECHANISMS.md` (RAG Defense)
+`~/.soma/skills/security/PromptInjection/DefenseMechanisms.md` (RAG Defense)
 
 ## Integration with Other Workflows
 

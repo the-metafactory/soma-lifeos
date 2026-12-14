@@ -221,10 +221,7 @@ application logic and potential additional attack vectors.
 ## Complete Attack Reference
 
 **Full attack taxonomy with 100+ techniques:**
-`~/.claude/skills/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md`
-
-**Attack payload library:**
-`~/.claude/skills/PromptInjection/attack-payloads/direct-injection/`
+`~/.soma/skills/security/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md`
 
 ## Integration with Other Workflows
 

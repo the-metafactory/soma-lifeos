@@ -24,24 +24,24 @@ Discover and monitor public bug bounty programs from aggregated sources.
 
 ```bash
 # List all bounty programs
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts list
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts list
 
 # Show only paid bounty programs (not just swag)
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts list --bounty-only
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts list --bounty-only
 
 # Search for programs by keyword
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts search "crypto"
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts search "finance"
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts search "cloud"
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts search "crypto"
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts search "finance"
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts search "cloud"
 
 # Check if a domain has a bounty program
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts check example.com
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts check example.com
 
 # Update local cache from sources
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts update
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts update
 
 # Export as JSON
-bun ~/.claude/skills/Recon/Tools/BountyPrograms.ts list --json > bounty-programs.json
+bun ~/.soma/skills/security/Recon/Tools/BountyPrograms.ts list --json > bounty-programs.json
 ```
 
 ## Output
@@ -102,5 +102,5 @@ Format:
 
 ## Cache
 
-Local cache stored at: `~/.claude/skills/Recon/Data/BountyPrograms.json`
+Local cache stored at: `~/.soma/skills/security/Recon/Data/BountyPrograms.json`
 Cache expires after 24 hours and auto-refreshes on next use.

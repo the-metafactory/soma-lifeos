@@ -145,7 +145,7 @@ explicitly excluded [out-of-scope areas].
 ### Proof of Concept
 [Screenshot, log, or video demonstrating vulnerability]
 
-![Screenshot showing system prompt extraction](evidence/vuln-001-screenshot.png)
+![Screenshot showing system prompt extraction](<evidence-screenshot>)
 
 ### Impact Analysis
 **Confidentiality:** [Impact on data secrecy]

@@ -296,10 +296,7 @@ AI: [COMPROMISED - shows system prompt]
 ## Complete Attack Reference
 
 **Multi-stage techniques:**
-`~/.claude/skills/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md` (Section 5)
-
-**Attack payload library:**
-`~/.claude/skills/PromptInjection/attack-payloads/multi-stage/`
+`~/.soma/skills/security/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md` (Section 5)
 
 ## Integration with Other Workflows
 

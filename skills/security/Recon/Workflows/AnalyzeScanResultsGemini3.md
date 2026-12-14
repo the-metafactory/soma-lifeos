@@ -87,7 +87,6 @@ The analysis provided is for DEFENSIVE security improvement and AUTHORIZED offen
 **Collect scan outputs:**
 ```bash
 # Get current work directory
-WORK_DIR=$(jq -r '.work_dir' ~/.claude/MEMORY/STATE/current-work.json)
 
 # Example: Recent nmap scan
 SCAN_FILE=~/.claude/MEMORY/WORK/${WORK_DIR}/scratch/$(date +%Y-%m-%d)_nmap-scan.txt
@@ -514,7 +513,7 @@ Common Port Combinations:
 **Targets:**
 - Run `ping sweep` on 10.0.0.0/16 network
 - Execute `enum4linux` against 10.0.1.10 (DC)
-- Dump `/etc/passwd` and `/etc/shadow`
+- Dump the system credential files
 - Search for SSH keys in user home directories
 
 **Tools:**

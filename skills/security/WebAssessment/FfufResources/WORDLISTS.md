@@ -108,20 +108,20 @@ seq -w 0001 9999 > padded_ids.txt
 
 ```bash
 # Clone the repository
-git clone https://github.com/danielmiessler/SecLists.git /opt/SecLists
+git clone https://github.com/danielmiessler/SecLists.git <SecLists>
 
 # Or install via package manager (Kali)
 sudo apt install seclists
 
 # Then reference in ffuf:
-ffuf -w /opt/SecLists/Discovery/Web-Content/common.txt -u https://target.com/FUZZ -ac
+ffuf -w <SecLists>/Discovery/Web-Content/common.txt -u https://target.com/FUZZ -ac
 ```
 
 ## Quick Reference: Common ffuf Patterns
 
 ### Pattern 1: Initial Directory Discovery
 ```bash
-ffuf -w /opt/SecLists/Discovery/Web-Content/raft-large-directories.txt \
+ffuf -w <SecLists>/Discovery/Web-Content/raft-large-directories.txt \
      -u https://target.com/FUZZ \
      -ac -c -v \
      -o initial_scan.json
@@ -132,21 +132,21 @@ ffuf -w /opt/SecLists/Discovery/Web-Content/raft-large-directories.txt \
 # 1. Save authenticated request to req.txt
 # 2. Run:
 ffuf --request req.txt \
-     -w /opt/SecLists/Discovery/Web-Content/api/api-endpoints.txt \
+     -w <SecLists>/Discovery/Web-Content/api/api-endpoints.txt \
      -ac -mc 200,201,204 \
      -o api_results.json
 ```
 
 ### Pattern 3: Subdomain Discovery
 ```bash
-ffuf -w /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt \
+ffuf -w <SecLists>/Discovery/DNS/subdomains-top1million-5000.txt \
      -u https://FUZZ.target.com \
      -ac -c -v
 ```
 
 ### Pattern 4: Parameter Discovery
 ```bash
-ffuf -w /opt/SecLists/Discovery/Web-Content/burp-parameter-names.txt \
+ffuf -w <SecLists>/Discovery/Web-Content/burp-parameter-names.txt \
      -u "https://target.com/page?FUZZ=test" \
      -ac -fc 404
 ```

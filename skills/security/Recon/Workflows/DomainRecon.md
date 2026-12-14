@@ -398,7 +398,7 @@ cat live_webapps.txt | httpx -tech-detect -cdn -server
 
 **Step 5.3: Screenshot Capture**
 
-```bash
+```text
 # Take screenshots of all web applications (useful for reporting)
 cat live_webapps.txt | while read url; do
   domain=$(echo $url | sed 's|https\?://||' | sed 's|/.*||')

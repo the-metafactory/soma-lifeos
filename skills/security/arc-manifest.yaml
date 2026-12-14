@@ -12,6 +12,42 @@ upstream:
   repo: danielmiessler/PAI
   path: Packs/Security/src
   commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+depends_on:
+  tools:
+    - name: ffuf
+    - name: nmap
+    - name: shodan
+    - name: httpx
+    - name: sherlock
+    - name: amass
+    - name: whatweb
+    - name: subfinder
+    - name: exiftool
+    - name: theHarvester
+    - name: naabu
+    - name: httprobe
+    - name: garak
+    - name: dnsrecon
+    - name: pdtm
+    - name: nuclei
+    - name: censys
+    - name: promptfoo
+    - name: sqlmap
+    - name: llm
+    - name: masscan
+    - name: dnsgen
+    - name: massdns
+    - name: aquatone
+    - name: gobuster
+    - name: dirsearch
+    - name: testssl.sh
+    - name: recon-ng
+    - name: agent-browser
+    - name: python
+    - name: pip
+    - name: go
+    - name: wget
+    - name: colima
 capabilities:
   filesystem:
     read:

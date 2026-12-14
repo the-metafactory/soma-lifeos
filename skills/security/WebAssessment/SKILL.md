@@ -3,14 +3,6 @@ name: WebAssessment
 description: Web security assessment. USE WHEN web assessment, pentest, security testing, vulnerability scan. SkillSearch('webassessment') for docs.
 ---
 
-## Customization
-
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/WebAssessment/`
-
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there. These override default behavior. If the directory does not exist, proceed with skill defaults.
-
-
 # WebAssessment Skill
 
 ## Ideal result
@@ -65,19 +57,19 @@ WebAssessment uses tools from the Recon skill:
 
 ```bash
 # Corporate structure for scope
-bun ~/.claude/skills/Recon/Tools/CorporateStructure.ts target.com
+bun ~/.soma/skills/security/Recon/Tools/CorporateStructure.ts target.com
 
 # Subdomain enumeration
-bun ~/.claude/skills/Recon/Tools/SubdomainEnum.ts target.com
+bun ~/.soma/skills/security/Recon/Tools/SubdomainEnum.ts target.com
 
 # Endpoint discovery from JavaScript
-bun ~/.claude/skills/Recon/Tools/EndpointDiscovery.ts https://target.com
+bun ~/.soma/skills/security/Recon/Tools/EndpointDiscovery.ts https://target.com
 
 # Port scanning
-bun ~/.claude/skills/Recon/Tools/PortScan.ts target.com
+bun ~/.soma/skills/security/Recon/Tools/PortScan.ts target.com
 
 # Path discovery
-bun ~/.claude/skills/Recon/Tools/PathDiscovery.ts https://target.com
+bun ~/.soma/skills/security/Recon/Tools/PathDiscovery.ts https://target.com
 ```
 
 ## UnderstandApplication Output

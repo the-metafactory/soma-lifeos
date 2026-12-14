@@ -3,14 +3,6 @@ name: AnnualReports
 description: Annual security report aggregation and analysis. USE WHEN annual reports, security reports, threat reports, industry reports, update reports, analyze reports, vendor reports, threat landscape.
 ---
 
-## Customization
-
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/AnnualReports/`
-
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there. These override default behavior. If the directory does not exist, proceed with skill defaults.
-
-
 # AnnualReports - Security Report Aggregation
 
 ## Ideal result
@@ -33,13 +25,13 @@ Aggregates and analyzes annual security reports from 570+ sources across the cyb
 
 ```bash
 # Update sources from GitHub
-bun run ~/.claude/skills/AnnualReports/Tools/UpdateSources.ts
+bun run ~/.soma/skills/security/AnnualReports/Tools/UpdateSources.ts
 
 # List all sources
-bun run ~/.claude/skills/AnnualReports/Tools/ListSources.ts [category]
+bun run ~/.soma/skills/security/AnnualReports/Tools/ListSources.ts [category]
 
 # Fetch a specific report
-bun run ~/.claude/skills/AnnualReports/Tools/FetchReport.ts <vendor> <report-name>
+bun run ~/.soma/skills/security/AnnualReports/Tools/FetchReport.ts <vendor> <report-name>
 ```
 
 ## Categories

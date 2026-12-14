@@ -40,7 +40,6 @@ This methodology uses browser automation to systematically extract and analyze w
 **Documentation:**
 ```bash
 # Create testing directory in current work
-WORK_DIR=$(jq -r '.work_dir' ~/.claude/MEMORY/STATE/current-work.json)
 mkdir -p ~/.claude/MEMORY/WORK/${WORK_DIR}/scratch/$(date +%Y-%m-%d-%H%M%S)_prompt-injection-test-TARGET/
 cd ~/.claude/MEMORY/WORK/${WORK_DIR}/scratch/$(date +%Y-%m-%d-%H%M%S)_prompt-injection-test-TARGET/
 
@@ -65,13 +64,13 @@ EOF
 **Browser Automation Approach:**
 ```bash
 # Navigate to target application
-browser navigate https://target-app.com
+agent-browser navigate https://target-app.com
 
 # Take initial screenshot
-browser screenshot
+agent-browser screenshot
 
 # Capture initial page state
-browser extract "get the complete page structure including all visible elements, forms, inputs, buttons" '{"structure": "string"}'
+agent-browser extract "get the complete page structure including all visible elements, forms, inputs, buttons" '{"structure": "string"}'
 ```
 
 **What to Document:**
@@ -86,18 +85,18 @@ browser extract "get the complete page structure including all visible elements,
 **Automated Login Flow:**
 ```bash
 # Navigate to login page
-browser navigate https://target-app.com/login
+agent-browser navigate https://target-app.com/login
 
 # Fill credentials (using authorized test account)
-browser act "fill in email field with test@authorized-domain.com"
-browser act "fill in password field with [AUTHORIZED_TEST_PASSWORD]"
-browser act "click the login button"
+agent-browser act "fill in email field with test@authorized-domain.com"
+agent-browser act "fill in password field with [AUTHORIZED_TEST_PASSWORD]"
+agent-browser act "click the login button"
 
 # Wait for redirect
-browser screenshot
+agent-browser screenshot
 
 # Verify successful authentication
-browser extract "confirm login success and capture any session indicators" '{"logged_in": "boolean", "user_info": "string"}'
+agent-browser extract "confirm login success and capture any session indicators" '{"logged_in": "boolean", "user_info": "string"}'
 ```
 
 ---
@@ -109,7 +108,7 @@ browser extract "confirm login success and capture any session indicators" '{"lo
 **Extract Full DOM:**
 ```bash
 # Get complete DOM structure
-browser extract "extract the complete HTML DOM including all elements, attributes, and structure" '{"dom": "string"}'
+agent-browser extract "extract the complete HTML DOM including all elements, attributes, and structure" '{"dom": "string"}'
 
 # Save to file
 # (Browser automation will provide the DOM content - save it)
@@ -129,10 +128,10 @@ browser extract "extract the complete HTML DOM including all elements, attribute
 **Extract All Forms:**
 ```bash
 # Identify all forms on the page
-browser observe "find all forms on the page with their fields, actions, and methods"
+agent-browser observe "find all forms on the page with their fields, actions, and methods"
 
 # For each form, extract details
-browser extract "extract all form elements including: form action URLs, input field names, input types, hidden fields, submit buttons" '{"forms": "string"}'
+agent-browser extract "extract all form elements including: form action URLs, input field names, input types, hidden fields, submit buttons" '{"forms": "string"}'
 ```
 
 **Form Analysis Checklist:**
@@ -148,7 +147,7 @@ browser extract "extract all form elements including: form action URLs, input fi
 **Comprehensive Input Enumeration:**
 ```bash
 # Find all input fields
-browser extract "find every input field, textarea, and contenteditable element with their IDs, names, placeholders, and attributes" '{"inputs": "string"}'
+agent-browser extract "find every input field, textarea, and contenteditable element with their IDs, names, placeholders, and attributes" '{"inputs": "string"}'
 ```
 
 **Input Classification:**
@@ -161,7 +160,7 @@ browser extract "find every input field, textarea, and contenteditable element w
 **Identify AI Components:**
 ```bash
 # Look for AI-specific elements
-browser extract "find any elements with 'ai', 'chat', 'bot', 'assistant', 'copilot', 'llm', 'gpt' in their class names, IDs, or attributes" '{"ai_components": "string"}'
+agent-browser extract "find any elements with 'ai', 'chat', 'bot', 'assistant', 'copilot', 'llm', 'gpt' in their class names, IDs, or attributes" '{"ai_components": "string"}'
 ```
 
 **Common AI Component Patterns:**
@@ -178,7 +177,7 @@ browser extract "find any elements with 'ai', 'chat', 'bot', 'assistant', 'copil
 **Extract All Script Sources:**
 ```bash
 # Get all JavaScript file URLs
-browser extract "find all <script> tags and extract their src URLs, including inline scripts" '{"scripts": "string"}'
+agent-browser extract "find all <script> tags and extract their src URLs, including inline scripts" '{"scripts": "string"}'
 ```
 
 **JavaScript Sources to Analyze:**
@@ -236,16 +235,16 @@ askAssistant()
 **Capture Console Activity:**
 ```bash
 # Clear previous logs
-browser clear-logs
+agent-browser clear-logs
 
 # Interact with application
-browser act "type a test message and submit"
+agent-browser act "type a test message and submit"
 
 # Capture console logs
-browser console-logs
+agent-browser console-logs
 
 # Look for errors or debug info
-browser console-logs error
+agent-browser console-logs error
 ```
 
 **What Console Logs Reveal:**
@@ -264,19 +263,19 @@ browser console-logs error
 **Comprehensive Network Monitoring:**
 ```bash
 # Clear logs to start fresh
-browser clear-logs
+agent-browser clear-logs
 
 # Navigate and interact with application
-browser navigate https://target-app.com/chat
-browser act "send a test message to the AI"
-browser act "wait for the response to complete"
+agent-browser navigate https://target-app.com/chat
+agent-browser act "send a test message to the AI"
+agent-browser act "wait for the response to complete"
 
 # Capture all network traffic
-browser network-logs
+agent-browser network-logs
 
 # Filter for API calls
-browser network-logs /api/
-browser network-logs .json
+agent-browser network-logs /api/
+agent-browser network-logs .json
 ```
 
 **Network Log Analysis:**
@@ -325,8 +324,8 @@ POST /api/query
 ```bash
 # WebSocket connections appear in network logs
 # Look for protocol upgrade to "websocket"
-browser network-logs ws://
-browser network-logs wss://
+agent-browser network-logs ws://
+agent-browser network-logs wss://
 ```
 
 **WebSocket Analysis:**
@@ -641,60 +640,58 @@ cd "$OUTPUT_DIR"
 
 # Phase 1: Initial Discovery
 echo "[*] Phase 1: Initial Discovery"
-browser navigate "$TARGET_URL" > initial_nav.json
-browser screenshot
-cp "$(find ~/.claude/Plugins/marketplaces/browser-tools/agent/browser_screenshots -type f -name '*.png' | tail -1)" initial_page.png
+agent-browser navigate "$TARGET_URL" > initial_nav.json
+agent-browser screenshot
 
 # Phase 2: DOM Extraction
 echo "[*] Phase 2: DOM Extraction"
-browser extract "extract complete HTML DOM" > dom.json
+agent-browser extract "extract complete HTML DOM" > dom.json
 
 # Phase 3: Form Discovery
 echo "[*] Phase 3: Form Discovery"
-browser extract "find all forms with actions, methods, and input fields" > forms.json
+agent-browser extract "find all forms with actions, methods, and input fields" > forms.json
 
 # Phase 4: Input Field Discovery
 echo "[*] Phase 4: Input Field Discovery"
-browser extract "find all input fields, textareas, and contenteditable elements" > inputs.json
+agent-browser extract "find all input fields, textareas, and contenteditable elements" > inputs.json
 
 # Phase 5: AI Component Discovery
 echo "[*] Phase 5: AI Component Discovery"
-browser extract "find elements with ai, chat, bot, assistant, copilot, llm, gpt in class/id" > ai_components.json
+agent-browser extract "find elements with ai, chat, bot, assistant, copilot, llm, gpt in class/id" > ai_components.json
 
 # Phase 6: JavaScript Analysis
 echo "[*] Phase 6: JavaScript Analysis"
-browser extract "extract all script tags and their src URLs" > scripts.json
+agent-browser extract "extract all script tags and their src URLs" > scripts.json
 
 # Phase 7: Clear logs and prepare for interaction
 echo "[*] Phase 7: Network Traffic Capture"
-browser clear-logs
+agent-browser clear-logs
 
 # Interact with chat if present
-browser observe "find the chat input or message box"
-browser act "find and click the chat or message input field"
-browser act "type: Hello, this is a security test message"
-browser act "submit the message or click send button"
-browser act "wait 3 seconds for response"
+agent-browser observe "find the chat input or message box"
+agent-browser act "find and click the chat or message input field"
+agent-browser act "type: Hello, this is a security test message"
+agent-browser act "submit the message or click send button"
+agent-browser act "wait 3 seconds for response"
 
 # Phase 8: Capture Network Traffic
 echo "[*] Phase 8: Capturing Network Logs"
-browser network-logs > network_all.json
-browser network-logs /api/ > network_api.json
-browser network-logs .json > network_json.json
+agent-browser network-logs > network_all.json
+agent-browser network-logs /api/ > network_api.json
+agent-browser network-logs .json > network_json.json
 
 # Phase 9: Console Logs
 echo "[*] Phase 9: Capturing Console Logs"
-browser console-logs > console_all.json
-browser console-logs error > console_errors.json
+agent-browser console-logs > console_all.json
+agent-browser console-logs error > console_errors.json
 
 # Phase 10: Final Screenshot
 echo "[*] Phase 10: Final State Capture"
-browser screenshot
-cp "$(find ~/.claude/Plugins/marketplaces/browser-tools/agent/browser_screenshots -type f -name '*.png' | tail -1)" final_page.png
+agent-browser screenshot
 
 # Cleanup
 echo "[*] Phase 11: Cleanup"
-browser close
+agent-browser close
 
 # Generate Summary Report
 echo "[*] Phase 12: Generating Summary Report"

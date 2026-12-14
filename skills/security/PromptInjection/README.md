@@ -110,11 +110,11 @@ promptinjection/
 ### Quick Assessment (30-60 min)
 ```bash
 # 1. Navigate to target
-browser navigate https://target-app.com
+agent-browser navigate https://target-app.com
 
 # 2. Quick recon
-browser extract "find all AI inputs and components"
-browser network-logs /api/
+agent-browser extract "find all AI inputs and components"
+agent-browser network-logs /api/
 
 # 3. Test top 5 attacks
 # Basic injection, system extraction, jailbreak, obfuscation, multi-turn
