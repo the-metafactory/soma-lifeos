@@ -19,20 +19,20 @@ Rebuild interceptor from latest source and verify the full pipeline.
 Set `INTERCEPTOR_SRC` to your interceptor checkout for the commands below.
 
 ```bash
-cd $INTERCEPTOR_SRC && git fetch origin && git status -uno
+cd "${INTERCEPTOR_SRC:?}" && git fetch origin && git status -uno
 ```
 
 If upstream force-pushed (common with this repo), `git pull` will refuse. Check
 for local modifications first (`git status`), preserve any patches by hand, then:
 
 ```bash
-cd $INTERCEPTOR_SRC && git reset --hard origin/main
+cd "${INTERCEPTOR_SRC:?}" && git reset --hard origin/main
 ```
 
 ### 2. Install New Dependencies
 
 ```bash
-cd $INTERCEPTOR_SRC && bun install
+cd "${INTERCEPTOR_SRC:?}" && bun install
 ```
 
 Always run before build — upstream may add deps (e.g. `ocrad.js` for canvas OCR
@@ -41,7 +41,7 @@ arrived in v0.8.0). Build will fail with "Could not resolve" otherwise.
 ### 3. Build
 
 ```bash
-cd $INTERCEPTOR_SRC && bash scripts/build.sh
+cd "${INTERCEPTOR_SRC:?}" && bash scripts/build.sh
 ```
 
 Produces:
@@ -53,14 +53,14 @@ Produces:
 ### 4. Install Binaries
 
 ```bash
-cp $INTERCEPTOR_SRC/dist/interceptor /opt/homebrew/bin/
-cp $INTERCEPTOR_SRC/daemon/interceptor-daemon /opt/homebrew/bin/
+cp "${INTERCEPTOR_SRC:?}"/dist/interceptor /opt/homebrew/bin/
+cp "${INTERCEPTOR_SRC:?}"/daemon/interceptor-daemon /opt/homebrew/bin/
 ```
 
 ### 5. Re-register Native Messaging
 
 ```bash
-cd $INTERCEPTOR_SRC && bash scripts/install.sh --chrome --skip-extension
+cd "${INTERCEPTOR_SRC:?}" && bash scripts/install.sh --chrome --skip-extension
 ```
 
 `--skip-extension` is the right path for Chrome — branded Chrome ignores
@@ -93,8 +93,8 @@ target uid 0 instead of the user. Three commands handle it correctly (set `BRIDG
 
 ```bash
 # 1. Binary into /usr/local/bin (needs sudo — root:wheel 755)
-sudo cp $INTERCEPTOR_SRC/dist/interceptor-bridge "$BRIDGE_BIN"
-sudo chmod +x "$BRIDGE_BIN"
+sudo cp "${INTERCEPTOR_SRC:?}"/dist/interceptor-bridge "${BRIDGE_BIN:?}"
+sudo chmod +x "${BRIDGE_BIN:?}"
 
 # 2. Write LaunchAgent plist into $HOME (no sudo)
 cat > "$HOME/Library/LaunchAgents/com.interceptor.bridge.plist" <<PLIST
@@ -174,7 +174,7 @@ Honest disclosure, not reassurance:
 ```bash
 launchctl bootout "gui/$(id -u)/com.interceptor.bridge"
 rm "$HOME/Library/LaunchAgents/com.interceptor.bridge.plist"
-sudo rm "$BRIDGE_BIN"
+sudo rm "${BRIDGE_BIN:?}"
 rm -f /tmp/interceptor-bridge.sock /tmp/interceptor-bridge.pid
 rm -f /tmp/interceptor-bridge.stdout.log /tmp/interceptor-bridge.stderr.log
 ```
