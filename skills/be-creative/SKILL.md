@@ -35,7 +35,7 @@ Several candidates that differ in kind (assumption, framing, format or domain), 
 
 ## Optional integrations
 
-- `research` is optional. If unavailable, gather and cite sources with the host's web tools.
+- `research` is optional. If unavailable, work from the material the request supplies and do not browse.
 - `art` is optional. If unavailable, return Mermaid diagram source or image prompts.
 
 Report any fallback used in the result.

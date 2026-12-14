@@ -65,6 +65,7 @@ The source layout uses Intents/. References/Models.md is retained as references/
 - The generator keeps the upstream Google and Replicate generation paths, size checks, reference support, magic-byte detection and named-intent gate. Provider identifiers are pinned from the same upstream commit, rather than imported from a global registry. Credentials come only from environment variables.
 - Overlay configuration, signatures, blog thumbnail finishing, essay-only contract checks and page-width rules are removed from Generate.ts. None of the retained intents has an upstream contract block.
 - RemoveBackground uses a Bun wrapper for local rembg with distinct source and output paths; original files survive. FillFrame remains a standalone ImageMagick helper.
+- `Intents/TechnicalDiagrams.md` names its models only in a `Route notes (model: nano-banana-pro, flux)` section; the Gotchas and Anti-criteria say "the default model".
 - Old Workflows/, thumbnail examples, compositors and Discord/Midjourney helpers are replaced by the pinned tree; YouTube thumbnails belong to youtube-packaging.
 
 Private ablation inputs, rubric examples, transcripts and reports stay under the Soma home’s evals/ablation/ directory. The rubric authority is the local S20-pre resolution (D22, D26).

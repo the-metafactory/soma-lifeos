@@ -39,7 +39,7 @@ This skill is frequently called as a **sub-step of larger site work**. When invo
 
 ### Prerequisites (PREFLIGHT)
 
-Path 1 (DirectDesign) needs no Claude Design access; completion still requires a browser check. Path 2 (NativeDesign) needs a Claude subscription that includes Claude Design, a harness build carrying the `/design` research-preview skill (`/update` if missing), and — for design-system sync — a claude.ai login with design scopes (or `/design-login`). Missing prerequisites → halt with a clear remediation step; never silently fall back.
+Path 1 (DirectDesign) needs no Claude Design access; completion still requires a browser check. Path 2 (NativeDesign) needs Claude Design access, a substrate that carries the `/design` research-preview skill when available (`/update` if missing), and — for design-system sync — a claude.ai login with design scopes (or `/design-login`). Missing prerequisites → halt with a clear remediation step; never silently fall back.
 
 ### Gotchas
 

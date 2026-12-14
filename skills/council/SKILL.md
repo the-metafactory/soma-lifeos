@@ -7,7 +7,7 @@ context: fork
 
 # Council
 
-Runs a multi-agent debate. Topic-briefed members discuss a topic over rounds, respond to each other's actual points, and surface insights through real intellectual friction. You get a visible round-by-round transcript plus a synthesis. DEBATE runs three rounds; QUICK runs one for a fast perspective check.
+Runs a multi-agent debate. Topic-briefed members discuss a topic over rounds, respond to each other's actual points, and surface insights through real intellectual friction. You get a visible round-by-round transcript plus a synthesis. DEBATE runs three rounds. QUICK runs one blind round for a fast perspective check; it is a reduced mode in which members do not answer each other, so the debate in the ideal result applies to DEBATE.
 
 One answer gives one frame and one set of blind spots, and "pros and cons" gives a flat list with no one pushing back; distinct experts who disagree on the merits expose the weak parts of an idea before you commit.
 
@@ -44,12 +44,13 @@ Council is collaborative-adversarial (debate to find the best path) and produces
 - `red-team`: pure adversarial attack after collaborative discussion
 - `research`: gather context before convening the council
 
-`research` is optional. If unavailable, gather and cite sources with the host's web tools, and report the fallback in the result.
+`research` is optional. If unavailable, members work from the material the request supplies and do not browse; the result says what was not looked up.
 
 ## Gotchas
 
 - There is no composition tool and no trait matrix. Members are inline briefs (`CouncilMembers.md` § The brief).
-- More agents ≠ better debate. 4-6 well-briefed agents outperform 12 generic ones.
+- **For an engineering approach, prototype first.** Convene the council on what the prototype found (the Algorithm's Prototype card), not the abstract plan: agents debating an abstract plan invent theoretical risks. Strategy and business plans stay in scope.
+- More agents ≠ better debate. Four well-briefed members outperform 12 generic ones; add seats only when the user names more.
 
 ## Examples
 

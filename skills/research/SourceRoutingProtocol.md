@@ -39,7 +39,7 @@ For every platform you reach, walk the cascade in order. Move down only when the
 
 The question is a **technical question** if it is about code, APIs, frameworks, libraries, runtimes, protocols, tooling, versions, migration paths, or "how does <system> actually work under the hood."
 
-If it fires → **add a Codex slot.** It runs OpenAI's flagship model through `codex exec` with live web search, so it is so its findings come from a different training distribution than a Claude host and its subagents share. On technical questions that difference is the point: a wrong API contract or a hallucinated flag is exactly the failure mode two Claude-family passes agree on. When the answer depends on a language or runtime, the brief names the stack the request or repository uses rather than assuming one.
+If it fires → **add a Codex slot.** It runs OpenAI's flagship model through `codex exec` with live web search, so its findings come from a different training distribution than a Claude host and its subagents share. On technical questions that difference is the point: a wrong API contract or a hallucinated flag is exactly the failure mode two Claude-family passes agree on. When the answer depends on a language or runtime, the brief names the stack the request or repository uses rather than assuming one.
 
 Brief: "Do one technical search for: [query]. Prefer primary sources: official docs, source, changelogs, RFCs. Tag each finding [HIGH]/[MED]/[LOW]."
 

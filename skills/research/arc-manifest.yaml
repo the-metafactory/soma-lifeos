@@ -3,7 +3,7 @@
 # key a route reads from the environment.
 schema: arc/v1
 name: research
-version: 0.1.0
+version: 0.1.1
 type: skill
 tier: custom
 description: Research topics at selectable depths and extract cited knowledge from web and media sources.

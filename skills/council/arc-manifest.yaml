@@ -16,9 +16,8 @@ capabilities:
   filesystem:
     read:
       - "./**"
-    write:
-      - "./**"
+    write: []
   network: []
   bash:
-    allowed: true
+    allowed: false
   secrets: []

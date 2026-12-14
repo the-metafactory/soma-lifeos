@@ -86,7 +86,7 @@ body=$(mktemp /tmp/research-body.XXXXXX) && headers=$(mktemp /tmp/research-heade
   case $result in 2??\ *) head -5 "$body" ;; esac
 ```
 
-- `$URL` goes in through a quoted heredoc, `$IP` and any redirect follow `../UrlVerificationProtocol.md` § Route notes (each hop checked before it is requested), and the printed `body` file holds the whole response for extraction and archiving
+- `$URL` goes in through a quoted heredoc, `$IP` is a public address the host resolved to, and each redirect hop is checked the same way, as `../UrlVerificationProtocol.md` § Guards requires, and the printed `body` file holds the whole response for extraction and archiving
 - Every request gets its own files. Use a body only when `curl` succeeded with a 2xx status, then copy it into the run's work directory under a name for that URL
 - Also check `Content-Type: text/markdown` header and `x-markdown-tokens` header
 - Cloudflare may report `content-type: text/html` even when the body is markdown, so judge by the body format, not the header
