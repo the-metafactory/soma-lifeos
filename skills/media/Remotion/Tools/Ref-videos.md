@@ -12,7 +12,7 @@ metadata:
 First, the @remotion/media package needs to be installed.  
 If it is not, use the following command:
 
-```bash
+```text
 npx remotion add @remotion/media # If project uses npm
 bunx remotion add @remotion/media # If project uses bun
 yarn remotion add @remotion/media # If project uses yarn

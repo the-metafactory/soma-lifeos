@@ -17,8 +17,6 @@ Instead, drive all animations from `useCurrentFrame()`.
 
 ## Bar Chart Animations
 
-See [Bar Chart Example](assets/charts/bar-chart.tsx) for a basic example implmentation.
-
 ### Staggered Bars
 
 You can animate the height of the bars and stagger them like this:

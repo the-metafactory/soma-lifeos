@@ -41,7 +41,7 @@
 
 ## Deprecated Files (Backed Up)
 
-Old YAML system backed up to: `~/.claude/History/Backups/2025-12-18-AgentProfiles/`
+Old YAML system files:
 
 - Architect.yaml
 - Engineer.yaml

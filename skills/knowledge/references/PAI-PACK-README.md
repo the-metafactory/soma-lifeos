@@ -37,4 +37,4 @@ Built from the PAI v5.0.0 release skill at `Releases/v5.0.0/.claude/skills/Knowl
 
 ## License
 
-MIT — see [PAI LICENSE](../../LICENSE).
+MIT — see PAI LICENSE.

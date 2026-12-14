@@ -12,6 +12,9 @@ upstream:
   repo: danielmiessler/PAI
   path: Packs/Browser/src
   commit: 2fde1bbe9e8f280cd4998e244b53e3c66f3dc8b9
+depends_on:
+  tools:
+    - name: agent-browser
 capabilities:
   filesystem:
     read:

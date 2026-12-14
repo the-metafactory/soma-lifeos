@@ -14,7 +14,7 @@ The requested authorized live-browser check produces visual evidence of the resu
 
 **Tool:** `interceptor` CLI — Chrome extension that controls the real browser from the inside.
 **Repo:** https://github.com/Hacker-Valley-Media/slop-browser
-**Install:** `~/Projects/interceptor` (built from source — see `Workflows/Update.md`)
+**Install:** `<interceptor-checkout>` (built from source — see `Workflows/Update.md`)
 
 ### Why interceptor?
 
@@ -23,8 +23,8 @@ agent-browser (the browser skill) uses CDP — sites can detect it. interceptor 
 ### Prerequisites
 
 - Chrome or Brave running with the interceptor extension loaded
-- `interceptor` CLI in PATH (`/opt/homebrew/bin/interceptor`)
-- `interceptor-daemon` in PATH (`/opt/homebrew/bin/interceptor-daemon`)
+- `interceptor` CLI in PATH
+- `interceptor-daemon` in PATH
 - Native messaging manifest registered (`bash ~/Projects/interceptor/scripts/install.sh --chrome --skip-extension`)
 - (Optional, macOS) `interceptor-bridge` helper app — see "Bridge" section below
 
@@ -61,7 +61,7 @@ The skill's procedure is the canonical one.
 - Single-user Mac threat model: acceptable, since anything running as you can
   already do this with effort. Multi-user Macs need socket hardening (see
   Update.md section 6c).
-- Binary built locally from `~/Projects/interceptor/interceptor-bridge/Sources/`,
+- Binary built locally from `<interceptor-checkout>/interceptor-bridge/Sources/`,
   not a downloaded prebuilt. Provenance is Swift source we just compiled.
 
 ---
@@ -86,7 +86,7 @@ interceptor inspect --net-only                       # Network only
 
 ## Core Commands
 
-```bash
+```text
 # State + discovery
 interceptor state [--full]              # DOM tree + metadata
 interceptor tree [--filter all] [--depth N] [--max-chars N]
@@ -164,7 +164,7 @@ interceptor headers clear
 
 Record real user actions on the active tab, replay as a deterministic plan script.
 
-```bash
+```text
 interceptor monitor start ["instruction"]   # Start recording
 interceptor monitor pause | resume
 interceptor monitor stop                     # End + emit summary
@@ -180,7 +180,7 @@ interceptor monitor export <sessionId> --json
 
 For apps that render to `<canvas>` (Figma, Excalidraw, in-house editors):
 
-```bash
+```text
 interceptor canvas list | status
 interceptor canvas log [N] [--kind fillText]
 interceptor canvas objects [N] [--kind text]
@@ -192,7 +192,7 @@ interceptor canvas diff <url1> <url2> [--threshold 10] [--image]
 
 ## Scene Graph (Rich Editors — Google Docs/Slides, Canva)
 
-```bash
+```text
 interceptor scene profile [--verbose]
 interceptor scene list [--type shape|text|image|page|embed|slide]
 interceptor scene click <id> | dblclick <id> | select <id>
@@ -217,7 +217,7 @@ interceptor linkedin attendees [url]         # Attendees with override + enrichm
 
 Drive chatgpt.com from CLI without an API key:
 
-```bash
+```text
 interceptor chatgpt send "<prompt>" [--stream]
 interceptor chatgpt read | status
 interceptor chatgpt conversations | switch <id>

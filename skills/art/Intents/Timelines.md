@@ -56,7 +56,7 @@ nano-banana-pro is the default and only model for this intent. It handles date l
 
 Look at the image with the Read tool before judging it. Verify the idea, style, text and dimensions, then open it for review:
 ```bash
-open ~/Downloads/timeline.png
+open ~/Downloads/<name>.png
 ```
 
 ### Gotchas

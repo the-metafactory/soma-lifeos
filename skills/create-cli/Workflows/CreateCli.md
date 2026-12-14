@@ -673,7 +673,7 @@ and comprehensive documentation.
 **Decision:** Tier 1 (API wrapper, simple commands)
 
 **Generated Commands:**
-```bash
+```text
 stripecli customers list
 stripecli customers create --email user@example.com
 stripecli payments list --customer cus_123
@@ -689,7 +689,7 @@ stripecli balance
 **Decision:** Tier 1 (file I/O, simple transformations)
 
 **Generated Commands:**
-```bash
+```text
 md-convert html input.md output.html
 md-convert pdf input.md output.pdf
 md-convert extract-links input.md
@@ -705,7 +705,7 @@ md-convert stats input.md
 **Decision:** Tier 2 (complex workflow, subcommands)
 
 **Generated Commands:**
-```bash
+```text
 db-migrate up                    # Run pending migrations
 db-migrate down --steps 1        # Rollback
 db-migrate status                # Show migration status

@@ -101,7 +101,7 @@ Rating  1: \u001b[38;5;124m▁  # xterm color 124 (dark red)
 ```
 
 **Implementation Code:**
-```bash
+```text
 # jq implementation for rating-to-color mapping
 if   . >= 9.5 then "\u001b[38;2;85;220;125m█"
 elif . >= 8.5 then "\u001b[38;2;65;195;105m▇"

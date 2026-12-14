@@ -102,7 +102,6 @@ main().catch(error => {
 - ✅ Fast development priority
 
 ### Reference Implementation
-**Location:** `~/.soma/UNMAPPED/Bin/llcli/llcli.ts` (327 lines)
 **Commands:** today, date, search
 **Pattern:** Exactly what this tier generates
 
@@ -172,7 +171,7 @@ program.parse();
 - ❌ Git-style command groups
 
 ### Example Use Case
-```bash
+```text
 # Data transformation CLI with subcommands
 data-cli convert json csv input.json --output data.csv
 data-cli convert csv json input.csv

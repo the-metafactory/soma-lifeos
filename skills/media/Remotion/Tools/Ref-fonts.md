@@ -16,7 +16,7 @@ The recommended way to use Google Fonts. It's type-safe and automatically blocks
 First, the @remotion/google-fonts package needs to be installed.
 If it is not installed, use the following command:
 
-```bash
+```text
 npx remotion add @remotion/google-fonts # If project uses npm
 bunx remotion add @remotion/google-fonts # If project uses bun
 yarn remotion add @remotion/google-fonts # If project uses yarn
@@ -64,7 +64,7 @@ For local font files, use the `@remotion/fonts` package.
 
 First, install @remotion/fonts:
 
-```bash
+```text
 npx remotion add @remotion/fonts # If project uses npm
 bunx remotion add @remotion/fonts # If project uses bun
 yarn remotion add @remotion/fonts # If project uses yarn

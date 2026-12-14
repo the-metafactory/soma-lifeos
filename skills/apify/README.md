@@ -317,7 +317,7 @@ try {
 
 ```bash
 # Run the Instagram scraper example
-cd ~/.soma/UNMAPPED/filesystem-mcps/apify
+cd ~/.soma/skills/apify
 bun run examples/instagram-scraper.ts
 
 # Or use bun directly

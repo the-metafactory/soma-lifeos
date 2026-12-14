@@ -48,7 +48,7 @@ bun run ${ART_SKILL_DIR}/Tools/Generate.ts \
 
 Look at the image with the Read tool before judging it. Verify the idea, style, text and dimensions, then open it for review:
 ```bash
-open ~/Downloads/conceptual-map.png
+open ~/Downloads/<name>.png
 ```
 
 ### Gotchas

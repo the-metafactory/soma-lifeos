@@ -186,7 +186,7 @@ Every generated CLI follows:
 ```
 
 **Usage:**
-```bash
+```text
 ghcli repos --user exampleuser
 ghcli issues create --repo pai --title "Bug fix"
 ghcli search "typescript CLI"
@@ -210,7 +210,7 @@ ghcli --help
 ```
 
 **Usage:**
-```bash
+```text
 md2html convert input.md output.html
 md2html batch *.md output/
 md2html extract-frontmatter post.md
@@ -233,7 +233,7 @@ md2html extract-frontmatter post.md
 ```
 
 **Usage:**
-```bash
+```text
 data-cli convert json csv input.json
 data-cli validate schema data.json
 data-cli analyze stats data.csv
