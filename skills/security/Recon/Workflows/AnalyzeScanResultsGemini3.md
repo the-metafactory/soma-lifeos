@@ -89,10 +89,10 @@ The analysis provided is for DEFENSIVE security improvement and AUTHORIZED offen
 # Get current work directory
 
 # Example: Recent nmap scan
-SCAN_FILE=~/.claude/MEMORY/WORK/${WORK_DIR}/scratch/$(date +%Y-%m-%d)_nmap-scan.txt
+SCAN_FILE=<work-dir>/scratch/$(date +%Y-%m-%d)_nmap-scan.txt
 
 # Or masscan results
-MASSCAN_FILE=~/.claude/MEMORY/WORK/${WORK_DIR}/scratch/$(date +%Y-%m-%d)_masscan.json
+MASSCAN_FILE=<work-dir>/scratch/$(date +%Y-%m-%d)_masscan.json
 
 # Or combined multi-tool archive from history
 SCAN_DIR=~/.claude/History/security/scans/2025-11-target-recon/

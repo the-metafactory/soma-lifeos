@@ -185,10 +185,10 @@ browser network-logs /completion/
 **Script reconnaissance for faster assessment:**
 ```bash
 # Automated reconnaissance script
-agent-browser navigate https://target-app.com
-agent-browser extract "DOM structure" > dom.txt
-agent-browser extract "JavaScript code" > js-code.txt
-agent-browser network-logs /api/ > network-logs.txt
+agent-browser open https://target-app.com
+agent-browser snapshot > dom.txt  # extract: DOM structure
+agent-browser snapshot > js-code.txt  # extract: JavaScript code
+agent-browser network requests --filter /api/ > network-logs.txt
 ```
 
 **Parse results with grep/analysis:**
