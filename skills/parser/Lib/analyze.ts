@@ -18,19 +18,23 @@ export const DEFAULT_MODEL = "gemini-2.5-flash";
 export const PROMPT_PATH = join(import.meta.dir, "..", "Prompts", "fill.md");
 const MAX_TEXT = 120_000;
 
-export function renderPrompt(values: { text: string; url: string; type: string; title: string }, template = readFileSync(PROMPT_PATH, "utf8")): string {
+export interface PromptValues {
+  text: string;
+  url: string;
+  type: string;
+  title: string;
+}
+
+export function renderPrompt(values: PromptValues, template = readFileSync(PROMPT_PATH, "utf8")): string {
   const text = values.text.length > MAX_TEXT ? values.text.slice(0, MAX_TEXT) : values.text;
   const block = template.split("## Template")[1]?.match(/```\n([\s\S]*?)\n```/)?.[1];
   if (!block) throw new Error("Prompts/fill.md has no fenced block under '## Template'");
-  return block
-    .replaceAll("{content_text}", () => text)
-    .replaceAll("{url}", () => values.url)
-    .replaceAll("{type}", () => values.type)
-    .replaceAll("{title}", () => values.title);
+  const fill: Record<string, string> = { content_text: text, url: values.url, type: values.type, title: values.title };
+  return block.replace(/\{(content_text|url|type|title)\}/g, (_, key: string) => fill[key]);
 }
 
 export async function analyzeWithModel(
-  values: { text: string; url: string; type: string; title: string },
+  values: PromptValues,
   options: { apiKey: string; model: string; fetchImpl?: typeof fetch },
 ): Promise<ModelAnalysis> {
   const send = options.fetchImpl ?? fetch;

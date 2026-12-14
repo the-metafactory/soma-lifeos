@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 import type { AuthorPlatform, ContentType } from "../Schema/schema.ts";
-import { isBlockedAddress } from "./address.ts";
+import { hostPart, isBlockedAddress } from "./address.ts";
 
 export type Input =
   | { kind: "url"; url: URL }
@@ -25,7 +25,7 @@ export function validateUrl(input: string): URL {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new Error(`Only http and https URLs can be parsed, got ${url.protocol}`);
   }
-  const host = url.hostname.replace(/^\[|\]$/g, "");
+  const host = hostPart(url.hostname);
   const literal = isIP(host) !== 0;
   if (LOCAL_NAME.test(host) || (literal && isBlockedAddress(host)) || (!literal && !host.includes("."))) {
     throw new Error(`Refusing a local or private host: ${url.hostname}`);

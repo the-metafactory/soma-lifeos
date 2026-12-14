@@ -2,7 +2,7 @@ import { lookup as dnsLookup } from "node:dns/promises";
 import http from "node:http";
 import https from "node:https";
 import { isIP } from "node:net";
-import { isBlockedAddress } from "./address.ts";
+import { hostPart, isBlockedAddress } from "./address.ts";
 import { validateUrl } from "./detect.ts";
 
 export const MAX_HOPS = 5;
@@ -68,7 +68,7 @@ export const systemTransport: Transport = (url, address, { maxBytes, timeoutMs }
   });
 
 async function checkedAddress(url: URL, resolve: Resolver): Promise<string> {
-  const host = url.hostname.replace(/^\[|\]$/g, "");
+  const host = hostPart(url.hostname);
   const addresses = isIP(host) ? [host] : await resolve(host);
   if (addresses.length === 0) throw new Error(`${host} did not resolve`);
   const bad = addresses.find(isBlockedAddress);

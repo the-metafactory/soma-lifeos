@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 
-const hostPart = (address: string): string => address.replace(/^\[|\]$/g, "").replace(/%.*$/, "");
+export const hostPart = (address: string): string => address.replace(/^\[|\]$/g, "").replace(/%.*$/, "");
 
 function v4Octets(address: string): number[] | null {
   const parts = address.split(".");

@@ -136,6 +136,9 @@ test("the model call sends the prompt with the content and parses the JSON reply
   expect(prompt).toContain('"""\nBody text\n"""');
   expect(prompt).not.toContain("{content_text}");
   expect(prompt).not.toContain("## Template");
+  const literal = await analyzeWithModel({ text: "see {url} and {title}", url: "https://example.org/a", type: "article", title: "T" }, { apiKey: "k", model: "m-1", fetchImpl });
+  expect(literal).toBeDefined();
+  expect(seen?.body.contents[0].parts[0].text).toContain('"""\nsee {url} and {title}\n"""');
   const failing = (async () => new Response("no", { status: 500 })) as unknown as typeof fetch;
   await expect(analyzeWithModel({ text: "x", url: "u", type: "article", title: "t" }, { apiKey: "k", model: "m", fetchImpl: failing })).rejects.toThrow("HTTP 500");
 });
