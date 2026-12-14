@@ -9,6 +9,8 @@ effort: medium
 
 A reviewable prompt, reusable template, or validated render meets the requested behavior, names its inputs and output contract, and states unresolved assumptions.
 
+## When to invoke
+
 **Invoke when:** meta-prompting, template generation, prompt optimization, programmatic prompt composition, creating dynamic agents, generating structured prompts from data.
 
 ## Overview

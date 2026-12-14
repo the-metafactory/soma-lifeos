@@ -9,6 +9,8 @@ description: "List, update, fetch and analyse vendor security annual reports, in
 
 The requested catalog lookup, refresh, or comparison identifies report editions and their provenance. Comparative figures cite the original page or section, qualify differences in definitions and populations, and disclose reports available only as landing pages.
 
+## Procedure
+
 Run commands from this member's directory. Bun is the only tool dependency.
 
 | Request | Action |

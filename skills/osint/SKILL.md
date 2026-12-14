@@ -10,6 +10,8 @@ description: "Open-source intelligence on people, companies, domains and threat 
 
 The handoff identifies the permitted purpose, subjects, information categories and approval boundary. It states what remains outside scope and records a stop or escalation when authority or privacy protections are unresolved.
 
+## Overview
+
 Public-source intelligence and ethical people-finding workflows.
 
 ## Workflow Routing

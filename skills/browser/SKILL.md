@@ -10,6 +10,8 @@ effort: medium
 
 The requested headless browser task returns the specified artifact or a verifiable UI finding. A success claim on a UI change has a checked screenshot and diagnostics. Access and side effects stay within the agreed session and authorization.
 
+## Procedure
+
 **Tool:** `agent-browser` — headless Rust CLI daemon with persistent auth profiles.
 
 **If agent-browser isn't working or a site has bot detection, use the interceptor skill instead.** interceptor is a Chrome extension with zero CDP fingerprint — passes all major bot detection checks.

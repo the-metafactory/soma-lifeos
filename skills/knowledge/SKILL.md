@@ -12,6 +12,8 @@ context: fork
 
 Retrieval returns relevant, linked records with provenance and visible contradictions. A requested write preserves the archive's typed entities, canonical links, and source attribution, with approval for manual deletion.
 
+## Overview
+
 Manage the PAI Knowledge Archive at `~/.soma/memory/KNOWLEDGE/`.
 
 **Archive schema:** `~/.soma/memory/KNOWLEDGE/_schema.md`
