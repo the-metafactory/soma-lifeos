@@ -237,7 +237,7 @@ function scoreFile(target: (typeof REGISTRY)[number]): Target {
   }
 
   // Empty sections: a heading followed by whitespace or placeholder
-  const sectionMatches = content.matchAll(/^#{2,4}\s+.+\n([\s\S]*?)(?=^#{2,4}|\Z)/gm);
+  const sectionMatches = content.matchAll(/^#{2,4}\s+.+\n([\s\S]*?)(?=^#{2,4}|(?![\s\S]))/gm);
   for (const m of sectionMatches) {
     const body = m[1].trim();
     const substantive = body

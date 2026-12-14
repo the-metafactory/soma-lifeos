@@ -79,7 +79,7 @@ echo "$PROMPT" | codex exec \
 | `-c model_reasoning_effort` | `high` | Max reasoning tier in Codex CLI. the user's "extra high". |
 | `--sandbox` | `workspace-write` | I write code. Never danger-full-access. Never read-only (that's Cato). |
 
-**Timeout**: 300 seconds wall-clock. Exceed → I stop codex and report partial work honestly.
+**Timeout**: 300 seconds wall-clock, set as the Bash tool timeout (300000 ms) on the call. Exceed → the call is stopped and I report partial work honestly. Upstream's wrapper also emitted a JSON verdict line; here I read codex's exit status and output directly.
 
 **Alternate verb**: `codex review` is for second-pass review on existing work — rare. If I need it, I call `codex review` directly with the same flag invariants.
 

@@ -8,7 +8,7 @@ Every tool resolves paths under `$SOMA_HOME` (default `$HOME/.soma`), not under 
 
 | Tool | Adaptation |
 | --- | --- |
-| `Tools/InterviewScan.ts` | TELOS, IDEAL_STATE, preference and identity files resolve under the `profile` directory of the Soma home. Added `--help`. Personal example prompts (named artists, places, hobbies, family terms) are replaced with generic ones, and `{{...}}` template placeholders are plain words. |
+| `Tools/InterviewScan.ts` | TELOS, IDEAL_STATE, preference and identity files resolve under the `profile` directory of the Soma home. Added `--help`. Personal example prompts (named artists, places, hobbies, family terms) are replaced with generic ones, and `{{...}}` template placeholders are plain words. The end-of-input regex in the section scan (`\Z`, not valid in JavaScript) is fixed. |
 
 ## Other changes
 

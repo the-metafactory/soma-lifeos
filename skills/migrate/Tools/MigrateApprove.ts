@@ -67,6 +67,9 @@ function logCommit(entry: Record<string, unknown>): void {
 
 function resolveTargetPath(target: string): string {
   // Map target label to absolute file path.
+  if (target.startsWith("USER/")) {
+    return join(SOMA_HOME, "profile", target.slice("USER/".length));
+  }
   if (target.startsWith("MEMORY/")) {
     return join(MEMORY_DIR, target.slice("MEMORY/".length));
   }
@@ -238,10 +241,12 @@ function cmdApproveTarget(target: string): void {
   }
   console.log(`Committing ${matching.length} proposals for ${target}...`);
   let committed = 0;
+  const failed = new Set<string>();
   for (const p of matching) {
     if (commitProposal(p)) committed += 1;
+    else failed.add(p.id);
   }
-  const remaining = queue.filter((p) => !(p.proposed_target === target && p.status === "pending"));
+  const remaining = queue.filter((p) => failed.has(p.id) || !(p.proposed_target === target && p.status === "pending"));
   saveQueue(remaining);
   console.log(`✅ Committed ${committed}/${matching.length} proposals for ${target}`);
 }
@@ -255,8 +260,12 @@ function cmdApproveAll(): void {
   }
   console.log(`Committing ${pending.length} proposals (skipping UNCLEAR)...`);
   let committed = 0;
-  for (const p of pending) if (commitProposal(p)) committed += 1;
-  const remaining = queue.filter((p) => p.status === "pending" && p.proposed_target === "UNCLEAR");
+  const failed = new Set<string>();
+  for (const p of pending) {
+    if (commitProposal(p)) committed += 1;
+    else failed.add(p.id);
+  }
+  const remaining = queue.filter((p) => failed.has(p.id) || (p.status === "pending" && p.proposed_target === "UNCLEAR"));
   saveQueue(remaining);
   console.log(`✅ Committed ${committed}/${pending.length}  —  ${remaining.length} UNCLEAR left for manual routing`);
 }

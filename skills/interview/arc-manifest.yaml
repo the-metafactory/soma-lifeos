@@ -20,10 +20,12 @@ capabilities:
     read:
       - ./**
       - /tmp/**
+      - "${SOMA_HOME}/profile/**"
     write:
       - ./**
       - /tmp/**
       - "${SOMA_HOME}/memory/SKILLS/interview/**"
+      - "${SOMA_HOME}/profile/**"
   network: []
   bash:
     allowed: true
