@@ -3,7 +3,7 @@ import type {
 } from "../Schema/schema.ts";
 import { SCHEMA_VERSION } from "../Schema/schema.ts";
 import type { ModelAnalysis } from "./analyze.ts";
-import type { Source as Origin } from "./detect.ts";
+import type { Input } from "./detect.ts";
 import { detectPlatform } from "./detect.ts";
 import type { EntityIndex } from "./entities.ts";
 import { companyId, contentIdFor, linkId, personId, sourceId } from "./entities.ts";
@@ -11,7 +11,7 @@ import type { RawContent } from "./extract.ts";
 import { extractiveSummary, linkPosition, wordCount } from "./extract.ts";
 
 export interface BuildInput {
-  origin: Origin;
+  origin: Input;
   sourceUrl: string;
   type: ContentType;
   raw: RawContent;
@@ -35,8 +35,8 @@ const domainOf = (url: string): string => {
   }
 };
 
-const clamp = (value: number | undefined, fallback: number): number =>
-  typeof value === "number" ? value : fallback;
+export const clampScore = (value: unknown, fallback: number): number =>
+  typeof value === "number" && Number.isFinite(value) ? Math.min(10, Math.max(1, Math.round(value))) : fallback;
 
 export function buildDocument(input: BuildInput): ContentSchema {
   const { raw, analysis, index } = input;
@@ -45,12 +45,11 @@ export function buildDocument(input: BuildInput): ContentSchema {
   const { id: contentId, known } = contentIdFor(input.sourceUrl, index);
   if (known) warnings.push("This URL was parsed before; its content id and entity GUIDs were reused.");
 
-  const modelPeople: Person[] = (analysis?.people ?? []).filter((p) => p.name).map((p) => ({
+  const people: Person[] = (analysis?.people ?? []).filter((p) => p.name).map((p) => ({
     id: "", name: p.name!, role: p.role ?? "mentioned", title: p.title ?? null, company: p.company ?? null,
     social: { twitter: null, linkedin: null, email: null, website: null, ...p.social },
     context: p.context ?? "", importance: p.importance ?? "minor",
   }));
-  const people = modelPeople;
   if (raw.author && !people.some((p) => p.name.toLowerCase() === raw.author!.toLowerCase())) {
     people.push({
       id: "", name: raw.author, role: "author", title: null, company: null,
@@ -108,9 +107,9 @@ export function buildDocument(input: BuildInput): ContentSchema {
   const a = analysis?.analysis ?? {};
   const scored: Analysis = {
     sentiment: a.sentiment ?? "neutral",
-    importance_score: clamp(a.importance_score, 5),
-    novelty_score: clamp(a.novelty_score, 5),
-    controversy_score: clamp(a.controversy_score, 1),
+    importance_score: clampScore(a.importance_score, 5),
+    novelty_score: clampScore(a.novelty_score, 5),
+    controversy_score: clampScore(a.controversy_score, 1),
     relevance_to_audience: a.relevance_to_audience ?? ["other"],
     key_insights: a.key_insights ?? [],
     related_content_ids: a.related_content_ids ?? [],

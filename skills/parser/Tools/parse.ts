@@ -4,12 +4,13 @@ import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import type { ContentType, ProcessingMethod } from "../Schema/schema.ts";
+import { CONTENT_TYPES, type ContentType, type ProcessingMethod } from "../Schema/schema.ts";
 import { analyzeWithModel, DEFAULT_MODEL, parseAnalysis, type ModelAnalysis } from "../Lib/analyze.ts";
-import { detectContentType, resolveSource, validateUrl, type Source } from "../Lib/detect.ts";
+import { detectContentType, resolveSource, type Input } from "../Lib/detect.ts";
 import { buildDocument } from "../Lib/document.ts";
 import { defaultIndexPath, loadIndex, saveIndex } from "../Lib/entities.ts";
 import { fromHtml, fromText, type RawContent } from "../Lib/extract.ts";
+import { safeGet } from "../Lib/safe-fetch.ts";
 import { validate } from "../Lib/validate.ts";
 
 const USAGE = `Usage: bun Tools/parse.ts <url|file>... [--analysis <file|->] [--analyze [--model <name>]]
@@ -19,8 +20,6 @@ const USAGE = `Usage: bun Tools/parse.ts <url|file>... [--analysis <file|->] [--
   --analysis   JSON with the entity and summary fields (see Prompts/fill.md); one input only.
   --analyze    Ask the model to fill those fields (GEMINI_API_KEY; model from --model or PARSER_MODEL).
   Exit 0 when every input parsed, 1 when any failed, 2 on bad arguments.`;
-
-const CONTENT_TYPES: ContentType[] = ["article", "video", "pdf", "newsletter", "podcast", "tweet_thread", "generic"];
 
 const log = (message: string) => process.stderr.write(message + "\n");
 
@@ -40,30 +39,24 @@ async function pdfText(path: string): Promise<string> {
   return run(["pdftotext", path, "-"], "PDF text extraction");
 }
 
-async function fetchResponse(url: URL): Promise<Response> {
-  const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(30_000), headers: { "user-agent": "soma-parser/2" } });
-  if (!response.ok) throw new Error(`Fetching ${url} failed: HTTP ${response.status}`);
-  validateUrl(response.url);
-  return response;
-}
-
-async function extract(source: Source, type: ContentType, warnings: string[]): Promise<RawContent> {
+async function extract(source: Input, type: ContentType, warnings: string[]): Promise<RawContent> {
   if (source.kind === "file") {
     if (type === "pdf") return fromText(await pdfText(source.path), basename(source.path));
     return fromText(readFileSync(source.path, "utf8"), basename(source.path).replace(/\.[^.]+$/, ""));
   }
-  const response = await fetchResponse(source.url);
-  if (type === "pdf" || (response.headers.get("content-type") ?? "").includes("application/pdf")) {
+  const fetched = await safeGet(source.url);
+  if (fetched.truncated) warnings.push("The response was larger than 20 MB and was cut off.");
+  if (type === "pdf" || (fetched.headers["content-type"] ?? "").includes("application/pdf")) {
     const directory = mkdtempSync(join(tmpdir(), "parser-"));
     try {
       const path = join(directory, "download.pdf");
-      writeFileSync(path, new Uint8Array(await response.arrayBuffer()));
+      writeFileSync(path, fetched.body);
       return fromText(await pdfText(path), source.url.pathname.split("/").pop() || source.url.hostname);
     } finally {
       rmSync(directory, { recursive: true, force: true });
     }
   }
-  const page = fromHtml(await response.text());
+  const page = fromHtml(new TextDecoder().decode(fetched.body));
   if (type === "video") {
     try {
       page.text = (await run(["fabric", "-y", source.url.toString(), "--transcript"], "the video transcript")).trim();

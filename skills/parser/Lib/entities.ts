@@ -32,8 +32,10 @@ export function defaultIndexPath(env: Record<string, string | undefined> = proce
   return join(env.SOMA_HOME ?? join(homedir(), ".soma"), "memory", "SKILLS", "parser", "entity-index.json");
 }
 
+const table = <T>(rows?: Record<string, T>): Record<string, T> => Object.assign(Object.create(null), rows);
+
 export function emptyIndex(): EntityIndex {
-  return { version: INDEX_VERSION, last_updated: new Date().toISOString(), contents: {}, people: {}, companies: {}, links: {}, sources: {} };
+  return { version: INDEX_VERSION, last_updated: new Date().toISOString(), contents: table(), people: table(), companies: table(), links: table(), sources: table() };
 }
 
 export function loadIndex(path: string): EntityIndex {
@@ -50,7 +52,12 @@ export function loadIndex(path: string): EntityIndex {
   } catch (error) {
     throw new Error(`Entity index ${path} is not valid JSON; fix or remove it before parsing`, { cause: error });
   }
-  return { ...emptyIndex(), ...parsed };
+  const index = emptyIndex();
+  index.last_updated = parsed.last_updated ?? index.last_updated;
+  for (const key of ["contents", "people", "companies", "links", "sources"] as const) {
+    (index[key] as Record<string, unknown>) = table(parsed[key] as Record<string, unknown> | undefined);
+  }
+  return index;
 }
 
 export function saveIndex(path: string, index: EntityIndex): void {
@@ -90,12 +97,16 @@ export function contentIdFor(url: string, index: EntityIndex): { id: string; kno
   return { id, known: false };
 }
 
-export function personId(person: { name: string }, index: EntityIndex, contentId: string): string {
-  const key = normalizeName(person.name);
-  const found = index.people[key];
+function upsert<T extends Seen>(rows: Record<string, T>, key: string, contentId: string, extra: Omit<T, keyof Seen>): string {
+  const found = rows[key];
   if (found) return touch(found, contentId);
-  index.people[key] = { ...fresh(contentId), name: person.name };
-  return index.people[key].id;
+  const created = { ...fresh(contentId), ...extra } as T;
+  rows[key] = created;
+  return created.id;
+}
+
+export function personId(person: { name: string }, index: EntityIndex, contentId: string): string {
+  return upsert(index.people, normalizeName(person.name), contentId, { name: person.name });
 }
 
 export function companyId(company: { name: string; domain: string | null }, index: EntityIndex, contentId: string): string {
@@ -109,17 +120,11 @@ export function companyId(company: { name: string; domain: string | null }, inde
     if (!found.domain && company.domain) found.domain = company.domain;
     return touch(found, contentId);
   }
-  const key = domainKey ?? nameKey;
-  index.companies[key] = { ...fresh(contentId), name: company.name, domain: company.domain };
-  return index.companies[key].id;
+  return upsert(index.companies, domainKey ?? nameKey, contentId, { name: company.name, domain: company.domain });
 }
 
 export function linkId(link: { url: string }, index: EntityIndex, contentId: string): string {
-  const key = normalizeUrl(link.url);
-  const found = index.links[key];
-  if (found) return touch(found, contentId);
-  index.links[key] = { ...fresh(contentId), url: link.url };
-  return index.links[key].id;
+  return upsert(index.links, normalizeUrl(link.url), contentId, { url: link.url });
 }
 
 export function sourceId(
@@ -130,8 +135,5 @@ export function sourceId(
   const key = source.url
     ? normalizeUrl(source.url)
     : `${source.author ? normalizeName(source.author) : ""}|${source.publication ? normalizeName(source.publication) : ""}`;
-  const found = index.sources[key];
-  if (found) return touch(found, contentId);
-  index.sources[key] = { ...fresh(contentId), url: source.url, author: source.author, publication: source.publication };
-  return index.sources[key].id;
+  return upsert(index.sources, key, contentId, { url: source.url, author: source.author, publication: source.publication });
 }

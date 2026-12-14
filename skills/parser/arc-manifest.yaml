@@ -13,10 +13,12 @@ capabilities:
     read:
       - ./**
       - /tmp/**
+      - $TMPDIR/**
       - $SOMA_HOME/memory/SKILLS/parser/**
     write:
       - ./**
       - /tmp/**
+      - $TMPDIR/**
       - $SOMA_HOME/memory/SKILLS/parser/**
   # Fixed service host; fetched pages and videos use URLs chosen by the principal.
   network:

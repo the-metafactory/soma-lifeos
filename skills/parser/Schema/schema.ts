@@ -20,7 +20,8 @@ export interface Content {
   metadata: ContentMetadata;
 }
 
-export type ContentType = "article" | "video" | "pdf" | "newsletter" | "podcast" | "tweet_thread" | "generic";
+export const CONTENT_TYPES = ["article", "video", "pdf", "newsletter", "podcast", "tweet_thread", "generic"] as const;
+export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export interface Summary {
   short: string;
