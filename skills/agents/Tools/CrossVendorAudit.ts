@@ -27,9 +27,9 @@ const TOOL_ACTIVITY_LOG = join(MEMORY_DIR, "OBSERVABILITY", "tool-activity.jsonl
 const CODEX_BIN = "codex";
 const USAGE = `Usage: bun CrossVendorAudit.ts --slug <slug> [--advisor-verdict "<text>"] [--root <dir>]...
 
-Only files under the run's work directory, the current directory, or a --root
-directory are sent to codex; any other path named in the ISA is skipped. The
-files sent are listed on stderr.
+Only files under the run's work directory or a --root directory are sent to
+codex; any other path named in the ISA is skipped. Pass --root <repo> to
+include the repository the run changed. The files sent are listed on stderr.
 
 Audits memory/WORK/<slug>/ISA.md with a read-only codex exec run and appends the
 result to memory/VERIFICATION/cato-findings.jsonl under $SOMA_HOME (default ~/.soma).
@@ -107,7 +107,7 @@ function isInside(root: string, p: string): boolean {
 
 async function readArtifacts(slug: string, isa: string, roots: string[]): Promise<string> {
   const allowed = await Promise.all(
-    [join(WORK_DIR, slug), process.cwd(), ...roots].filter(existsSync).map((r) => realpath(r)),
+    [join(WORK_DIR, slug), ...roots].filter(existsSync).map((r) => realpath(r)),
   );
   // Extract file paths referenced in ISA ## Decisions section.
   const decisionsMatch = isa.match(/## Decisions\n([\s\S]*?)(?=\n## |\n---|\n*$)/);
