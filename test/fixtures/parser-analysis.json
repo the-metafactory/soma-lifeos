@@ -1,0 +1,88 @@
+{
+  "summary": {
+    "short": "Small teams ship safer software because ownership beats coverage.",
+    "medium": "Maria Keller argues that small teams ship safer software since fewer handoffs leave fewer places for defects to hide, citing Northwind Systems' 2025 release rebuild.",
+    "long": "Maria Keller of Northwind Systems argues that small teams ship safer software.\n\nNorthwind rebuilt its release process around that idea and halved incident reviews, with build signing through Sigstore.\n\nCritics such as Tom Brandt of Contoso Labs say small teams cannot cover every discipline; Keller answers that ownership matters more than coverage."
+  },
+  "excerpts": [
+    "fewer handoffs mean fewer places for a defect to hide"
+  ],
+  "people": [
+    {
+      "name": "Maria Keller",
+      "role": "author",
+      "title": "Platform engineering lead",
+      "company": "Northwind Systems",
+      "context": "Author and subject of the argument.",
+      "importance": "primary"
+    },
+    {
+      "name": "Priya Raman",
+      "role": "quoted",
+      "title": "Head of security",
+      "company": "Northwind Systems",
+      "context": "Reports the cut in incident reviews.",
+      "importance": "secondary"
+    },
+    {
+      "name": "Tom Brandt",
+      "role": "mentioned",
+      "company": "Contoso Labs",
+      "context": "Critic of the small-team argument.",
+      "importance": "minor"
+    }
+  ],
+  "companies": [
+    {
+      "name": "Northwind Systems",
+      "domain": "northwind.example",
+      "industry": "software",
+      "context": "Rebuilt its release process.",
+      "mentioned_as": "subject",
+      "sentiment": "positive"
+    },
+    {
+      "name": "Contoso Labs",
+      "domain": null,
+      "industry": "software",
+      "context": "Employer of a critic.",
+      "mentioned_as": "other",
+      "sentiment": "neutral"
+    }
+  ],
+  "topics": {
+    "primary_category": "software engineering",
+    "secondary_categories": [
+      "security"
+    ],
+    "tags": [
+      "teams",
+      "release",
+      "security",
+      "ownership"
+    ],
+    "keywords": [
+      "small teams",
+      "handoffs",
+      "incident reviews",
+      "build signing",
+      "ownership"
+    ],
+    "themes": [
+      "ownership over coverage"
+    ]
+  },
+  "analysis": {
+    "sentiment": "positive",
+    "importance_score": 6,
+    "novelty_score": 5,
+    "controversy_score": 3,
+    "relevance_to_audience": [
+      "technologists"
+    ],
+    "key_insights": [
+      "Fewer handoffs leave fewer places for defects to hide."
+    ],
+    "trending_potential": "low"
+  }
+}

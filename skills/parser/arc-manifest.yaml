@@ -1,0 +1,28 @@
+schema: arc/v1
+name: parser
+version: 0.1.0
+type: skill
+tier: custom
+description: Parse a URL, file or video into one schema-validated JSON document with stable entity GUIDs.
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+capabilities:
+  filesystem:
+    read:
+      - ./**
+      - /tmp/**
+      - $SOMA_HOME/memory/SKILLS/parser/**
+    write:
+      - ./**
+      - /tmp/**
+      - $SOMA_HOME/memory/SKILLS/parser/**
+  # Fixed service host; fetched pages and videos use URLs chosen by the principal.
+  network:
+    - host: generativelanguage.googleapis.com
+      reason: Fill the entity and summary fields with the model when --analyze is used.
+  bash:
+    allowed: true
+  secrets:
+    - GEMINI_API_KEY

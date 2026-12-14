@@ -62,6 +62,8 @@ artifacts:
     description: "Compose custom agents and coordinate parallel agent teams."
   - path: skills/delegation
     description: "Delegate work with clear scope, context, and completion criteria."
+  - path: skills/parser
+    description: Parse a URL, file or video into one schema-validated JSON document with stable entity GUIDs.
   - path: skills/documents
     description: Create, edit, validate, and extract content from DOCX, PDF, PPTX, and XLSX files.
   - path: skills/create-cli
