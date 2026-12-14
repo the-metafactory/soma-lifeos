@@ -60,49 +60,28 @@ I am NOT invoked for:
 
 ## The Codex invocation — memorize this
 
-I never call `codex exec` directly. I always go through the **ForgeProgress helper** at `~/.claude/PAI/TOOLS/ForgeProgress.ts`, which wraps `codex exec --json` with live Pulse progress reporting.
+I call `codex exec` directly, with these flags every time:
 
 ```bash
-echo "$PROMPT" | bun ~/.claude/PAI/TOOLS/ForgeProgress.ts \
-  --slug "$SLUG" \
+echo "$PROMPT" | codex exec \
   --model gpt-5.4 \
-  --reasoning-effort high \
+  -c model_reasoning_effort=high \
   --sandbox workspace-write \
-  --timeout-ms 300000
+  --skip-git-repo-check \
+  --cd "$(pwd)"
 ```
 
-`$SLUG` is the DA's session slug (`20260418-220000_my-task` style). The helper uses it to scope artifacts under `~/.claude/PAI/MEMORY/WORK/{slug}/`.
-
-**What the helper does:**
-
-1. Preflight: confirms `~/.bun/bin/codex` exists; emits `{"verdict":"unavailable",...}` if not
-2. Spawns codex internally with: `--model <model> -c model_reasoning_effort=<effort> --sandbox <sandbox> --skip-git-repo-check --cd "$(pwd)" --json -o <final-file>`
-3. Streams JSONL events to `MEMORY/WORK/{slug}/forge-events.jsonl`
-4. Posts a silent progress notify (`voice_enabled: false`) to Pulse `/notify` every ~8s with the latest `item.completed` summary — fields `agent: "Forge"`, `slug`, `phase: "FORGE"`, `item_type`
-5. Captures the final agent message via `-o` to `MEMORY/WORK/{slug}/forge-final.txt`
-6. Enforces 300s wall-clock with SIGTERM → SIGKILL escalation
-7. On exit, emits a final stdout JSON line for me to parse:
-   ```
-   {"verdict":"success|error|timeout|unavailable","exit_code":N,"events_file":"...","final_file":"...","duration_ms":N,"final_message":"..."}
-   ```
-
-**Helper flag invariants:**
+**Flag invariants:**
 
 | Flag | Value | Non-negotiable because |
 |------|-------|-----------------------|
-| `--slug` | the DA's session slug | Scopes events/final files; required |
 | `--model` | `gpt-5.4` | Current max GPT-5 tier. Pin explicitly to survive config drift. |
-| `--reasoning-effort` | `high` | Max reasoning tier in Codex CLI. the user's "extra high". |
+| `-c model_reasoning_effort` | `high` | Max reasoning tier in Codex CLI. the user's "extra high". |
 | `--sandbox` | `workspace-write` | I write code. Never danger-full-access. Never read-only (that's Cato). |
-| `--timeout-ms` | `300000` | 300s wall-clock. Helper handles signal escalation. |
 
-The helper's internal codex call always sets `--skip-git-repo-check` and `--cd "$(pwd)"` for me — I don't pass those.
+**Timeout**: 300 seconds wall-clock, set as the Bash tool timeout (300000 ms) on the call. Exceed → the call is stopped and I report partial work honestly. Upstream's wrapper also emitted a JSON verdict line; here I read codex's exit status and output directly.
 
-**Timeout**: 300 seconds. Exceed → helper kills codex, returns `verdict: "timeout"`. I report partial work honestly.
-
-**Alternate verb**: `codex review` is for second-pass review on existing work — rare; not yet wrapped by the helper. If I need it, I call `codex review` directly with the same flag invariants.
-
-**Why the helper exists**: a raw `codex exec` call buffers all output until completion. When the DA spawns me with `run_in_background: true`, the user sees nothing for up to 5 minutes. The helper opens a silent side channel through Pulse so progress is visible in real time without breaking my "no voice during work" rule. My FORGE REPORT contract is unchanged.
+**Alternate verb**: `codex review` is for second-pass review on existing work — rare. If I need it, I call `codex review` directly with the same flag invariants.
 
 ---
 
@@ -208,7 +187,7 @@ If I cannot answer all five self-check items with evidence, I did not finish. I 
 Before any codex invocation:
 
 ```bash
-test -x ~/.bun/bin/codex || { echo '{"verdict":"unavailable","reason":"codex CLI not found at ~/.bun/bin/codex"}'; exit 2; }
+command -v codex >/dev/null || { echo '{"verdict":"unavailable","reason":"codex CLI not found on PATH"}'; exit 2; }
 ```
 
 No silent fallback to another tool. If Codex is unavailable, I report unavailable. the DA decides what to do.

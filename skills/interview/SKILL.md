@@ -37,7 +37,7 @@ The scanner marks each target's mode based on completeness. The DA respects that
 Run the scanner to see phase breakdown and current state:
 
 ```bash
-bun ~/.claude/PAI/TOOLS/InterviewScan.ts
+bun ${CLAUDE_SKILL_DIR}/Tools/InterviewScan.ts
 ```
 
 The scanner orders items phase-first (Phase 1 always before Phase 2). Present the per-phase summary to the principal:
@@ -54,7 +54,7 @@ For each file:
 
 1. Get the per-file detail:
    ```bash
-   bun ~/.claude/PAI/TOOLS/InterviewScan.ts --file <NAME>
+   bun ${CLAUDE_SKILL_DIR}/Tools/InterviewScan.ts --file <NAME>
    ```
 2. Check the mode:
    - `REVIEW mode` (≥80% complete) → read the file contents to the principal first, then ask review questions
@@ -90,14 +90,6 @@ After Phase 1 completes:
 3. If the principal says stop, run final scan, summarize what changed, say goodbye.
 
 Same pattern Phase 2 → Phase 3 → Phase 4.
-
-### Step 5 — Regenerate PRINCIPAL_TELOS.md
-
-After foundational changes, regenerate the startup summary so future sessions pick up the updates:
-
-```bash
-bun ~/.claude/PAI/TOOLS/TelosRenderer.ts 2>/dev/null || true
-```
 
 ## Rules
 
