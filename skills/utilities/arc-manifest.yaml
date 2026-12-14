@@ -3,7 +3,7 @@ name: utilities
 version: 0.1.0
 type: skill
 tier: custom
-description: "Route parsing, Fabric patterns, and developer tools."
+description: "Route parsing and developer tools."
 license: MIT
 author:
   name: The MetaFactory
