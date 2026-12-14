@@ -219,7 +219,7 @@ dnsrecon -d example.com -t std
 dnsrecon -d example.com -t axfr
 
 # Brute force with wordlist
-dnsrecon -d example.com -t brt -D /usr/share/seclists/Discovery/DNS/subdomains-top1million-20000.txt
+dnsrecon -d example.com -t brt -D <SecLists>/Discovery/DNS/subdomains-top1million-20000.txt
 
 # Comprehensive scan (all record types)
 dnsrecon -d example.com -t std,brt,srv,axfr -o dnsrecon-output.xml
@@ -481,7 +481,7 @@ theHarvester -d example.com -b all -l 500
 
 **Step 2: Recon-ng Framework (Advanced)**
 
-```bash
+```text
 # Launch recon-ng
 recon-ng
 

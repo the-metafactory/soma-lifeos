@@ -3,13 +3,6 @@ name: Recon
 description: Security reconnaissance. USE WHEN recon, reconnaissance, bug bounty, attack surface. SkillSearch('recon') for docs.
 ---
 
-## Customization
-
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/Recon/`
-
-If this directory exists, load and apply any PREFERENCES.md, configurations, or resources found there. These override default behavior. If the directory does not exist, proceed with skill defaults.
-
 # recon
 
 ## Ideal result
@@ -312,21 +305,13 @@ Located in `tools/` directory:
 ```
 
 Reports saved to:
-- **Work scratch/** (`~/.claude/MEMORY/WORK/{current_work}/scratch/`) - For iterative artifacts during investigation
-- **MEMORY/RESEARCH/** (`~/.claude/MEMORY/RESEARCH/YYYY-MM/`) - For pentest engagements and formal assessments
+- **Work scratch/** (`<work-dir>/scratch/`) - For iterative artifacts during investigation
 
 ## MCP Profile Requirements
 
 **For passive recon:** No special MCP profile needed
 
 **For active recon:** Requires security MCP profile
-```bash
-# Switch to security profile
-~/.claude/MCPs/swap-mcp security
-
-# Restart Claude Code to apply
-# Then run active reconnaissance
-```
 
 Security profile includes:
 - httpx (HTTP probing)
@@ -370,7 +355,7 @@ Assistant: Activating recon skill with passive-recon workflow.
      [Performs WHOIS, DNS, cert transparency, IPInfo]
      [Generates report in scratchpad]
 
-     Report: ~/.claude/MEMORY/WORK/{current_work}/scratch/recon-example-com/
+     Report: <work-dir>/scratch/recon-example-com/
 ```
 
 ### Example 2: IP Investigation with Active Scan
@@ -445,8 +430,8 @@ Assistant: Activating OSINT skill...
 ## Related Documentation
 
 **Security Skills:**
-- `~/.claude/skills/OSINT/` - Entity and people reconnaissance
-- `~/.claude/skills/Webassessment/` - Web application testing
+- `~/.soma/skills/osint/` - Entity and people reconnaissance
+- `~/.soma/skills/security/WebAssessment/` - Web application testing
 
 **Tool Documentation:**
 - IPInfo API: https://ipinfo.io/developers

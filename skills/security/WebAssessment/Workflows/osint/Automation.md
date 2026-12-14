@@ -160,7 +160,7 @@ python3 sf.py -s example.com -m all -o json
 ```
 
 **CLI Module Selection:**
-```bash
+```text
 # Subdomain discovery modules
 sfp_subdomain_enum       # Subdomain enumeration
 sfp_dnsresolve          # DNS resolution
@@ -298,7 +298,7 @@ cat spiderfoot-output.json | jq -r '.[].type' | sort | uniq -c | sort -rn
 
 **Step 1: Maltego Setup**
 
-```bash
+```text
 # Download Maltego Community Edition (free)
 # https://www.maltego.com/downloads/
 
@@ -371,7 +371,7 @@ IP Address → Port (discovers open ports) [requires API]
 
 **Step 4: Transform Execution**
 
-```bash
+```text
 # Manual transform execution:
 1. Select entity (single or multiple)
 2. Right-click → Run Transform
@@ -447,7 +447,7 @@ Select entities → Right-click → Export → CSV/XML
 ```
 
 **Collaboration:**
-```bash
+```text
 # Export graph
 File → Export Graph → MTGX (Maltego format)
 File → Export Graph → PDF/PNG (visual export)
@@ -636,7 +636,7 @@ echo "[+] Creating output directory: $OUTDIR"
 mkdir -p $OUTDIR/{spiderfoot,subdomains,emails,shodan,reports}
 
 echo "[+] Phase 1: SpiderFoot Comprehensive Scan"
-cd ~/spiderfoot
+cd <spiderfoot-dir>
 python3 sf.py -s $DOMAIN -o json > ../$OUTDIR/spiderfoot/scan-results.json 2>&1 &
 SPIDER_PID=$!
 
@@ -872,7 +872,7 @@ if __name__ == "__main__":
 
 ```bash
 # Create monitoring script
-cat > ~/osint-monitor.sh <<'EOF'
+cat > ./osint-monitor.sh <<'EOF'
 #!/bin/bash
 DOMAIN="example.com"
 BASELINE_DIR="$HOME/osint-baseline"
@@ -903,7 +903,7 @@ else
 fi
 EOF
 
-chmod +x ~/osint-monitor.sh
+chmod +x ./osint-monitor.sh
 
 # Schedule with cron (daily at 2am)
 echo "0 2 * * * $HOME/osint-monitor.sh" | crontab -
@@ -929,7 +929,7 @@ shodan stream --alert ALERT_ID
 pip3 install certstream
 
 # Create monitoring script
-cat > ~/cert-monitor.py <<'EOF'
+cat > ./cert-monitor.py <<'EOF'
 #!/usr/bin/env python3
 import certstream
 
@@ -944,7 +944,7 @@ def callback(message, context):
 certstream.listen_for_events(callback)
 EOF
 
-python3 ~/cert-monitor.py
+python3 ./cert-monitor.py
 ```
 
 ## Output Analysis and Correlation

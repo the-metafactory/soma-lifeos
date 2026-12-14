@@ -308,7 +308,7 @@ python3 main.py
 
 **Step 3: Instagram OSINT Analysis**
 
-```bash
+```text
 # Analyze for security-relevant information
 - Technology mentions (company systems, tools)
 - Location patterns (home, office, frequented places)
@@ -568,7 +568,7 @@ find . -name "*.env" -o -name "*.config" -o -name "*.yml"
 
 **Step 2: Relationship Mapping**
 
-```bash
+```text
 # Use Maltego for visual mapping (manual process)
 # Or create manual diagram
 
@@ -902,7 +902,7 @@ sherlock username --csv
 ```
 
 ### Osintgram
-```bash
+```text
 # Most useful commands
 info, profile, userinfo     # Profile information
 followers, followings       # Relationship network

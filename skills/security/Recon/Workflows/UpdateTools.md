@@ -52,8 +52,7 @@ Project Discovery tools managed by pdtm:
 ## API Key Configuration
 
 Keys are stored in:
-- `~/.config/PAI/.env` - PAI environment variables
-- `~/.config/subfinder/provider-config.yaml` - Subfinder sources
+- `<config-dir>/subfinder/provider-config.yaml` - Subfinder sources
 
 To authenticate with PDCP (ProjectDiscovery Cloud Platform):
 ```bash

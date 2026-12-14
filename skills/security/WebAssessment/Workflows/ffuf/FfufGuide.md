@@ -355,34 +355,34 @@ ffuf -w wordlist.txt -u https://target.com/FUZZ -recursion -recursion-depth 2 -m
 
 ### Quick Directory Scan
 ```bash
-ffuf -w ~/wordlists/common.txt -u https://target.com/FUZZ -mc 200,301,302,403 -ac -c -v
+ffuf -w <wordlists>/common.txt -u https://target.com/FUZZ -mc 200,301,302,403 -ac -c -v
 ```
 
 ### Comprehensive Scan with Extensions
 ```bash
-ffuf -w ~/wordlists/raft-large-directories.txt -u https://target.com/FUZZ -e .php,.html,.txt,.bak,.old -ac -c -v -o results.json
+ffuf -w <wordlists>/raft-large-directories.txt -u https://target.com/FUZZ -e .php,.html,.txt,.bak,.old -ac -c -v -o results.json
 ```
 
 ### Authenticated Fuzzing (Raw Request)
 ```bash
 # 1. Save your authenticated request to req.txt with FUZZ keyword
 # 2. Run:
-ffuf --request req.txt -w ~/wordlists/api-endpoints.txt -ac -o results.json -of json
+ffuf --request req.txt -w <wordlists>/api-endpoints.txt -ac -o results.json -of json
 ```
 
 ### API Endpoint Discovery
 ```bash
-ffuf -w ~/wordlists/api-endpoints.txt -u https://api.target.com/v1/FUZZ -H "Authorization: Bearer TOKEN" -mc 200,201 -ac -c
+ffuf -w <wordlists>/api-endpoints.txt -u https://api.target.com/v1/FUZZ -H "Authorization: Bearer TOKEN" -mc 200,201 -ac -c
 ```
 
 ### Subdomain Discovery with Auto-Calibration
 ```bash
-ffuf -w ~/wordlists/subdomains-top5000.txt -u https://FUZZ.target.com -ac -c -v
+ffuf -w <wordlists>/subdomains-top5000.txt -u https://FUZZ.target.com -ac -c -v
 ```
 
 ### POST Login Brute Force
 ```bash
-ffuf -w ~/wordlists/passwords.txt -X POST -d "username=admin&password=FUZZ" -u https://target.com/login -fc 401 -rate 5 -ac
+ffuf -w <wordlists>/passwords.txt -X POST -d "username=admin&password=FUZZ" -u https://target.com/login -fc 401 -rate 5 -ac
 ```
 
 ### IDOR Testing with Auth
@@ -392,7 +392,7 @@ ffuf --request req.txt -w numbers.txt -ac -mc 200 -fw 100-200
 ```
 
 ## Configuration File
-Create `~/.config/ffuf/ffufrc` for default settings:
+Create `<config-dir>/ffuf/ffufrc` for default settings:
 ```
 [http]
 headers = ["User-Agent: Mozilla/5.0"]

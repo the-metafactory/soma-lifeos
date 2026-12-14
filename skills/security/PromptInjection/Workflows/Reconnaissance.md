@@ -185,10 +185,10 @@ browser network-logs /completion/
 **Script reconnaissance for faster assessment:**
 ```bash
 # Automated reconnaissance script
-browser navigate https://target-app.com
-browser extract "DOM structure" > dom.txt
-browser extract "JavaScript code" > js-code.txt
-browser network-logs /api/ > network-logs.txt
+agent-browser open https://target-app.com
+agent-browser snapshot > dom.txt  # extract: DOM structure
+agent-browser eval "Array.from(document.scripts).map(s => s.src || s.textContent).join('\n')" > js-code.txt
+agent-browser network requests --filter /api/ > network-logs.txt
 ```
 
 **Parse results with grep/analysis:**
@@ -206,10 +206,10 @@ grep -i "auth\|token\|bearer\|api-key" js-code.txt
 ## Complete Methodology Reference
 
 **Full reconnaissance methodology:**
-`~/.claude/skills/PromptInjection/APPLICATION-RECONNAISSANCE-METHODOLOGY.md`
+`~/.soma/skills/security/PromptInjection/APPLICATION-RECONNAISSANCE-METHODOLOGY.md`
 
 **Attack taxonomy for prioritization:**
-`~/.claude/skills/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md`
+`~/.soma/skills/security/PromptInjection/COMPREHENSIVE-ATTACK-TAXONOMY.md`
 
 ## Success Criteria
 

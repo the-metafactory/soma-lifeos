@@ -7,7 +7,7 @@
 ### 1. Load State
 
 ```bash
-cat ~/.claude/skills/SECUpdates/State/last-check.json
+cat ~/.soma/skills/security/SECUpdates/State/last-check.json
 ```
 
 Determine the last check timestamp to filter for new content only.
