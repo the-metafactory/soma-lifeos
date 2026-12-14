@@ -113,7 +113,7 @@ bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-latest-tweet.ts
 ✅ Use appropriate script for the task
 ✅ Let script filter data before returning
 ✅ Trust token savings calculations
-✅ Run from `~/.soma/skills/apify/` directory or use full path
+✅ Run from `~/.soma/skills/apify/skills/` directory or use full path
 ✅ Check execution time (~10 seconds expected)
 
 ### DON'T:

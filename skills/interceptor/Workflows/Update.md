@@ -16,21 +16,23 @@ Rebuild interceptor from latest source and verify the full pipeline.
 
 ### 1. Pull Latest
 
+Set `INTERCEPTOR_SRC` to your interceptor checkout for the commands below.
+
 ```bash
-cd <interceptor-checkout> && git fetch origin && git status -uno
+cd $INTERCEPTOR_SRC && git fetch origin && git status -uno
 ```
 
 If upstream force-pushed (common with this repo), `git pull` will refuse. Check
 for local modifications first (`git status`), preserve any patches by hand, then:
 
 ```bash
-cd <interceptor-checkout> && git reset --hard origin/main
+cd $INTERCEPTOR_SRC && git reset --hard origin/main
 ```
 
 ### 2. Install New Dependencies
 
 ```bash
-cd <interceptor-checkout> && bun install
+cd $INTERCEPTOR_SRC && bun install
 ```
 
 Always run before build — upstream may add deps (e.g. `ocrad.js` for canvas OCR
@@ -39,7 +41,7 @@ arrived in v0.8.0). Build will fail with "Could not resolve" otherwise.
 ### 3. Build
 
 ```bash
-cd <interceptor-checkout> && bash scripts/build.sh
+cd $INTERCEPTOR_SRC && bash scripts/build.sh
 ```
 
 Produces:
@@ -51,14 +53,14 @@ Produces:
 ### 4. Install Binaries
 
 ```bash
-cp <interceptor-checkout>/dist/interceptor /opt/homebrew/bin/
-cp <interceptor-checkout>/daemon/interceptor-daemon /opt/homebrew/bin/
+cp $INTERCEPTOR_SRC/dist/interceptor /opt/homebrew/bin/
+cp $INTERCEPTOR_SRC/daemon/interceptor-daemon /opt/homebrew/bin/
 ```
 
 ### 5. Re-register Native Messaging
 
 ```bash
-cd <interceptor-checkout> && bash scripts/install.sh --chrome --skip-extension
+cd $INTERCEPTOR_SRC && bash scripts/install.sh --chrome --skip-extension
 ```
 
 `--skip-extension` is the right path for Chrome — branded Chrome ignores
@@ -87,21 +89,21 @@ extension covers ~95% of typical work without it.
 
 The upstream script breaks on Apple Silicon: `/usr/local/bin` requires sudo,
 but invoking the whole script with sudo makes `launchctl bootstrap "gui/$(id -u)"`
-target uid 0 instead of the user. Three commands handle it correctly (`<bridge-bin>` is the bridge binary's root-owned install path, for example in `/usr/local/bin`):
+target uid 0 instead of the user. Three commands handle it correctly (set `BRIDGE_BIN` to the bridge binary's root-owned install path first, for example one in `/usr/local/bin`):
 
 ```bash
 # 1. Binary into /usr/local/bin (needs sudo — root:wheel 755)
-sudo cp <interceptor-checkout>/dist/interceptor-bridge <bridge-bin>
-sudo chmod +x <bridge-bin>
+sudo cp $INTERCEPTOR_SRC/dist/interceptor-bridge "$BRIDGE_BIN"
+sudo chmod +x "$BRIDGE_BIN"
 
 # 2. Write LaunchAgent plist into $HOME (no sudo)
-cat > "$HOME/Library/LaunchAgents/com.interceptor.bridge.plist" <<'PLIST'
+cat > "$HOME/Library/LaunchAgents/com.interceptor.bridge.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>Label</key><string>com.interceptor.bridge</string>
-    <key>ProgramArguments</key><array><string><bridge-bin></string></array>
+    <key>ProgramArguments</key><array><string>$BRIDGE_BIN</string></array>
     <key>RunAtLoad</key><true/>
     <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
     <key>StandardOutPath</key><string>/tmp/interceptor-bridge.stdout.log</string>
@@ -156,7 +158,7 @@ Honest disclosure, not reassurance:
   hook in the plist. the principal's Mac is single-user; not addressed here.
 - **Binary provenance:** built locally from the slop-browser source we just
   pulled. Not a downloaded prebuilt — provenance is the Swift source under
-  `<interceptor-checkout>/interceptor-bridge/Sources/`.
+  `$INTERCEPTOR_SRC/interceptor-bridge/Sources/`.
 
 #### 6d. Troubleshoot
 
@@ -164,7 +166,7 @@ Honest disclosure, not reassurance:
 |---------|-------|-----|
 | `launchctl bootstrap` says "service already loaded" | Prior install lingering | `launchctl bootout "gui/$(id -u)/com.interceptor.bridge"` then re-bootstrap |
 | `interceptor status` shows bridge not running | First-action TCC prompt blocked | Trigger any `act --os` once, accept macOS prompts in System Settings → Privacy & Security |
-| Socket exists but writes fail | macOS quarantine on the binary | `xattr -d com.apple.quarantine <bridge-bin>` |
+| Socket exists but writes fail | macOS quarantine on the binary | `xattr -d com.apple.quarantine "$BRIDGE_BIN"` |
 | Bridge restart-loops every ~5s | Crash on launch | `tail /tmp/interceptor-bridge.stderr.log`; usually missing entitlement or unsigned-binary block |
 
 #### 6e. Uninstall
@@ -172,7 +174,7 @@ Honest disclosure, not reassurance:
 ```bash
 launchctl bootout "gui/$(id -u)/com.interceptor.bridge"
 rm "$HOME/Library/LaunchAgents/com.interceptor.bridge.plist"
-sudo rm <bridge-bin>
+sudo rm "$BRIDGE_BIN"
 rm -f /tmp/interceptor-bridge.sock /tmp/interceptor-bridge.pid
 rm -f /tmp/interceptor-bridge.stdout.log /tmp/interceptor-bridge.stderr.log
 ```
@@ -188,7 +190,7 @@ If `extension/dist/manifest.json` changed (especially `version` or `key`):
 1. Open `chrome://extensions`, enable Developer Mode
 2. **Delete** the existing interceptor card (don't just hit reload — if the
    manifest `key` changed, the extension ID changed and the old card is dead)
-3. **Load unpacked** → `<interceptor-checkout>/extension/dist`
+3. **Load unpacked** → `$INTERCEPTOR_SRC/extension/dist`
 4. Quit Chrome fully (⌘Q, not just close window) and relaunch — service worker
    needs a clean restart, especially with `userScripts` permission added
 5. Accept any new permission prompts (e.g. `userScripts`)

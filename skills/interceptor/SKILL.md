@@ -14,7 +14,7 @@ The requested authorized live-browser check produces visual evidence of the resu
 
 **Tool:** `interceptor` CLI — Chrome extension that controls the real browser from the inside.
 **Repo:** https://github.com/Hacker-Valley-Media/slop-browser
-**Install:** `<interceptor-checkout>` (built from source — see `Workflows/Update.md`)
+**Install:** the checkout at `$INTERCEPTOR_SRC` (built from source — see `Workflows/Update.md`)
 
 ### Why interceptor?
 
@@ -25,7 +25,7 @@ agent-browser (the browser skill) uses CDP — sites can detect it. interceptor 
 - Chrome or Brave running with the interceptor extension loaded
 - `interceptor` CLI in PATH
 - `interceptor-daemon` in PATH
-- Native messaging manifest registered (`bash ~/Projects/interceptor/scripts/install.sh --chrome --skip-extension`)
+- Native messaging manifest registered (`bash $INTERCEPTOR_SRC/scripts/install.sh --chrome --skip-extension`)
 - (Optional, macOS) `interceptor-bridge` helper app — see "Bridge" section below
 
 ### Bridge — macOS Native Helper App
@@ -61,7 +61,7 @@ The skill's procedure is the canonical one.
 - Single-user Mac threat model: acceptable, since anything running as you can
   already do this with effort. Multi-user Macs need socket hardening (see
   Update.md section 6c).
-- Binary built locally from `<interceptor-checkout>/interceptor-bridge/Sources/`,
+- Binary built locally from `$INTERCEPTOR_SRC/interceptor-bridge/Sources/`,
   not a downloaded prebuilt. Provenance is Swift source we just compiled.
 
 ---
