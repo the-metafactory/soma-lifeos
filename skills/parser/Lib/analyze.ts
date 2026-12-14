@@ -20,11 +20,13 @@ const MAX_TEXT = 120_000;
 
 export function renderPrompt(values: { text: string; url: string; type: string; title: string }, template = readFileSync(PROMPT_PATH, "utf8")): string {
   const text = values.text.length > MAX_TEXT ? values.text.slice(0, MAX_TEXT) : values.text;
-  return template
-    .replace("{content_text}", () => text)
-    .replace("{url}", () => values.url)
-    .replace("{type}", () => values.type)
-    .replace("{title}", () => values.title);
+  const block = template.split("## Template")[1]?.match(/```\n([\s\S]*?)\n```/)?.[1];
+  if (!block) throw new Error("Prompts/fill.md has no fenced block under '## Template'");
+  return block
+    .replaceAll("{content_text}", () => text)
+    .replaceAll("{url}", () => values.url)
+    .replaceAll("{type}", () => values.type)
+    .replaceAll("{title}", () => values.title);
 }
 
 export async function analyzeWithModel(
