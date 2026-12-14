@@ -36,8 +36,10 @@ artifacts:
     description: "Route reconnaissance, web assessments, prompt injection testing, and security intelligence."
   - path: skills/cloudflare
     description: Deploy, verify or troubleshoot Cloudflare Workers and Pages sites.
+  - path: skills/audio-editor
+    description: "Clean spoken-word recordings: transcribe, cut fillers and dead air, optional cloud polish."
   - path: skills/utilities
-    description: "Route parsing, audio editing, Fabric patterns, and developer tools."
+    description: "Route parsing, Fabric patterns, and developer tools."
   - path: skills/security-updates
     description: Collect ranked security news, research and breach reports with persistent deduplication.
   - path: skills/speaking
