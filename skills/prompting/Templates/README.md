@@ -301,9 +301,3 @@ This system is based on research from:
 - **OpenAI**: Structured Outputs, meta-prompting
 - **LangChain**: LCEL composition, prompt templates
 - **Academic**: The Prompt Report (58 techniques), DSPy
-
-## Related Documentation
-
-- `~/.soma/UNMAPPED/PAI/Prompting.md` (Templating section)
-- `~/.soma/UNMAPPED/History/research/2025-12/2025-12-09-templating-system-research.md`
-- `~/.soma/UNMAPPED/History/learnings/2025-12/2025-12-09-021700_LEARNING_complete-templating-system-and-evals-integration.md`

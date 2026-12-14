@@ -14,7 +14,7 @@ This guide explains how to display captions in Remotion, assuming you already ha
 First, the @remotion/captions package needs to be installed.
 If it is not installed, use the following command:
 
-```bash
+```text
 npx remotion add @remotion/captions # If project uses npm
 bunx remotion add @remotion/captions # If project uses bun
 yarn remotion add @remotion/captions # If project uses yarn

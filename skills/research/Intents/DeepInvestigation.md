@@ -190,10 +190,6 @@ Both gates passing → SUMMARY.md (executive synthesis of all findings) and comp
 **Domain Template:** {template name}
 **Status:** IN PROGRESS
 
-## Navigation
-- [Landscape](LANDSCAPE.md)
-- [Entity Catalog](ENTITIES.md)
-
 ## Profiles
 [Updated as profiles are created]
 

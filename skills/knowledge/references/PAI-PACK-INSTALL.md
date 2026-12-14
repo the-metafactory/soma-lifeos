@@ -68,4 +68,4 @@ echo "Installed to $SKILL_DIR"
 
 ## Phase 5: Verify
 
-Run the file and functional checks in [VERIFY.md](VERIFY.md). Confirm to the user when all checks pass.
+Run the file and functional checks in [PAI-PACK-VERIFY.md](PAI-PACK-VERIFY.md). Confirm to the user when all checks pass.

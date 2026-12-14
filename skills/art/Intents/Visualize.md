@@ -82,7 +82,7 @@ bun "${ART_SKILL_DIR}/Tools/RemoveBg.ts" "$ART_DIR"/visualization.png "$ART_DIR"
 
 Look at the image with the Read tool before judging it. Verify the idea, style, text and dimensions, then open it for review:
 ```bash
-open ~/Downloads/visualization.png
+open ~/Downloads/<name>.png
 ```
 
 Text must be checked character by character against the source.

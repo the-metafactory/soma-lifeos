@@ -169,7 +169,6 @@ SUMMARY, ANALYSIS, ACTIONS, RESULTS, STATUS, CAPTURE, NEXT, STORY EXPLANATION, C
 
 | Aspect | Built-in (`agents/*.md`) | Custom (`custom-agents/*.md`) |
 |--------|-------------------------|-------------------------------|
-| Location | `~/.claude/agents/` | `~/.claude/custom-agents/` |
 | `custom_agent` field | Omitted | `true` |
 | `created` field | Omitted | ISO date |
 | `traits` field | Omitted | ComposeAgent trait keys |

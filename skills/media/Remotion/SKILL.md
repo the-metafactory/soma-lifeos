@@ -13,11 +13,6 @@ The requested React-based composition is runnable and produces a checked preview
 
 Create professional videos programmatically with React.
 
-## Customization
-
-**Before executing, check for user customizations at:**
-`~/.claude/skills/PAI/USER/SKILLCUSTOMIZATIONS/Remotion/`
-
 ## Workflow Routing
 
 | Trigger | Workflow |

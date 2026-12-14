@@ -13,7 +13,7 @@ The requested subjects are isolated with clean alpha edges in a real PNG, while 
 
 ## Tools
 
-`Tools/RemoveBg.ts` wraps the local `rembg` executable with an explicit PNG output and the multi-subject `birefnet-general` model. Set `REMBG_BIN` to an installed executable, or use the default `~/.local/bin/rembg`. This skill ships no Python code and does not install a runtime.
+`Tools/RemoveBg.ts` wraps the local `rembg` executable with an explicit PNG output and the multi-subject `birefnet-general` model. Set `REMBG_BIN` to an installed executable. This skill ships no Python code and does not install a runtime.
 
 ```bash
 bun "$ART_SKILL_DIR/Tools/RemoveBg.ts" source.jpg "$HOME/Downloads/subject-cut.png"

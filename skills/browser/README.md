@@ -21,7 +21,7 @@ agent-browser --session demo snapshot
 agent-browser --session demo click @e6
 
 # Authenticated session (log in once headed, then headless forever)
-agent-browser --profile ~/.agent-browser/profiles/mysite open https://mysite.com
+agent-browser --profile ~/.agent-browser/profiles/<site> open https://mysite.com
 agent-browser snapshot
 ```
 
@@ -38,5 +38,5 @@ agent-browser snapshot
 
 ## Related
 
-- [BrowserAgent](~/.soma/UNMAPPED/agents/BrowserAgent.md) — AI-driven agent-browser automation
-- [UIReviewer](~/.soma/UNMAPPED/agents/UIReviewer.md) — Structured story validation
+- BrowserAgent — AI-driven agent-browser automation
+- UIReviewer — Structured story validation

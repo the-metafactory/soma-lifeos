@@ -12,6 +12,10 @@ upstream:
   repo: danielmiessler/PAI
   path: LifeOS/install/skills/Art
   commit: fb9aef4640a73feae4c2e6483b26f58491ce2665
+depends_on:
+  tools:
+    - name: magick
+    - name: rsvg-convert
 capabilities:
   filesystem:
     read:

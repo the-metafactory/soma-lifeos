@@ -15,7 +15,7 @@ Only the following Remotion-specific rules need to be followed:
 First, the `@remotion/three` package needs to be installed.  
 If it is not, use the following command:
 
-```bash
+```text
 npx remotion add @remotion/three # If project uses npm
 bunx remotion add @remotion/three # If project uses bun
 yarn remotion add @remotion/three # If project uses yarn

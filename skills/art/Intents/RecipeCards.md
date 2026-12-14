@@ -58,7 +58,7 @@ nano-banana-pro is the model for this intent (best text rendering for steps).
 
 Look at the image with the Read tool before judging it. Verify the idea, style, text and dimensions, then open it for review:
 ```bash
-open ~/Downloads/recipe-card.png
+open ~/Downloads/<name>.png
 ```
 
 ### Gotchas

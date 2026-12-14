@@ -38,31 +38,19 @@ Use the optional `research` skill to interpret the collected posts, or analyze t
 
 ```bash
 # Research what ThePrimeagen is discussing
-bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-user-tweets.ts ThePrimeagen 10
+bun ~/.soma/skills/apify/skills/get-user-tweets.ts ThePrimeagen 10
 
 # Analyze Paul Graham's recent thoughts
-bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-user-tweets.ts paulg 20
+bun ~/.soma/skills/apify/skills/get-user-tweets.ts paulg 20
 
 # Track Simon Willison's posts
-bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-user-tweets.ts simonw 15
+bun ~/.soma/skills/apify/skills/get-user-tweets.ts simonw 15
 ```
 
 **Token Efficiency:**
 - 10 tweets unfiltered: ~80,000 tokens
 - 10 tweets filtered: ~8,000 tokens
 - **Savings: 90%**
-
-### Writing Skill Integration
-
-**Use Case:** Generate blog content from Twitter discussions
-
-```bash
-# Get user's thread about AI topic
-bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-latest-thread.ts
-
-# Expand thread into blog post format
-# Token efficient: only thread content in context
-```
 
 ## Available Scripts Summary
 
@@ -125,7 +113,7 @@ bun ~/.soma/UNMAPPED/filesystem-mcps/apify/get-latest-tweet.ts
 ✅ Use appropriate script for the task
 ✅ Let script filter data before returning
 ✅ Trust token savings calculations
-✅ Run from `~/.soma/UNMAPPED/filesystem-mcps/apify/` directory or use full path
+✅ Run from `~/.soma/skills/apify/skills/` directory or use full path
 ✅ Check execution time (~10 seconds expected)
 
 ### DON'T:
