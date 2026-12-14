@@ -1,0 +1,35 @@
+schema: arc/v1
+name: fabric
+version: 0.1.0
+type: skill
+tier: custom
+description: Apply Fabric patterns from the Fabric CLI store to text, files or URLs.
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+depends_on:
+  tools:
+    - name: fabric
+capabilities:
+  filesystem:
+    read:
+      - ./**
+      - ~/.config/fabric/**
+    write:
+      - ~/.config/fabric/**
+  # Alternate stores, input files and fetch targets require their own grants.
+  network:
+    - host: github.com
+      reason: Refresh patterns from the upstream Fabric repository.
+    - host: raw.githubusercontent.com
+      reason: Read upstream Fabric resources.
+    - host: www.youtube.com
+      reason: Retrieve transcripts for selected YouTube videos.
+    - host: www.googleapis.com
+      reason: Retrieve video metadata if the configured YouTube integration needs it.
+    - host: r.jina.ai
+      reason: Fetch Markdown for selected public pages.
+  bash:
+    allowed: true
+  secrets: []
