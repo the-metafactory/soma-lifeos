@@ -267,7 +267,7 @@ function cmdApproveAll(): void {
   }
   const remaining = queue.filter((p) => failed.has(p.id) || (p.status === "pending" && p.proposed_target === "UNCLEAR"));
   saveQueue(remaining);
-  console.log(`✅ Committed ${committed}/${pending.length}  —  ${remaining.length} UNCLEAR left for manual routing`);
+  console.log(`✅ Committed ${committed}/${pending.length}  —  ${remaining.length - failed.size} UNCLEAR left for manual routing, ${failed.size} failed and kept in the queue`);
 }
 
 function cmdReset(): void {
