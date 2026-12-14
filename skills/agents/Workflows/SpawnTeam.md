@@ -42,10 +42,10 @@ Parse {PRINCIPAL.NAME}'s request:
 
 ### Step 2: Load Team Config
 
-Read the team's YAML config from `~/.claude/skills/Agents/Data/Teams/{team}.yaml`:
+Read the team's YAML config from `${CLAUDE_SKILL_DIR}/Data/Teams/{team}.yaml`:
 
 ```bash
-cat ~/.claude/skills/Agents/Data/Teams/engineering.yaml
+cat ${CLAUDE_SKILL_DIR}/Data/Teams/engineering.yaml
 ```
 
 Extract:
@@ -58,7 +58,7 @@ Extract:
 Check if the team has accumulated expertise:
 
 ```bash
-cat ~/.claude/PAI/MEMORY/TEAMS/{team}/expertise.md
+cat ${SOMA_HOME:-$HOME/.soma}/memory/TEAMS/{team}/expertise.md
 ```
 
 If it exists, include relevant past context in each member's prompt. This is what makes teams better over time.

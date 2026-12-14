@@ -17,7 +17,6 @@ capabilities:
     read:
       - ./**
       - ~/.soma/memory/KNOWLEDGE/**
-      - ~/.soma/UNMAPPED/PAI/TOOLS/**
     write:
       - ./**
       - ~/.soma/memory/KNOWLEDGE/**
