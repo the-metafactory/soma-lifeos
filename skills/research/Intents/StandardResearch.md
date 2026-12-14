@@ -15,7 +15,7 @@ The default research answer: four vendors' findings, each from a search tool run
 
 ### What the run produces
 
-- The answer contains findings from four independent vendor distributions (Claude, Gemini, Perplexity, Codex), each from one query aimed at that vendor's strength, with Grok findings as a fifth only when X is a plausible source. A vendor the host has no tool for is replaced by the host's own web search on that angle, and the answer names the swap.
+- The answer contains findings from four independent vendor distributions (the slots under Inputs), each from one query aimed at that vendor's strength, with a fifth slot only when X is a plausible source. A vendor the host has no tool for is replaced by the host's own web search on that angle, and the answer names the swap.
 - A sentiment question (the signals in `../SourceRoutingProtocol.md`) is answered from community sources first: verbatim quotes with thread or post URLs and engagement scores, beside the vendor findings rather than in place of them.
 - The synthesis cross-checks the vendors and tags every finding per `Verify.md` § Output format (here, two or more vendors reporting a fact is what makes it `[HIGH]`), shows each disagreement as `[CONFLICT]` with both sides, and checked any number one vendor cites against the other vendors' sources.
 - Every URL delivered passed the verifier in `../UrlVerificationProtocol.md`: the page body at the final URL contains the key phrase the claim rests on, or the page itself was read and supports the claim.

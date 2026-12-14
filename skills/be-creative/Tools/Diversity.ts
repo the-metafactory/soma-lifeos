@@ -21,7 +21,6 @@
  *            diversityIndex = 1 - mean pairwise similarity (0 = all identical, 1 = no shared terms).
  *            Both values are null for fewer than two examples.
  *
- * @author LifeOS System
  * @version 1.0.0
  */
 

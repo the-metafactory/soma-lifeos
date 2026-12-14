@@ -31,7 +31,7 @@ The reference directory is lowercase to share `references/port.md` on case-insen
 
 ## Earlier port content
 
-The old browser-driven design workflows, handoff-bundle references and wrappers are superseded by this snapshot's two intents; upstream retired that path. `Workflows/DeployDesign.md` remains a small approval route note because the pack checks its explicit-yes boundary. There is no execution-log section or filesystem grant for log records. No model routing note is added.
+The old browser-driven design workflows, handoff-bundle references and wrappers are superseded by this snapshot's two intents; upstream retired that path. `Workflows/DeployDesign.md` remains a small approval route note because the pack checks its explicit-yes boundary. There is no execution-log section or filesystem grant for log records. No model routing note is added. `CompleteGuide.md` § Prerequisites names no harness build or subscription; Path 2 needs Claude Design access and a substrate carrying the `/design` skill when available.
 
 ## Private evaluation evidence
 

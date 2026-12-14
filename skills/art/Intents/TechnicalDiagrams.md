@@ -24,7 +24,7 @@ Excalidraw-style technical diagrams with three-tier typography and the install p
 - Generic or ugly fonts.
 - Cartoony or overly casual shapes or styling.
 - Over-coloring (everything in the two accent colours).
-- Thin, pastel, bleached output, which Nano Banana Pro defaults to and the user rejected; the prompt never uses "light", "faint", "pastel", "thin", "sketchy" or "rough" to describe the wanted style, because they bias the model toward washed-out output (negations the BOLD directives require, such as "NOT pastel", stay).
+- Thin, pastel, bleached output, which the default model tends toward and the user rejected; the prompt never uses "light", "faint", "pastel", "thin", "sketchy" or "rough" to describe the wanted style, because they bias the model toward washed-out output (negations the BOLD directives require, such as "NOT pastel", stay).
 
 ## Inputs
 
@@ -114,7 +114,7 @@ Everyday objects, when the visual needs them, are technically drawn by an archit
 
 #### Bold, high-contrast, saturated
 
-Nano Banana Pro defaults to thin/pastel, which the user rejected; the prompt pushes hard for bold, saturated, crisp.
+The default model tends toward thin/pastel output, which the user rejected; the prompt pushes hard for bold, saturated, crisp.
 
 Every technical-diagram prompt repeats the following directives, more than once if needed, because without them the output comes back bleached and is rejected:
 
@@ -128,7 +128,7 @@ Every technical-diagram prompt repeats the following directives, more than once 
 - Hand-drawn imperfection is OK but strokes MUST be **BOLD and DELIBERATE**, never thin and uncertain
 - Explicitly **reject** the words "light", "faint", "pastel", "thin", "sketchy", "rough" from the prompt — they bias the model toward washed-out output
 
-When a diagram comes back bleached, thin, or pastel: regenerate immediately with stronger directives. For stubborn cases, switch to `--model flux` — Flux tends to produce crisper, more finished technical illustration than nano-banana-pro.
+When a diagram comes back bleached, thin, or pastel: regenerate immediately with stronger directives. For stubborn cases, switch model (see the model route notes below).
 
 ### Examples
 
@@ -144,3 +144,8 @@ User: "blog header diagram for a post on a five-stage maturity model: the stages
 → TechnicalDiagrams, static
 → A full-width 16:9 diagram on the palette ground with no title or subtitle, in Downloads for review
 ```
+
+## Route notes (model: nano-banana-pro, flux)
+
+- Nano Banana Pro defaults to thin, pastel output, so the BOLD directives under Gotchas matter most on it.
+- For a stubborn bleached diagram, switch to `--model flux`: Flux tends to produce crisper, more finished technical illustration than nano-banana-pro.
