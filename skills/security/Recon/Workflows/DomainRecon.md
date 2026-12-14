@@ -398,11 +398,11 @@ cat live_webapps.txt | httpx -tech-detect -cdn -server
 
 **Step 5.3: Screenshot Capture**
 
-```text
+```bash
 # Take screenshots of all web applications (useful for reporting)
 cat live_webapps.txt | while read url; do
   domain=$(echo $url | sed 's|https\?://||' | sed 's|/.*||')
-  aquatone-capture -url $url -out screenshots/$domain.png
+  echo "$url" | aquatone -out "screenshots/$domain"
 done
 ```
 

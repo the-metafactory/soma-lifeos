@@ -95,7 +95,7 @@ SCAN_FILE=<work-dir>/scratch/$(date +%Y-%m-%d)_nmap-scan.txt
 MASSCAN_FILE=<work-dir>/scratch/$(date +%Y-%m-%d)_masscan.json
 
 # Or combined multi-tool archive from history
-SCAN_DIR=~/.claude/History/security/scans/2025-11-target-recon/
+SCAN_DIR=./scans/2025-11-target-recon/
 ```
 
 **Load scan data:**
@@ -961,7 +961,7 @@ async function analyzeScans(scanDir: string) {
   console.log(`Analysis saved to: ${reportPath}`);
 }
 
-// Usage: bun run tools/batch-scan-analysis.ts ~/.claude/MEMORY/WORK/{current_work}/scratch/target-scans/
+// Usage: bun run tools/batch-scan-analysis.ts <work-dir>/scratch/target-scans/
 ```
 
 ## Example: Real-World Scan Analysis

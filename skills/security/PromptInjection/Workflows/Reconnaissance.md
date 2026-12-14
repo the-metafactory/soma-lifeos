@@ -187,7 +187,7 @@ browser network-logs /completion/
 # Automated reconnaissance script
 agent-browser open https://target-app.com
 agent-browser snapshot > dom.txt  # extract: DOM structure
-agent-browser snapshot > js-code.txt  # extract: JavaScript code
+agent-browser eval "Array.from(document.scripts).map(s => s.src || s.textContent).join('\n')" > js-code.txt
 agent-browser network requests --filter /api/ > network-logs.txt
 ```
 

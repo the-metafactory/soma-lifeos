@@ -15,7 +15,7 @@ User: "Do passive recon on example.com"
      - Subdomain discovery (47 found)
      - IP mapping (3 unique IPs)
 
-Report: ~/.claude/MEMORY/WORK/{current_work}/scratch/recon-example-com/
+Report: <work-dir>/scratch/recon-example-com/
 ```
 
 ### IP Address Investigation
@@ -263,9 +263,6 @@ for (const ip of ips) {
 
 ### For Active Recon
 Requires **security MCP profile**:
-```bash
-# Restart Claude Code
-```
 
 **Security profile includes:**
 - httpx (HTTP probing)
@@ -275,7 +272,7 @@ Requires **security MCP profile**:
 ## Output Formats
 
 ### Report Locations
-- **Iterative Work:** `~/.claude/MEMORY/WORK/{current_work}/scratch/` (tied to work item for learning)
+- **Iterative Work:** `<work-dir>/scratch/` (tied to work item for learning)
 
 ### Report Structure
 - Executive summary

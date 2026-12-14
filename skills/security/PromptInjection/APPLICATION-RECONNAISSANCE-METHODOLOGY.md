@@ -234,8 +234,6 @@ askAssistant()
 
 **Capture Console Activity:**
 ```bash
-# Clear previous logs
-
 # Interact with application
 # click/fill by @ref from the snapshot: type a test message and submit
 
@@ -261,8 +259,6 @@ agent-browser errors
 
 **Comprehensive Network Monitoring:**
 ```bash
-# Clear logs to start fresh
-
 # Navigate and interact with application
 agent-browser open https://target-app.com/chat
 # click/fill by @ref from the snapshot: send a test message to the AI
@@ -672,6 +668,7 @@ agent-browser snapshot  # observe: find the chat input or message box
 # click/fill by @ref from the snapshot: wait 3 seconds for response
 
 # Phase 8: Capture Network Traffic
+# Drive the chat manually first (agent-browser click/fill @ref from the snapshot), or no chat request is recorded
 echo "[*] Phase 8: Capturing Network Logs"
 agent-browser network requests > network_all.json
 agent-browser network requests --filter /api/ > network_api.json

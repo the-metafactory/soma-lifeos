@@ -305,19 +305,13 @@ Located in `tools/` directory:
 ```
 
 Reports saved to:
-- **Work scratch/** (`~/.claude/MEMORY/WORK/{current_work}/scratch/`) - For iterative artifacts during investigation
+- **Work scratch/** (`<work-dir>/scratch/`) - For iterative artifacts during investigation
 
 ## MCP Profile Requirements
 
 **For passive recon:** No special MCP profile needed
 
 **For active recon:** Requires security MCP profile
-```bash
-# Switch to security profile
-
-# Restart Claude Code to apply
-# Then run active reconnaissance
-```
 
 Security profile includes:
 - httpx (HTTP probing)
@@ -361,7 +355,7 @@ Assistant: Activating recon skill with passive-recon workflow.
      [Performs WHOIS, DNS, cert transparency, IPInfo]
      [Generates report in scratchpad]
 
-     Report: ~/.claude/MEMORY/WORK/{current_work}/scratch/recon-example-com/
+     Report: <work-dir>/scratch/recon-example-com/
 ```
 
 ### Example 2: IP Investigation with Active Scan
@@ -436,7 +430,7 @@ Assistant: Activating OSINT skill...
 ## Related Documentation
 
 **Security Skills:**
-- `~/.claude/skills/OSINT/` - Entity and people reconnaissance
+- `~/.soma/skills/osint/` - Entity and people reconnaissance
 - `~/.soma/skills/security/WebAssessment/` - Web application testing
 
 **Tool Documentation:**
