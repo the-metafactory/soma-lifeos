@@ -5,7 +5,7 @@ import { join, relative, resolve } from "node:path";
 const root = resolve(import.meta.dir, "..");
 const skills = join(root, "skills");
 
-const MAX_PARAGRAPHS = 2;
+const MAX_PARAGRAPHS = 1;
 const MAX_WORDS = 120;
 const BULLET_FORM = new Set(["skills/create-skill/SKILL.md", "skills/bright-data/SKILL.md"]);
 
@@ -21,8 +21,9 @@ function skillFiles(dir: string): string[] {
 
 export function idealResultProblems(text: string): string[] {
   const lines = text.split("\n");
-  const start = lines.findIndex((line) => line === "## Ideal result");
+  const start = lines.findIndex((line) => /^#{1,6}\s*ideal result\s*$/i.test(line));
   if (start < 0) return [];
+  if (lines[start] !== "## Ideal result") return [`heading must read exactly "## Ideal result", found "${lines[start]}"`];
   const body: string[] = [];
   let fence = false;
   for (const line of lines.slice(start + 1)) {
@@ -53,7 +54,8 @@ test("an Ideal result section holds only the confirmed outcome", () => {
 });
 
 test("the guard flags intro text left under Ideal result", () => {
-  const bad = "# X\n\n## Ideal result\n\nOutcome.\n\nIntro prose.\n\n- a list\n\n## Next\n";
-  expect(idealResultProblems(bad).length).toBeGreaterThan(0);
+  const bad = "# X\n\n## Ideal result\n\nOutcome.\n\nIntro prose.\n\n## Next\n";
+  expect(idealResultProblems(bad)).toEqual(["2 paragraphs (max 1)"]);
+  expect(idealResultProblems("# X\n\n## Ideal Result \n\nOutcome.\n").length).toBe(1);
   expect(idealResultProblems("# X\n\n## Ideal result\n\nOutcome.\n\n## Next\n\n- fine\n")).toEqual([]);
 });
