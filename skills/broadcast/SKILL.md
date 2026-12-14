@@ -9,6 +9,8 @@ description: "Preview or publish one piece of content to LinkedIn and Mastodon. 
 
 Both channels have offline previews of the exact text and visible availability. When the principal independently approves and sends each preview, the result reports that channel's outcome and checks uncertain delivery before any retry.
 
+## Procedure
+
 1. Prepare the principal's text. From this member's directory, run:
 
    ```sh

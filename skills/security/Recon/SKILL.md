@@ -16,6 +16,8 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 A scope review identifies the authorized assets, owner, permitted observation boundary and reporting audience. Any expansion or ambiguity in authority is referred for approval.
 
+## Overview
+
 **Infrastructure and Network Reconnaissance**
 
 

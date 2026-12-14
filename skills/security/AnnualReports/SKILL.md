@@ -17,6 +17,8 @@ If this directory exists, load and apply any PREFERENCES.md, configurations, or 
 
 A public-report request has a defined publication scope and clear boundaries on access, reuse and release. Restricted material or requests that extend beyond public reporting are escalated for approval.
 
+## Overview
+
 Aggregates and analyzes annual security reports from 570+ sources across the cybersecurity industry.
 
 **Source:** [awesome-annual-security-reports](https://github.com/jacobdjwilson/awesome-annual-security-reports)

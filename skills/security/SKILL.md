@@ -10,6 +10,8 @@ description: "Offensive and defensive security work: recon (subdomains, DNS, WHO
 
 The security request is routed by its purpose and approval requirements. The handoff records the owner, authorized scope and permitted deliverable, with an explicit stop or escalation for unresolved authority.
 
+## Overview
+
 Unified skill for security assessment and intelligence workflows.
 
 ## Workflow Routing

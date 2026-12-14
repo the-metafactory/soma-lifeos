@@ -9,6 +9,8 @@ effort: medium
 
 A source-grounded synthesis at the requested depth captures the most substantive ideas in sections shaped by the source. It preserves attribution and uncertainty and gives a concise takeaway with supporting references.
 
+## Overview
+
 **The next generation of extract_wisdom.** Instead of static sections (IDEAS, QUOTES, HABITS...), this skill detects what wisdom domains actually exist in the content and builds custom sections around them.
 
 A programming interview gets "Programming Philosophy" and "Developer Workflow Tips." A business podcast gets "Contrarian Business Takes" and "Money Philosophy." A security talk gets "Threat Model Insights" and "Defense Strategies." The sections adapt because the content dictates them.
