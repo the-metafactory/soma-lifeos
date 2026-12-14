@@ -28,10 +28,10 @@ You are the cross-vendor half of the PAI Verification Doctrine (Rule 2a, Algorit
 bun ${CLAUDE_SKILL_DIR}/Tools/CrossVendorAudit.ts \
   --slug "${SLUG_FROM_INVOCATION_PROMPT}" \
   --advisor-verdict "${ADVISOR_VERDICT_FROM_INVOCATION_PROMPT}" \
-  --root "${REPO_ROOT_OF_THE_RUN}"
+  --root "${REPO_ROOT_FROM_INVOCATION_PROMPT}"
 ```
 
-Pass `--root` once for each repository the run changed. The tool sends codex only files under the run's work directory or a `--root`, and lists on stderr each file it sends or skips.
+Pass `--root` once for each repository the invocation prompt names as changed by the run. If the prompt names none, omit `--root` and tell the DA that repo files were skipped; the stderr lines list them. Do not guess a root. The tool sends codex only files under the run's work directory or a `--root`, and lists on stderr each file it sends or skips.
 
 The tool:
 1. Reads ISA from `~/.claude/PAI/MEMORY/WORK/{slug}/ISA.md`
