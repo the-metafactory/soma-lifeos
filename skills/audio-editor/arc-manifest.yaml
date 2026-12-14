@@ -1,0 +1,37 @@
+schema: arc/v1
+name: audio-editor
+version: 0.1.0
+type: skill
+tier: custom
+description: "Clean spoken-word recordings: transcribe, cut fillers and dead air, optional cloud polish."
+license: MIT
+author:
+  name: The MetaFactory
+  github: the-metafactory
+depends_on:
+  tools:
+    - name: bun
+    - name: ffmpeg
+    - name: ffprobe
+    - name: insanely-fast-whisper
+capabilities:
+  # The recording, its outputs (edited audio, transcript, edit list) and a PAI_CONFIG_DIR override
+  # sit at paths the principal chooses, so they are not listed here.
+  filesystem:
+    read:
+      - ./**
+      - /tmp/**
+      - ~/.config/PAI/**
+    write:
+      - ./**
+      - /tmp/**
+  network:
+    - host: api.anthropic.com
+      reason: Send audio transcripts to Claude for edit analysis.
+    - host: api.cleanvoice.ai
+      reason: Submit audio cleanup jobs and retrieve results.
+  bash:
+    allowed: true
+  secrets:
+    - ANTHROPIC_API_KEY
+    - CLEANVOICE_API_KEY

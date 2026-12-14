@@ -15,6 +15,18 @@ import { basename, dirname, extname, join } from "path";
 const TOOLS_DIR = import.meta.dir;
 
 const args = process.argv.slice(2);
+const USAGE = `Usage: bun Pipeline.ts <audio-file> [--polish] [--aggressive] [--preview] [--output <path>]
+
+Flags:
+  --polish      Apply Cleanvoice cloud polish after editing (requires CLEANVOICE_API_KEY)
+  --aggressive  Tighter detection thresholds for filler words and pauses
+  --preview     Show proposed edits without executing them
+  --output      Specify output file path
+  --help        Print this usage`;
+if (args.includes("--help") || args.includes("-h")) {
+  console.log(USAGE);
+  process.exit(0);
+}
 const positional = args.filter((a) => !a.startsWith("--"));
 const audioFile = positional[0];
 const doPolish = args.includes("--polish");
