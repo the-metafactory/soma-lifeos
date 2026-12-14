@@ -38,8 +38,6 @@ artifacts:
     description: Deploy, verify or troubleshoot Cloudflare Workers and Pages sites.
   - path: skills/audio-editor
     description: "Clean spoken-word recordings: transcribe, cut fillers and dead air, optional cloud polish."
-  - path: skills/utilities
-    description: "Route parsing and developer tools."
   - path: skills/fabric
     description: Apply Fabric patterns from the Fabric CLI store to text, files or URLs.
   - path: skills/security-updates

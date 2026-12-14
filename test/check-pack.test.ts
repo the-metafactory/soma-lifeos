@@ -73,10 +73,10 @@ test.each([["parser", 0], ["demo", 1]] as const)("pinless member %s has the expe
   expect(checkPack(dir)).toBe(status);
 });
 
-test("Documents, Utilities and Delegation retain their own pack descriptions", async () => {
+test("Documents and Delegation retain their own pack descriptions", async () => {
   const root = new URL("../", import.meta.url);
   const pack = Bun.YAML.parse(await Bun.file(new URL("arc-manifest.yaml", root)).text());
-  for (const path of ["skills/delegation", "skills/documents", "skills/utilities"]) {
+  for (const path of ["skills/delegation", "skills/documents"]) {
     const member = Bun.YAML.parse(await Bun.file(new URL(`${path}/arc-manifest.yaml`, root)).text());
     const entry = pack.artifacts.find((item: { path: string }) => item.path === path);
     expect(entry?.description).toBe(member.description);
