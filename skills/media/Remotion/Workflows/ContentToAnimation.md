@@ -39,8 +39,8 @@ This workflow handles ANY input via the Parser skill:
 
 **For YouTube:**
 ```bash
-# Get transcript via Parser skill
-# Load: ~/.claude/skills/Parser/Workflows/ExtractYoutube.md
+# Get transcript via the parser skill's parse CLI (run from skills/parser)
+bun Tools/parse.ts <youtube-url>
 ```
 
 **For articles/blogs:**

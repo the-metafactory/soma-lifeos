@@ -693,9 +693,9 @@ An **open-source framework** for augmenting humans using AI.
 
 ## Native Fabric Patterns in PAI
 
-**Location:** `~/.soma/skills/Fabric/Patterns/`
+**Location:** `~/.config/fabric/patterns/`
 
-PAI maintains a local copy of all Fabric patterns for native execution. Instead of spawning the `fabric` CLI for every pattern-based task, the system reads and applies patterns directly as prompts.
+PAI reads patterns directly from Fabric's pattern store for native execution. Instead of spawning the `fabric` CLI for every pattern-based task, the system reads and applies patterns directly as prompts.
 
 ### When to Use Native Patterns (Default)
 
@@ -720,12 +720,12 @@ These operations require the CLI because they access external services or config
 
 ### Updating Patterns
 
-Run the update script to sync latest patterns:
+Update patterns with the Fabric CLI:
 ```bash
-~/.soma/skills/Fabric/Tools/update-patterns.sh
+fabric -U
 ```
 
-This pulls upstream updates via `fabric -U` and syncs to PAI's local copy.
+This pulls upstream updates into the Fabric pattern store.
 
 ---
 

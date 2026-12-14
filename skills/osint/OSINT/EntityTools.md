@@ -250,5 +250,3 @@ Get-WmiObject -Class Win32_Product | Where-Object {$_.Name -like "*endpoint*"}
 - Map C2 infrastructure
 - Identify similar extensions using same techniques
 - Correlate with threat actor TTPs
-
-**Reference:** See `~/.soma/skills/Parser/Workflows/ExtractBrowserExtension.md` for analysis workflow.
