@@ -21,6 +21,7 @@
 import { parseArgs } from "util";
 import * as fs from "fs";
 import * as path from "path";
+import { spawnSync } from "child_process";
 
 // ============================================================================
 // Configuration
@@ -73,6 +74,7 @@ interface HarvestCandidate {
   domain: string;
   type: "person" | "company" | "idea" | "research";
   tags: string[];
+  queueFile?: string;
 }
 
 interface ArchiveStats {
@@ -263,9 +265,8 @@ function scanHarvestQueue(state: HarvestState): HarvestCandidate[] {
         domain: data.domain || "Ideas",
         type: data.type || "reference",
         tags: data.tags || [],
+        queueFile: file,
       });
-      // Remove queue file after processing
-      fs.unlinkSync(path.join(HARVEST_QUEUE_DIR, file));
     } catch { /* skip malformed */ }
   }
   return candidates;
@@ -440,6 +441,21 @@ ${candidate.content}
 // MOC Dashboard Generation
 // ============================================================================
 
+// Counts "[[slug" across KNOWLEDGE/. Arguments go to rg as an array, never through a shell,
+// so a crafted note filename cannot inject a command. Returns null when rg fails.
+function countBacklinks(slug: string): number | null {
+  const result = spawnSync("rg", ["--count", "--fixed-strings", "--", `[[${slug}`, KNOWLEDGE_DIR], { encoding: "utf-8" });
+  if (result.error || (result.status !== 0 && result.status !== 1)) return null;
+  return result.stdout.split("\n").reduce((acc, line) => {
+    const match = line.match(/:(\d+)$/);
+    return acc + (match ? parseInt(match[1]) : 0);
+  }, 0);
+}
+
+function removeQueueFile(candidate: HarvestCandidate): void {
+  if (candidate.queueFile) fs.rmSync(path.join(HARVEST_QUEUE_DIR, candidate.queueFile), { force: true });
+}
+
 function regenerateMOC(domain: string): void {
   const domainDir = path.join(KNOWLEDGE_DIR, domain);
   if (!fs.existsSync(domainDir)) return;
@@ -453,15 +469,7 @@ function regenerateMOC(domain: string): void {
     const slug = file.replace(/\.md$/, "");
 
     // Count backlinks across all KNOWLEDGE/ files
-    let backlinkCount = 0;
-    try {
-      const { execSync } = require("child_process");
-      const result = execSync(`rg -c '\\[\\[${slug}' "${KNOWLEDGE_DIR}" 2>/dev/null || echo "0"`, { encoding: "utf-8" });
-      backlinkCount = result.split("\n").reduce((acc: number, line: string) => {
-        const match = line.match(/:(\d+)$/);
-        return acc + (match ? parseInt(match[1]) : 0);
-      }, 0);
-    } catch { /* rg not available or no matches */ }
+    const backlinkCount = countBacklinks(slug) ?? 0;
 
     notes.push({
       slug,
@@ -704,16 +712,8 @@ function expireStaleSeedlings(): string[] {
       if (daysSince <= SEEDLING_EXPIRY_DAYS) continue;
 
       // Check for inbound references
-      try {
-        const slug = file.replace(/\.md$/, "");
-        const { execSync } = require("child_process");
-        const result = execSync(`rg -c '\\[\\[${slug}' "${KNOWLEDGE_DIR}" 2>/dev/null || echo ""`, { encoding: "utf-8" });
-        const totalRefs = result.split("\n").reduce((acc: number, line: string) => {
-          const match = line.match(/:(\d+)$/);
-          return acc + (match ? parseInt(match[1]) : 0);
-        }, 0);
-        if (totalRefs > 0) continue; // Has references, don't expire
-      } catch { /* rg failed, be conservative — don't expire */ continue; }
+      const totalRefs = countBacklinks(file.replace(/\.md$/, ""));
+      if (totalRefs === null || totalRefs > 0) continue; // unknown or referenced: don't expire
 
       // Move to archive
       const archivePath = path.join(ARCHIVE_DIR, file);
@@ -769,8 +769,12 @@ function cmdHarvest(sourceFilter: string | null, dryRun: boolean, maxNotes: numb
     allCandidates.push(...queueCandidates);
   }
 
-  // Deduplicate
-  allCandidates = allCandidates.filter(c => !isDuplicate(c, state));
+  // Deduplicate. A duplicate queue entry is already archived, so a real run drops its file.
+  allCandidates = allCandidates.filter(c => {
+    if (!isDuplicate(c, state)) return true;
+    if (!dryRun) removeQueueFile(c);
+    return false;
+  });
   console.log(`\n  After dedup: ${allCandidates.length} candidates`);
 
   // Cap at max per harvest
@@ -792,6 +796,7 @@ function cmdHarvest(sourceFilter: string | null, dryRun: boolean, maxNotes: numb
       console.log();
     } else {
       const writtenPath = writeNote(candidate);
+      removeQueueFile(candidate); // only after the note is written; dry runs and over-cap entries keep theirs
       state.harvestedPaths.push(candidate.sourcePath);
       state.totalHarvested++;
       affectedDomains.add(candidate.domain);

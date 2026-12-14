@@ -13,10 +13,10 @@
  */
 
 import { spawn } from "node:child_process";
-import { readFile, writeFile, readdir, appendFile, mkdir, stat } from "node:fs/promises";
+import { readFile, writeFile, readdir, appendFile, mkdir, stat, realpath } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, relative, isAbsolute } from "node:path";
 
 const HOME = homedir();
 const SOMA_HOME = process.env.SOMA_HOME || join(HOME, ".soma");
@@ -25,7 +25,11 @@ const WORK_DIR = join(MEMORY_DIR, "WORK");
 const FINDINGS_LOG = join(MEMORY_DIR, "VERIFICATION", "cato-findings.jsonl");
 const TOOL_ACTIVITY_LOG = join(MEMORY_DIR, "OBSERVABILITY", "tool-activity.jsonl");
 const CODEX_BIN = "codex";
-const USAGE = `Usage: bun CrossVendorAudit.ts --slug <slug> [--advisor-verdict "<text>"]
+const USAGE = `Usage: bun CrossVendorAudit.ts --slug <slug> [--advisor-verdict "<text>"] [--root <dir>]...
+
+Only files under the run's work directory, the current directory, or a --root
+directory are sent to codex; any other path named in the ISA is skipped. The
+files sent are listed on stderr.
 
 Audits memory/WORK/<slug>/ISA.md with a read-only codex exec run and appends the
 result to memory/VERIFICATION/cato-findings.jsonl under $SOMA_HOME (default ~/.soma).
@@ -54,6 +58,7 @@ Output ONLY this JSON on one line, no markdown, no prose, no preamble:
 interface Args {
   slug: string;
   advisorVerdict: string;
+  roots: string[];
 }
 
 interface CatoResponse {
@@ -73,12 +78,14 @@ function parseArgs(argv: string[]): Args {
     console.log(USAGE);
     process.exit(0);
   }
-  const args: Partial<Args> = {};
+  const args: Partial<Args> = { roots: [] };
   for (let i = 2; i < argv.length; i++) {
     if (argv[i] === "--slug") args.slug = argv[++i];
     else if (argv[i] === "--advisor-verdict") args.advisorVerdict = argv[++i];
+    else if (argv[i] === "--root") args.roots!.push(resolve(argv[++i]));
   }
   if (!args.slug) throw new Error("--slug required");
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(args.slug) || args.slug.includes("..")) throw new Error(`invalid --slug: ${args.slug}`);
   if (!args.advisorVerdict) args.advisorVerdict = "(not provided)";
   return args as Args;
 }
@@ -93,7 +100,15 @@ async function readISA(slug: string): Promise<string> {
   return await readFile(path, "utf8");
 }
 
-async function readArtifacts(slug: string, isa: string): Promise<string> {
+function isInside(root: string, p: string): boolean {
+  const rel = relative(root, p);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+async function readArtifacts(slug: string, isa: string, roots: string[]): Promise<string> {
+  const allowed = await Promise.all(
+    [join(WORK_DIR, slug), process.cwd(), ...roots].filter(existsSync).map((r) => realpath(r)),
+  );
   // Extract file paths referenced in ISA ## Decisions section.
   const decisionsMatch = isa.match(/## Decisions\n([\s\S]*?)(?=\n## |\n---|\n*$)/);
   if (!decisionsMatch) return "(no ## Decisions section found)";
@@ -114,15 +129,21 @@ async function readArtifacts(slug: string, isa: string): Promise<string> {
   let totalChars = 0;
   for (const p of paths) {
     if (!existsSync(p)) continue;
-    const stats = await stat(p);
+    const real = await realpath(p);
+    if (!allowed.some((root) => isInside(root, real))) {
+      console.error(`skipped (outside allowed roots): ${p}`);
+      continue;
+    }
+    const stats = await stat(real);
     if (!stats.isFile()) continue;
-    let content = await readFile(p, "utf8");
+    let content = await readFile(real, "utf8");
     if (content.length > ARTIFACT_PER_FILE_CAP) {
       content = content.slice(0, ARTIFACT_PER_FILE_CAP) + "\n[TRUNCATED]";
     }
     const block = `--- FILE: ${p} ---\n${content}\n`;
     if (totalChars + block.length > BUNDLE_CHAR_CAP / 2) break; // reserve half for other sections
     chunks.push(block);
+    console.error(`sending to codex: ${real}`);
     totalChars += block.length;
   }
   return chunks.length > 0 ? chunks.join("\n") : "(no readable artifacts found)";
@@ -291,7 +312,7 @@ async function main() {
 
   const tier = extractTier(isa);
   const [artifacts, toolTail] = await Promise.all([
-    readArtifacts(args.slug, isa),
+    readArtifacts(args.slug, isa, args.roots),
     readToolActivityTail(args.slug),
   ]);
   const bundle = assembleBundle(isa, artifacts, toolTail, args.advisorVerdict);
