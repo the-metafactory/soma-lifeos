@@ -695,7 +695,7 @@ An **open-source framework** for augmenting humans using AI.
 
 **Location:** `~/.config/fabric/patterns/`
 
-PAI maintains a local copy of all Fabric patterns for native execution. Instead of spawning the `fabric` CLI for every pattern-based task, the system reads and applies patterns directly as prompts.
+PAI reads patterns directly from Fabric's pattern store for native execution. Instead of spawning the `fabric` CLI for every pattern-based task, the system reads and applies patterns directly as prompts.
 
 ### When to Use Native Patterns (Default)
 
@@ -720,7 +720,7 @@ These operations require the CLI because they access external services or config
 
 ### Updating Patterns
 
-Run the update script to sync latest patterns:
+Update patterns with the Fabric CLI:
 ```bash
 fabric -U
 ```
