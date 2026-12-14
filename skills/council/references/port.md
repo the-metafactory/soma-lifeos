@@ -17,7 +17,7 @@ Five of the six upstream files are present under their upstream names: `SKILL.md
 - The "prototype first" gotcha, this member's own, is restored in `SKILL.md` with the red-team wording; the S19 re-port had dropped it without a record.
 - The ideal result's "answer each other by name" describes DEBATE. `SKILL.md` now says QUICK is a reduced, single blind round in which members do not answer each other, rather than adding a rebuttal round to QUICK.
 - Members work from the material the request supplies and do not browse, matching `network: []`; the web-tool fallback for a missing `research` skill is gone. The seat count in `SKILL.md` follows `CouncilMembers.md` (four, more when the user names more).
-- The manifest drops the write and bash grants: the skill text never writes a file or runs a command.
+- The manifest (version 0.1.1) drops the write and bash grants: the skill text never writes a file or runs a command.
 
 ## Upstream omissions
 

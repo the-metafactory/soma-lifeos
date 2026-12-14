@@ -1,6 +1,6 @@
 schema: arc/v1
 name: council
-version: 0.1.0
+version: 0.1.1
 type: skill
 tier: custom
 description: "Debate decisions through multiple expert perspectives and visible deliberation rounds."
