@@ -9,6 +9,8 @@ All eight upstream files are present under their upstream names: `SKILL.md`, `Fo
 - Skill names are the Soma names.
 - `## Ideal State` is `## Ideal result`. In `SKILL.md` it holds the text confirmed in S19-pre; the upstream bullets that still apply are under `## Guards`, where the three-factor target is a prompt to keep looking rather than a count to reach.
 - `SKILL.md` keeps instance repairs, detection and investigation steps out of the corrective actions, and the template in `Intents/Postmortem.md` lists them in their own sections, because upstream's template lists them as action items and the confirmed ideal result requires every corrective action to prevent a class of recurrence.
+- `SKILL.md` limits reads of supplied paths to the working directory, which is the manifest's filesystem scope.
+- The examples in `Intents/FaultTree.md` and `Intents/Postmortem.md` differ from upstream: a cut set is accepted only against a stated risk threshold, every action has an individual owner, and the migration action is a blocking check, because a PR template enforces nothing.
 - The upstream `evals`, `metadata` and `version` frontmatter is dropped. The description, `effort` and `context` stay as this member had them.
 
 ## Later upstream releases

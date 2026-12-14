@@ -122,9 +122,9 @@ Defensive layers that existed and the holes in each:
 
 | # | Action | Strength | Owner | Deadline | Verification |
 |---|--------|----------|-------|----------|--------------|
-| 1 | Require canary (10/50/100 with p99 gate) for payments deploys | Automation (Strong) | Platform-eng | Apr 30 | PR merged + canary used on next 3 deploys |
-| 2 | Update pre-deploy runbook with p99 check | Standardize (Medium) | Payments-oncall | Apr 18 | Runbook diff merged; team review confirms |
-| 3 | Add EXPLAIN ANALYZE to migration PR template | Force function (Strong) | Platform-eng | Apr 25 | PR template updated; next 3 migrations include it |
+| 1 | Require canary (10/50/100 with p99 gate) for payments deploys | Automation (Strong) | Bob | Apr 30 | PR merged + canary used on next 3 deploys |
+| 2 | Update pre-deploy runbook with p99 check | Standardize (Medium) | Carol | Apr 18 | Runbook diff merged; team review confirms |
+| 3 | Add a required CI check that fails a migration PR without EXPLAIN ANALYZE output | Force function (Strong) | Dan | Apr 25 | A test PR without the output is blocked from merging |
 
 ## Lessons Learned
 

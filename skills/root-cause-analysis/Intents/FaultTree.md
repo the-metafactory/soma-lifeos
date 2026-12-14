@@ -56,7 +56,7 @@ TOP EVENT PROBABILITY (approx): ~0.054 per event exposure
 PRIORITY MITIGATION:
 1. Basic 4 — highest single-event cut set; eliminate or reduce
 2. Basic 3 — second-highest single; same logic
-3. {Basic 1, Basic 2} — 2-event AND, acceptable if independence holds
+3. {Basic 1, Basic 2} — 2-event AND, lowest probability; accept it only against a stated risk threshold and consequence
    ⚠ Common-mode check: are 1 and 2 truly independent?
 
 COMMON-MODE FAILURES (flagged):

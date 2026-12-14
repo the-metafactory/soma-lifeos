@@ -51,7 +51,7 @@ Standalone; no required skill dependency. Use `systems-thinking` (Iceberg, FindA
 
 ## Gotchas
 
-- Start from the facts and paths the request supplies and read those paths; do not search for them again. Any search names the paths it covers, never the whole home tree or ~/Projects. This scopes where to look, never what may be investigated.
+- Start from the facts and paths the request supplies and read those paths; do not search for them again. Read a path only when it resolves, symlinks included, inside the working directory; name any other as an evidence gap and ask for its contents. Any search names the paths it covers, never the whole home tree or ~/Projects. This scopes where to look, never what may be investigated.
 
 ## Examples
 
