@@ -16,7 +16,7 @@ Retrieval returns relevant, linked records with provenance and visible contradic
 
 Manage the PAI Knowledge Archive at `~/.soma/memory/KNOWLEDGE/`.
 
-**Archive schema:** `~/.soma/memory/KNOWLEDGE/_schema.md`
+**Archive schema:** `_schema.md` in the archive root, when the archive has one; no pack ships it.
 
 ## Command Routing
 

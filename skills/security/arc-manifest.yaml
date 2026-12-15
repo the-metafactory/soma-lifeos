@@ -48,6 +48,7 @@ depends_on:
     - name: go
     - name: wget
     - name: colima
+    - name: docker-compose
 capabilities:
   filesystem:
     read:
