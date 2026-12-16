@@ -247,7 +247,7 @@ interceptor help
 When spawning agents for interceptor work:
 
 ```
-Agent(subagent_type="general-purpose", prompt="
+Agent(subagent_type="general-purpose", model="sonnet", prompt="
   Use interceptor CLI for all browser work.
   Commands: open <url>, read, act eN, act eN 'text', inspect, screenshot.
   Compound commands preferred — they return tree + text in one call.

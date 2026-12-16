@@ -135,7 +135,7 @@ When the principal asks to see the page, rerun the step with `--headed` or open 
 When you need parallel or background browser work (scraping multiple pages, monitoring), spawn **general-purpose agents** with browser instructions. No dedicated browser agent type needed — this skill IS the expertise.
 
 ```
-Agent(subagent_type="general-purpose", prompt="
+Agent(subagent_type="general-purpose", model="sonnet", prompt="
   Use agent-browser CLI for all browser work.
   Commands: open <url>, snapshot, click @eN, fill @eN 'text', screenshot /path.
   For authenticated sites: --profile ~/.agent-browser/profiles/<site>
