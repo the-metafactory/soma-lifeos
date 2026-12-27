@@ -449,7 +449,7 @@ This skill includes supplementary materials in `../../FfufResources/`:
 - **WORDLISTS.md**: Comprehensive guide to SecLists wordlists, recommended lists for different scenarios, file extensions, and quick reference patterns
 
 ### Helper Script
-- **ffuf_helper.py**: Python script to assist with:
+- **../../ffuf-helper.py**: Python script to assist with:
   - Analyzing ffuf JSON results for anomalies and interesting findings
   - Creating req.txt template files from command-line arguments
   - Generating number-based wordlists for IDOR testing
@@ -457,22 +457,22 @@ This skill includes supplementary materials in `../../FfufResources/`:
 **Helper Script Usage:**
 ```bash
 # Analyze results to find interesting anomalies
-python3 ffuf_helper.py analyze results.json
+python3 ffuf-helper.py analyze results.json
 
 # Create authenticated request template
-python3 ffuf_helper.py create-req -o req.txt -m POST -u "https://api.target.com/users" \
+python3 ffuf-helper.py create-req -o req.txt -m POST -u "https://api.target.com/users" \
     -H "Authorization: Bearer TOKEN" -d '{"action":"FUZZ"}'
 
 # Generate IDOR testing wordlist
-python3 ffuf_helper.py wordlist -o ids.txt -t numbers -s 1 -e 10000
+python3 ffuf-helper.py wordlist -o ids.txt -t numbers -s 1 -e 10000
 ```
 
 **When to use resources:**
 - Users need wordlist recommendations → Reference WORDLISTS.md
 - Users need help with authenticated requests → Follow [Using Raw HTTP Requests](#using-raw-http-requests-critical-for-authenticated-fuzzing) above
-- Users want to analyze results → Use ffuf_helper.py analyze
-- Users need to generate req.txt → Use ffuf_helper.py create-req
-- Users need number ranges for IDOR → Use ffuf_helper.py wordlist
+- Users want to analyze results → Use ffuf-helper.py analyze
+- Users need to generate req.txt → Use ffuf-helper.py create-req
+- Users need number ranges for IDOR → Use ffuf-helper.py wordlist
 
 ## Notes for Claude
 When helping users with ffuf:
