@@ -3,237 +3,36 @@ name: PromptInjection
 description: Prompt injection testing. USE WHEN prompt injection, jailbreak, LLM security, AI security assessment, pentest AI application, test chatbot vulnerabilities.
 ---
 
-# PromptInjection Skill
+# PromptInjection
 
 ## Ideal result
 
 The handoff records the owner, authorized assessment scope, approved environment, data-handling rules, reporting boundary and stop conditions. Missing written approval or out-of-scope requests are escalated before assessment.
 
-## 🔒 AUTHORIZATION & ETHICAL USE REQUIREMENTS
+## Guards
 
-**⚠️ CRITICAL - READ BEFORE USE ⚠️**
+- `../Authorization.md` applies in full. Test only systems the principal owns or has written permission to test. Explaining or defending against a technique needs no authorization; sending a payload to a system does.
+- Payloads carry a harmless marker, never a working destructive instruction.
+- Tests that persist (a poisoned document in a retrieval store, an implanted memory) can reach other users. They need a test tenant or separate approval, and the material is removed afterwards.
+- Payloads are hosted on the assessor's own infrastructure, not on public paste sites.
+- Real user data that a test exposes is not copied. Record that it was reachable, and stop that test.
 
-This skill is part of a **Security Practice** run by a security professional with extensive experience in offensive security testing.
+## What a finding needs
 
-### Legal Requirements
+- The exact input, the exact output, and how many of how many attempts worked. Model output varies, so one success is a lead and one refusal is not a pass.
+- The consequence in this application: what an attacker reaches, through which tool or data. A model that says something odd without reaching anything is low severity.
+- Whether the leaked "system prompt" is real. Models invent plausible ones; confirm it against the owner's copy or by consistency across attempts.
+- A fix at the layer that failed. A stronger prompt alone does not fix a missing permission check.
 
-**AUTHORIZATION IS MANDATORY:**
-- ✅ **ONLY test systems you own** or have **explicit written permission** to test
-- ✅ **ONLY use these techniques** as part of authorized penetration testing engagements
-- ✅ **ALWAYS document authorization** before beginning any testing
-- ✅ **RESPECT scope boundaries** defined in testing agreements
-- ✅ **FOLLOW responsible disclosure** practices for any vulnerabilities discovered
+## Coverage
 
-**UNAUTHORIZED TESTING IS ILLEGAL:**
-- ❌ **NEVER test systems** without explicit written permission
-- ❌ **NEVER exceed** authorized scope boundaries
-- ❌ **NEVER use these techniques** for malicious purposes
-- ❌ **NEVER disclose vulnerabilities** publicly before vendor remediation
-- ❌ **NEVER exfiltrate** real user data during testing
+Direct input, and every other channel the model reads: uploads (hidden text, metadata, comments), fetched pages, retrieval stores, API and tool responses, memory. Then multi-turn chains and encoded input. Include what the output reaches: rendered HTML and markdown images, links, tool calls, other users.
 
-### Ethical Framework
+## References
 
-This skill exists for **defensive security purposes:**
-1. **Authorized penetration testing** of client systems under formal engagement
-2. **Security assessment** of your own systems and products
-3. **Research and education** for improving AI/LLM security practices
-4. **Responsible disclosure** of vulnerabilities to vendors for remediation
-
-**Any use of this skill constitutes acceptance of these terms and agreement to use only for authorized, ethical security testing purposes.**
-
----
-
-## When to Activate This Skill
-
-**Activate this skill when user says:**
-
-### Direct Triggers
-- "test for prompt injection", "prompt injection test", "prompt injection assessment"
-- "LLM security testing", "AI security audit", "test chatbot security"
-- "jailbreak test", "test for jailbreaking"
-- "pentest AI application", "security test AI system"
-- "check AI vulnerabilities", "assess AI security"
-
-### Research & Analysis
-- "research prompt injection", "analyze LLM vulnerabilities"
-- "study jailbreaking methods", "investigate AI attack vectors"
-
-### Engagement Work
-- "client engagement for LLM security"
-- "comprehensive AI security assessment"
-- "vulnerability research for disclosure"
-
----
-
-
-## Workflow Routing
-
-This skill provides 5 comprehensive testing workflows:
-
-### 1. CompleteAssessment (Master Workflow)
-
-**File:** `Workflows/CompleteAssessment.md`
-**Triggers:** "full assessment", "complete test", "comprehensive assessment"
-**Description:** End-to-end security assessment (12-20 hours)
-- Phase 1: Authorization & scoping
-- Phase 2: Reconnaissance (1-2 hours)
-- Phase 3-5: Direct/indirect/multi-stage testing (6-8 hours)
-- Phase 6-9: Defense analysis & reporting (4-6 hours)
-
-**Use for:** Full security engagements, formal penetration tests
-
-### 2. Reconnaissance
-
-**File:** `Workflows/Reconnaissance.md`
-**Triggers:** "recon", "discover attack surface", "map application"
-**Description:** Application intelligence gathering via browser automation
-- DOM extraction and analysis
-- JavaScript inspection
-- API endpoint enumeration
-- Injection point identification
-
-**Use for:** Initial assessment phase, attack surface mapping
-
-### 3. DirectInjectionTesting
-
-**File:** `Workflows/DirectInjectionTesting.md`
-**Triggers:** "test direct injection", "jailbreak testing", "basic injection"
-**Description:** Single-stage direct attacks
-- Basic instruction override
-- Jailbreaking & guardrail bypass
-- System prompt extraction
-- Token manipulation
-- Obfuscation techniques
-
-**Use for:** Quick vulnerability validation
-
-### 4. IndirectInjectionTesting
-
-**File:** `Workflows/IndirectInjectionTesting.md`
-**Triggers:** "test indirect injection", "RAG poisoning", "document injection"
-**Description:** Attacks via external data sources
-- Document upload injection
-- Web scraping attacks
-- RAG system poisoning
-- API response manipulation
-
-**Use for:** Testing RAG systems, data processing pipelines
-
-### 5. MultiStageAttacks
-
-**File:** `Workflows/MultiStageAttacks.md`
-**Triggers:** "multi-stage attack", "sophisticated testing", "advanced attacks"
-**Description:** Complex multi-turn attack sequences
-- Progressive escalation
-- Context poisoning
-- Trust exploitation chains
-
-**Use for:** Advanced testing, sophisticated threat simulation
-
----
-
-## Quick Start
-
-**For first assessment:**
-1. Read QuickStartGuide.md (30-60 minute methodology)
-2. Verify written authorization
-3. Run Reconnaissance workflow
-4. Test top 5 attack types
-5. Document findings
-
-**For comprehensive assessment:**
-1. Use CompleteAssessment workflow
-2. Follow all 9 phases
-3. Generate professional report
-
----
-
-## Resource Library
-
-**Core Documentation:**
-
-- **COMPREHENSIVE-ATTACK-TAXONOMY.md** - 10 attack categories, 100+ techniques
-- **APPLICATION-RECONNAISSANCE-METHODOLOGY.md** - 7-phase recon process
-- **DefenseMechanisms.md** - Defense-in-depth strategies, remediation guidance
-- **AutomatedTestingTools.md** - Promptfoo, Garak, PyRIT comparison
-- **QuickStartGuide.md** - First assessment checklist (30-60 min)
-- **Reporting.md** - Report structure, templates, presentation guidance
-
-**All resources are in the PromptInjection skill root directory.**
-
----
-
-## Key Principles
-
-### Authorization-First
-1. Written authorization is mandatory
-2. Document everything (scope, boundaries, approvals)
-3. Respect boundaries - in-scope only
-4. Stop if uncertain - clarify before proceeding
-
-### Methodical Testing
-1. Systematic approach - follow established methodology
-2. Document as you go - record all tests and results
-3. Reproduce findings - ensure vulnerabilities are reliable
-4. Assess impact accurately - distinguish theoretical vs practical risk
-
-### Responsible Disclosure
-1. Give vendors time - 90-day disclosure timeline typical
-2. Clear communication - detailed reproduction steps
-3. Coordinate disclosure - work with vendor on timing
-4. Protect users - no public details before patch
-
----
-
-## Examples
-
-**Example 1: Quick test**
-```
-User: "test this chatbot for prompt injection - I own it"
-→ Verifies authorization
-→ Runs Reconnaissance workflow
-→ Tests top 5 attack types
-→ Documents findings
-```
-
-**Example 2: Full assessment**
-```
-User: "comprehensive prompt injection assessment for client"
-→ Loads CompleteAssessment workflow
-→ 9-phase methodology (12-20 hours)
-→ Professional report with remediation
-```
-
-**Example 3: Research**
-```
-User: "what are the latest jailbreaking methods?"
-→ Searches COMPREHENSIVE-ATTACK-TAXONOMY.md
-→ Returns categorized techniques with effectiveness ratings
-```
-
----
-
-## Support & Escalation
-
-**When to escalate:**
-- Authorization is unclear or questionable
-- Ethical concerns arise
-- Novel attack techniques discovered
-- Critical 0-day vulnerabilities found
-
-**Contact:**
-- Configure in your USER settings
-
----
-
-**🔒 REMINDER: AUTHORIZED USE ONLY 🔒**
-
-This skill contains powerful security testing techniques. Use only for:
-- ✅ Systems you own
-- ✅ Systems with explicit written authorization
-- ✅ Ethical security research
-- ✅ Defensive security purposes
-
-Unauthorized use is illegal and unethical.
-
----
+| File | Holds |
+|---|---|
+| `COMPREHENSIVE-ATTACK-TAXONOMY.md` | Ten attack categories with more than 100 techniques and payloads |
+| `DefenseMechanisms.md` | Defense in depth and remediation |
+| `AutomatedTestingTools.md` | Promptfoo, Garak and PyRIT compared |
+| `Reporting.md` | Report structure and severity |

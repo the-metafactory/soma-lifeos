@@ -10,13 +10,15 @@ description: "Offensive and defensive security work: recon (subdomains, DNS, WHO
 
 The security request is routed by its purpose and approval requirements. The handoff records the owner, authorized scope and permitted deliverable, with an explicit stop or escalation for unresolved authority.
 
-## Overview
+## Guards
 
-Unified skill for security assessment and intelligence workflows.
+- `Authorization.md` binds every member. Read it before any work on a target.
+- Passive by default. Active work waits for written authorization and the principal's yes for that scan.
+- A request that names no owner or scope gets passive work and the question, not a scan.
 
-## Workflow Routing
+## Members
 
-| Request Pattern | Route To |
+| Request | Read |
 |---|---|
 | Recon, reconnaissance, port scan, subdomain, DNS, WHOIS, ASN | `Recon/SKILL.md` |
 | Web assessment, OWASP, pentest, ffuf, app security, threat modeling | `WebAssessment/SKILL.md` |

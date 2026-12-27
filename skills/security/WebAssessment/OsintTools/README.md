@@ -318,7 +318,7 @@ pip install tweepy pillow exifread jinja2 oauth2
 ModuleNotFoundError: No module named 'X'
 ```
 - **Solution:** Activate the virtual environment first
-- Command: `source ~/.claude/skills/Webassessment/osint-tools/osint-venv/bin/activate`
+- Command: `source osint-venv/bin/activate`, from this directory
 - Verify activation: prompt should show `(osint-venv)`
 
 **Sherlock Command Not Found:**

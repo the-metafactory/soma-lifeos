@@ -96,75 +96,17 @@ These services provide professional-grade intelligence gathering capabilities fo
 
 ---
 
-## Installation & Setup
+## Setup
 
-### Step 1: Install Python Dependencies
+`pip install shodan requests python-dotenv`. The script reads its keys from the environment:
 
-```bash
-# Install required packages
-pip install shodan requests python-dotenv
+| Variable | Where the key comes from |
+|---|---|
+| `SHODAN_API_KEY` | account.shodan.io, Account, API Key |
+| `DEHASHED_API_KEY`, `DEHASHED_EMAIL` | dehashed.com, account settings; the account email is part of the login |
+| `OSINT_INDUSTRIES_API_KEY` | osint.industries, API settings |
 
-# Or using pip3 on macOS
-pip3 install shodan requests python-dotenv
-```
-
-### Step 2: Subscribe to Services
-
-Choose which services you need and create accounts:
-
-1. **Shodan**: https://account.shodan.io/register
-2. **Dehashed**: https://dehashed.com/ (click "Sign Up")
-3. **OSINT Industries**: https://www.osint.industries/ (create account)
-
-### Step 3: Obtain API Keys
-
-**Shodan:**
-1. Log in to https://account.shodan.io/
-2. Navigate to "Account" → "API Key"
-3. Copy your API key
-
-**Dehashed:**
-1. Log in to https://dehashed.com/
-2. Go to account settings/dashboard
-3. Generate or view your API key
-4. Note your account email (required for authentication)
-
-**OSINT Industries:**
-1. Log in to https://www.osint.industries/
-2. Navigate to API settings or dashboard
-3. Generate or copy your API key
-
-### Step 4: Configure Environment Variables
-
-Add your API keys to `${PAI_DIR}/.env`:
-
-```bash
-# Open .env file
-nano ${PAI_DIR}/.env
-
-# Add these lines (replace with your actual keys):
-SHODAN_API_KEY=your_actual_shodan_api_key_here
-DEHASHED_API_KEY=your_actual_dehashed_api_key_here
-DEHASHED_EMAIL=your_dehashed_account_email@example.com
-OSINT_INDUSTRIES_API_KEY=your_actual_osint_industries_key_here
-```
-
-**CRITICAL:** Ensure `${PAI_DIR}/.env` is in `.gitignore` and NEVER commit it to any repository.
-
-### Step 5: Test Your Setup
-
-```bash
-python3 osint-api-tools.py --test
-```
-
-Expected output:
-```
-Testing OSINT API connections...
-
-Shodan: ✓ PASS
-Dehashed: ✓ PASS
-OSINT Industries: ✓ PASS
-```
+Keys stay out of every repository. `python3 osint-api-tools.py --test` reports PASS or FAIL for each service.
 
 ---
 

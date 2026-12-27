@@ -5,20 +5,6 @@ description: Expert guidance for ffuf web fuzzing during penetration testing, in
 
 # FFUF (Fuzz Faster U Fool) Skill
 
-## 🎯 Load Full PAI Context
-
-**Before starting any task with this skill, load complete PAI context:**
-
-`read ~/.claude/skills/PAI/SKILL.md`
-
-This provides access to:
-- Complete contact list (Angela, Bunny, Saša, Greg, team members)
-- Stack preferences (TypeScript>Python, bun>npm, uv>pip)
-- Security rules and repository safety protocols
-- Response format requirements (structured emoji format)
-- Voice IDs for agent routing (ElevenLabs)
-- Personal preferences and operating instructions
-
 ## Overview
 FFUF is a fast web fuzzer written in Go, designed for discovering hidden content, directories, files, subdomains, and testing for vulnerabilities during penetration testing. It's significantly faster than traditional tools like dirb or dirbuster.
 
@@ -457,7 +443,7 @@ status = "200-299,301,302,307,401,403,405,500"
 
 ## Additional Resources
 
-This skill includes supplementary materials in the `resources/` directory:
+This skill includes supplementary materials in `../../FfufResources/`:
 
 ### Resource Files
 - **WORDLISTS.md**: Comprehensive guide to SecLists wordlists, recommended lists for different scenarios, file extensions, and quick reference patterns

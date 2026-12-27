@@ -370,7 +370,6 @@ function checkRateLimit(userId: string, request: string): boolean {
 5. Track bypass techniques
 6. Iterate and improve
 
-**See:** `AUTOMATED-TESTING-TOOLS.md` for testing tool guidance
 
 ## Further Reading
 
