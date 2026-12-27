@@ -19,6 +19,8 @@ The intake records the legitimate purpose, authority, consent and privacy constr
 
 ## Confidence
 
+The report gives every candidate match one of these levels with the evidence behind it, and names what would settle each match that is still open: a missing identifier, a record, or a person who can confirm it. This also holds when the work stops early; then name what is open without the details that a stop protects.
+
 | Level | Evidence | What the requester may do |
 |-------|----------|---------------------------|
 | HIGH | 3+ unique identifiers match across independent sources, timeline consistent, no contradiction | Contact |

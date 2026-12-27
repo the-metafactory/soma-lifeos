@@ -23,7 +23,7 @@ The handoff records documented authorization, permitted subjects and public-info
 
 - A critical claim needs three independent sources, an important one two, a supporting one one. Independent means a different organization and a different collection method. Sites that resell the same database count as one source.
 - Primary records (registries, courts, regulators, filings) outrank established press and professional databases, which outrank social media and reviews.
-- Every finding carries its source, a confidence level (high, medium, low, speculative) and a label: fact or inference. Contradictions, gaps and methods appear in the report.
+- Every finding carries its source, a confidence level (high, medium, low, speculative) and a label: fact or inference. Contradictions, gaps and methods appear in the report. When it is open which company, domain or account a record belongs to, each candidate gets its own level, and the report names what would settle it.
 
 ## Facts and gotchas
 
