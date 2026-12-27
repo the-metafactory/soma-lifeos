@@ -11,7 +11,7 @@ How to prepare briefs, reference materials, and codebases so Claude Design produ
 An effective Claude Design brief has five parts:
 
 1. **Purpose** — what the interface does, who uses it (1 sentence)
-2. **Aesthetic direction** — one committed register (brutally minimal, maximalist chaos, editorial, retro-futuristic, etc.)
+2. **Aesthetic direction** — one committed direction, from the project or the principal's taste when they settle it
 3. **Constraints** — framework, responsive tier, a11y tier, dark-mode, specific elements required
 4. **Differentiation** — the one memorable detail that makes this not-generic
 5. **Scope** — sections, key components, must-haves / must-nots
@@ -21,7 +21,7 @@ An effective Claude Design brief has five parts:
 ```
 PURPOSE: A [thing] for [audience] that helps them [core job].
 
-AESTHETIC: [one direction — brutalist / editorial / retro-futuristic / minimal / etc.]
+AESTHETIC: [one direction, in a few words]
 Rationale: [why this fits the audience and job]
 
 CONSTRAINTS:
@@ -42,7 +42,7 @@ SCOPE:
 
 ### Aesthetic Direction
 
-The AESTHETIC line names one register from `references/FrontendDesignPhilosophy.md` § Aesthetic registers, or one designed true to the brief. Blending two is fine; picking three guarantees muddled output.
+The AESTHETIC line names one direction, true to the brief. Blending two is fine; picking three guarantees muddled output.
 
 Claude Design (like any model) defaults to generic when the brief is vague, so the brief names what to avoid (`FrontendDesignPhilosophy.md` § Forbidden defaults (the AI-slop list); Space Grotesk is overused) and what to deliver:
 

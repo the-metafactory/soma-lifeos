@@ -2,7 +2,7 @@
 
 Ported from `danielmiessler/PAI`, `LifeOS/install/skills/Webdesign`, commit `fb9aef4640a73feae4c2e6483b26f58491ce2665`.
 
-The principal-confirmed ideal result replaces the upstream ideal state (S20-pre D25). DirectDesign and NativeDesign remain route notes; the design philosophy remains a reference, with its register rule outside the ideal result. Existing app style and the brief take precedence over its menu. The replacement guard lives under Guards. The customization overlay and execution log are absent.
+The principal-confirmed ideal result replaces the upstream ideal state (S20-pre D25). DirectDesign and NativeDesign remain route notes; the design philosophy remains a reference. The declaration lines, the register menu, the type-pair table and rotation across sessions are removed; the brief, the project's look and the principal's taste decide instead. The replacement guard lives under Guards. The customization overlay and execution log are absent.
 
 ## Retained upstream files
 

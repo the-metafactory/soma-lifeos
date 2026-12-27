@@ -14,7 +14,7 @@ Producing good web UI usually means either fighting a visual tool that can't tou
 
 #### Path 1 — DirectDesign (default workhorse; the DA writes the design inline)
 
-The design is written directly with Anthropic's open-source `frontend-design` aesthetic doctrine loaded inline. The prompt content is mirrored from `github.com/anthropics/skills/tree/main/skills/frontend-design` (MIT-licensed) into `references/FrontendDesignPhilosophy.md` — register list, anti-default rules, type pair recipes, motion vocabulary, color discipline. No Claude Design authentication is needed; the browser is used for verification. Intent: `DirectDesign`.
+The design is written directly with Anthropic's open-source `frontend-design` aesthetic doctrine loaded inline. The prompt content is mirrored from `github.com/anthropics/skills/tree/main/skills/frontend-design` (MIT-licensed) into `references/FrontendDesignPhilosophy.md`. No Claude Design authentication is needed; the browser is used for verification. Intent: `DirectDesign`.
 
 #### Path 2 — NativeDesign (first-party artboards + design-system sync)
 
@@ -43,7 +43,7 @@ Path 1 (DirectDesign) needs no Claude Design access; completion still requires a
 
 ### Gotchas
 
-- **Pinned aesthetic reference.** This port preserves the doctrine at the pack's pinned commit. A newer upstream doctrine is a reviewed pack update, not a runtime overwrite. Project tokens and the brief take precedence over its register menu.
+- **Pinned aesthetic reference.** This port preserves the doctrine at the pack's pinned commit. A newer upstream doctrine is a reviewed pack update, not a runtime overwrite. Project tokens and the brief take precedence over it.
 
 - **Path 3 (ClaudeDesign via Interceptor) was retired 2026-08-17.** The native `/design` artboard workflow made the browser-automation route obsolete before it ever ran end-to-end. The seven intents plus `DriveClaudeDesign.ts`/`ProcessHandoffBundle.ts` and the bundle-spec references live in git history, not the tree. Do not rebuild a browser path for the design canvas.
 - **NativeDesign details.** Read [NativeDesign](../Intents/NativeDesign.md) for artboard variants, access checks, sync constraints and brief requirements. Shared approval and sync guards live in `SKILL.md` § Guards.
@@ -59,7 +59,7 @@ Path 1 (DirectDesign) needs no Claude Design access; completion still requires a
 User: "Give me a few directions for the pricing page — editorial vs brutalist vs technical"
 → Invokes NativeDesign intent
 → Preflight: /design skill present, design system synced
-→ Briefs three divergent artboards (different register, typeface, composition)
+→ Briefs three divergent artboards (different direction, typeface, composition)
 → User picks one on the artboard surface, tweaks
 → Implements the pick as a diff against the repo; verifies via Interceptor
 ```
