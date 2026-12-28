@@ -44,7 +44,7 @@ One image that carries one idea for the deck, page or video it goes into, in tha
 
 ## Facts and gotchas
 
-The intent files retain upstream composition examples as optional starting points. The piece's reference overrides their defaults for medium, palette, typography and figure treatment. A request to change tone does not by itself change the piece's medium.
+The intent files retain upstream composition examples as optional starting points. The piece's reference overrides their defaults for medium, palette, typography and figure treatment. Without a reference, the principal's taste comes before those defaults: `profile/taste/visual.md` in the Soma home (`SOMA_HOME`, by default `~/.soma`), with brand tokens in `profile/taste/brands/`. Read it when it exists; report an unset brand token instead of guessing it. Without a taste folder, the intent defaults apply. A request to change tone does not by itself change the piece's medium.
 
 People rule: use the piece's reference character design when set. Otherwise use a varied cast whose skin tones, ages and builds the prompt names, spanning a natural range without stereotypes. Keep recurring characters consistent across comic panels.
 

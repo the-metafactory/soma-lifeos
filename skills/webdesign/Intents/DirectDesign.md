@@ -4,7 +4,7 @@
 
 A production-grade web interface written directly in code, with Anthropic's frontend-design philosophy loaded inline and a named aesthetic register it commits to.
 
-The project's existing look and the brief take precedence over the menu, font exclusions and novelty suggestions below. For an existing app, name its current visual direction and reuse its tokens; a new register is for an authorized redesign or greenfield brief.
+The project's existing look, the brief and the principal's taste (`SKILL.md` § Facts and gotchas) take precedence over the menu, font exclusions and novelty suggestions below. For an existing app, name its current visual direction and reuse its tokens; a new register is for an authorized redesign or greenfield brief.
 
 ### Route outcome
 
