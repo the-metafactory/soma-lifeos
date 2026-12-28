@@ -10,7 +10,7 @@ A working web interface written directly in code. `references/FrontendDesignPhil
 - The code runs. Copy is real; no lorem ipsum.
 - Body text meets WCAG AA, and AAA on the main reading surface. Focus is visible. Motion respects reduced-motion preferences.
 - One element of a whole page carries it; the rest stays quiet.
-- The rendered page was seen at desktop and mobile width, its main task exercised and its console read (`SKILL.md` § Guards). The chosen fonts really load.
+- The rendered page was seen at desktop and mobile width, its main task exercised and its console read (`SKILL.md` § Guards). The chosen fonts really load, and any motion runs when its trigger fires.
 - Public sites also satisfy `references/SiteLaunch.md`; its criteria stay open until their own evidence exists.
 
 ### Limits
