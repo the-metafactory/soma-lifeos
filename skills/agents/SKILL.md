@@ -50,8 +50,8 @@ The file's `expertise_path` (`$SOMA_HOME/memory/TEAMS/<team>/expertise.md`) hold
 
 ## Facts and gotchas
 
-- The base set has nine traits: security, technical, research; skeptical, analytical, enthusiastic; thorough, rapid, systematic. Any other trait makes ComposeAgent exit with `Unknown traits`.
-- The team files name traits outside that set (business, finance, pragmatic, contrarian and others). Write those members' briefs from the YAML fields and leave ComposeAgent out.
+- ComposeAgent accepts only the traits that `--list` prints, the principal's own included, and exits with `Unknown traits` for any other.
+- The team files name traits the base set does not have (business, finance, pragmatic, contrarian and others). When `--list` lacks one of a member's traits, write that member's brief from the YAML fields and leave ComposeAgent out.
 - The composed prompt ends with instructions to call a voice server. Remove them for an agent that should stay silent.
 - Three things share the word: this skill, the substrate's subagent tool, and `TeamCreate`.
 

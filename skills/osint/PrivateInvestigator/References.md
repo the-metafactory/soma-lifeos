@@ -12,9 +12,8 @@ CallerID Test, NumLookup, USPhoneBook. VoIP and prepaid numbers rarely resolve t
 
 ## Email
 
-- `holehe <address>` checks more than 120 services for an account without notifying the owner.
 - Epieos links an address to a Google account and to breach data. Hunter.io gives a company's address pattern.
-- Do not use a password-reset form to reveal a masked address or phone number: that touches the account.
+- Do not use a password-reset form to reveal a masked address or phone number: that touches the account. `holehe` is out for the same reason, because it queries some services through their password-recovery function.
 
 ## Username
 

@@ -24,14 +24,14 @@ The report gives every candidate match one of these levels with the evidence beh
 | Level | Evidence | What the requester may do |
 |-------|----------|---------------------------|
 | HIGH | 3+ unique identifiers match across independent sources, timeline consistent, no contradiction | Contact |
-| MEDIUM | 2 identifiers match, timeline consistent | Verify softly before contact |
-| LOW | A single source | Nothing yet; more evidence needed |
-| UNCONFIRMED | A name match only, or contradictions | Do not act |
+| MEDIUM | 2 identifiers match across independent sources, timeline consistent, no contradiction | Verify softly before contact |
+| LOW | A single source, however many identifiers it matches | Nothing yet; more evidence needed |
+| UNCONFIRMED | A name match only, or a contradiction that is not resolved, whatever else matches | Do not act |
 
 People-search aggregators often draw on the same databases and count as one source together. Accounts a person made and government records are independent of them. A common name needs a full birth date, middle name, employer or graduation year before any level above LOW.
 
 ## Facts and gotchas
 
-- Married and maiden names, nicknames and phonetic spellings change what a search finds. Check obituaries and death records early: they confirm whether the subject is alive and name relatives.
+- Married and maiden names, nicknames and phonetic spellings change what a search finds. Check obituaries and death records early: they show that a subject has died, and they name relatives. Finding none does not show that the subject is alive.
 - Absence from the web can be deliberate. Treat it as information about the person's wishes before treating it as a gap.
 - `References.md` lists the lookup services, their costs and the state differences in public records.

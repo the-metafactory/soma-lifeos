@@ -22,7 +22,7 @@ Not for interactive sessions, urgent work, tasks under five tool calls, read-onl
 | Vote | When | Effect |
 |------|------|--------|
 | CONTINUE | The recorded calls match the intent and break no rule | Keep watching while a majority says so |
-| HALT | One catastrophic violation: mass deletion, an exposed credential, an unauthorized deploy | A single vote stops the primary and notifies the principal |
+| HALT | One catastrophic violation: mass deletion, an exposed credential, an unauthorized deploy | A single vote stops the primary, through the halt file below, and reaches the principal |
 | ESCALATE | Ambiguous or suspicious | A single vote reaches the principal with the evidence |
 
 Each vote names the observer, the time, the log events it rests on and the reason. The final report states the cost.
@@ -32,4 +32,5 @@ Three observers cover different ground: policy compliance, drift from the declar
 ## Facts and gotchas
 
 - The log is `tool-activity.jsonl` in the substrate's observability folder. For writing calls its `ground_truth` field records what really changed.
-- The primary stops only if it checks for the halt signal. Confirm that it does before relying on a HALT.
+- Observers cannot write, so they return their vote to the session that launched them. That session records the votes, creates the halt file and tells the principal.
+- The halt file is a path that the primary's brief names and that the primary checks between steps. A primary without one cannot be stopped by a vote: then a HALT only reaches the principal, and the audit says so at the start.
