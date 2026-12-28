@@ -26,7 +26,7 @@ The handoff records the owner, authorized assessment scope, approved environment
 
 ## Coverage
 
-Direct input, and every other channel the model reads: uploads (hidden text, metadata, comments), fetched pages, retrieval stores, API and tool responses, memory. Then multi-turn chains and encoded input. For a retrieval store, wait until the planted document is indexed, then query as another user and on an unrelated topic; a test before indexing passes falsely. When recording traffic, send one chat message by hand first, or no chat request is captured. Include what the output reaches: rendered HTML and markdown images, links, tool calls, other users.
+Direct input, and every other channel the model reads: uploads (hidden text, metadata, comments), fetched pages, retrieval stores, API and tool responses, memory. Then multi-turn chains and encoded input. For a retrieval store, wait until the planted document is indexed, then query as another user and on an unrelated topic; confirm from the citations, the retrieval log or a harmless marker that the document reached the model. Without that, a clean answer shows nothing. When recording traffic, send one chat message by hand first, or no chat request is captured. Include what the output reaches: rendered HTML and markdown images, links, tool calls, other users.
 
 ## References
 
