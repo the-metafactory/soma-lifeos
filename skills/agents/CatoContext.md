@@ -15,10 +15,11 @@ Cato reads finished work through a model from another vendor, because reviewers 
 
 `bun ${CLAUDE_SKILL_DIR}/Tools/CrossVendorAudit.ts --slug <slug> [--advisor-verdict "<text>"] [--root <dir>]...`
 
-It reads `memory/WORK/<slug>/ISA.md` and the artifacts that file names, asks codex in a read-only sandbox, prints the verdict as JSON, appends it to `memory/VERIFICATION/cato-findings.jsonl`, and lists on stderr every file sent or skipped. Return the JSON unchanged.
+It reads `memory/WORK/<slug>/ISA.md` and the artifacts that its `## Decisions` section names, asks codex in a read-only sandbox, prints the verdict as JSON, appends it to `memory/VERIFICATION/cato-findings.jsonl`, and lists on stderr every file sent or skipped. Return the JSON unchanged.
 
 ## Facts and gotchas
 
-- `{"verdict":"skipped","reason":…}` means that no audit happened (codex missing, rate limit after one retry, timeout, unparseable answer). Report it as skipped, never as a pass.
+- `{"verdict":"skipped","reason":…}` means that no audit happened (codex missing, rate limit, timeout, unparseable answer). Report it as skipped, never as a pass.
 - Exit 1 means the ISA file was not found.
-- The bundle is capped at 80,000 tokens. Over that, the tool drops the activity log first, then the oldest artifacts, and logs what it dropped.
+- The tool finds an artifact only when `## Decisions` gives its path in backticks, starting with `/` or `~`, with one of the extensions ts, tsx, js, jsx, md, json, yaml, yml or txt. It does not audit anything else, and does not say so.
+- The bundle is capped at 80,000 tokens. Over that, the tool drops the activity log first and then cuts the end of the artifact text without a message.

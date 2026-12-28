@@ -17,7 +17,9 @@ The change does what was asked, every branch and error path has defined behavior
 
 ## Brief
 
-Codex sees only what it is given. The brief carries the objective, the constraints, the completeness demands above, the commands that will prove the result, and the principal's request word for word.
+Codex sees only what it is given. The brief carries the objective, the constraints, the ideal result above, the demands below, the commands that will prove the result, and the principal's request word for word.
+
+The demands: every asynchronous call has a timeout or a stated reason for none; the shape of every external response is checked before use; retries are bounded; no TODO, FIXME, placeholder or dead code remains; TypeScript with bun and bunx, never npm or npx, unless the repository uses something else.
 
 ## Route notes
 

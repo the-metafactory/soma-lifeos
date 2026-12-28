@@ -132,6 +132,12 @@
 - **Cost:** Free
 - **Export:** JSON, CSV, MISP
 
+**Malpedia** (malpedia.caad.fkie.fraunhofer.de): malware families and the actors who use them. **Cisco Talos** (talosintelligence.com): IP and domain reputation. **MXToolbox** (mxtoolbox.com): mail and blocklist checks.
+
+### Exposure
+
+Paste sites, ransomware leak sites and public Telegram or Discord channels show whether an organization is named in a leak. Check only for the listing, its date and its claimed content. The files behind it are stolen data and stay unopened, see `SKILL.md` § Guards.
+
 ### URL Analysis
 
 **URLScan.io** (urlscan.io)

@@ -36,7 +36,7 @@ A custom role or named team fits the task, with distinct responsibilities and an
 
 Engineering, architecture, marketing, design, security, research, content and strategy. Each YAML file gives every member's focus, bias, objective, time horizon, evidence standard and red lines, plus the tension pairs between members. These fields make the roles differ, so they belong in the member's brief.
 
-The file's `expertise_path` (`$SOMA_HOME/memory/TEAMS/<team>/expertise.md`) holds what earlier sessions of that team learned, when it exists.
+The file's `expertise_path` (`$SOMA_HOME/memory/TEAMS/<team>/expertise.md`) holds what earlier sessions of that team learned, when it exists. After a session that taught something reusable, append a dated entry to it: the key decision, the tension that was resolved and how, and the pattern worth repeating.
 
 ## Tools
 

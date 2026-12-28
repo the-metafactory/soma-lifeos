@@ -12,7 +12,7 @@ CallerID Test, NumLookup, USPhoneBook. VoIP and prepaid numbers rarely resolve t
 
 ## Email
 
-- Epieos links an address to a Google account and to breach data. Hunter.io gives a company's address pattern.
+- Epieos links an address to a Google account. It also shows breach data, which the guards rule out. Hunter.io gives a company's address pattern.
 - Do not use a password-reset form to reveal a masked address or phone number: that touches the account. `holehe` is out for the same reason, because it queries some services through their password-recovery function.
 
 ## Username
