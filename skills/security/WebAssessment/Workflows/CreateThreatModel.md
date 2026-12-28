@@ -1,27 +1,10 @@
-# Create Threat Model Workflow
+# Threat model
 
 Generates prioritized attack scenarios and test plans from application understanding.
 
-## Trigger Phrases
-
-- "create threat model"
-- "threat model this app"
-- "what are the attack scenarios"
-- "how would I attack this"
-- "generate attack plan"
-- "prioritize testing"
-
-## Purpose
-
-After understanding an application, generate a structured threat model that:
-1. Identifies applicable threats based on attack surface
-2. Maps threats to OWASP and CWE classifications
-3. Creates realistic attack paths
-4. Produces a prioritized test plan
-
 ## Prerequisites
 
-Run **UnderstandApplication** workflow first, or have equivalent context about:
+A threat model rests on what the application really does (`UnderstandApplication.md`):
 - Technology stack
 - User roles and access levels
 - User flows and sensitive data
@@ -196,23 +179,6 @@ Calculate risk score: `Impact × Likelihood`
 | High | 3 |
 
 Risk Score ranges: 1-3 (Low), 4-6 (Medium), 7-9 (High), 10-12 (Critical)
-
-## Workflow Execution
-
-1. **Review application understanding** - Load UnderstandApplication output
-2. **Identify applicable categories** - Match attack surface to threat categories
-3. **Select relevant threats** - Include threats that apply to this app
-4. **Calculate risk scores** - Score each threat
-5. **Generate attack paths** - Create realistic multi-step scenarios
-6. **Prioritize test plan** - Order by risk score, effort, quick wins
-7. **Produce output** - Generate structured markdown document
-
-## Output Location
-
-Save threat model to:
-`~/.claude/skills/Webassessment/Data/{client}/threat-model.md`
-
-Or return inline for immediate use in testing.
 
 ## Integration with PromptInjection Skill
 

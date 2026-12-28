@@ -1,15 +1,6 @@
-# Understand Application Workflow
+# Understanding an application
 
 Produces a structured narrative of application functionality, user flows, and sensitive data for security assessments.
-
-## Trigger Phrases
-
-- "understand this application"
-- "analyze this app"
-- "what does this application do"
-- "map the application"
-- "application reconnaissance"
-- "understand the attack surface"
 
 ## Purpose
 
@@ -119,35 +110,3 @@ Flag these as sensitive:
 - **Auth:** Passwords, tokens, API keys, sessions
 - **Financial:** Account numbers, payment info, billing
 
-## Integration with Recon Skill
-
-Use Recon outputs to enhance understanding:
-
-```bash
-# Get corporate structure for scope
-bun ~/.soma/skills/security/Recon/Tools/CorporateStructure.ts target.com
-
-# Enumerate subdomains
-bun ~/.soma/skills/security/Recon/Tools/SubdomainEnum.ts target.com
-
-# Extract endpoints from JavaScript
-bun ~/.soma/skills/security/Recon/Tools/EndpointDiscovery.ts https://target.com
-```
-
-## Workflow Execution
-
-1. **Gather recon data** - Run Recon skill tools if not already done
-2. **Browse application** - Navigate key pages, note functionality
-3. **Identify technology** - Check headers, scripts, framework patterns
-4. **Map user roles** - Identify who uses this and at what access levels
-5. **Trace user flows** - Document key processes (login, checkout, etc.)
-6. **Identify sensitive data** - Note what data is collected/displayed
-7. **Document attack surface** - Entry points, inputs, APIs
-8. **Produce output** - Generate structured markdown document
-
-## Output Location
-
-Save understanding document to:
-`~/.claude/skills/Webassessment/Data/{client}/understanding.md`
-
-Or return inline for immediate use in threat modeling.

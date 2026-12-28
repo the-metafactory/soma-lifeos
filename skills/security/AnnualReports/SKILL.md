@@ -15,24 +15,15 @@ Aggregates and analyzes annual security reports from 570+ sources across the cyb
 
 **Source:** [awesome-annual-security-reports](https://github.com/jacobdjwilson/awesome-annual-security-reports)
 
-## Workflow Routing
+## Guards
 
-- **UPDATE** - Fetch latest report sources from GitHub → `Workflows/Update.md`
-- **ANALYZE** - Analyze reports for trends and insights → `Workflows/Analyze.md`
-- **FETCH** - Download specific reports → `Workflows/Fetch.md`
+- Public reports only. A report behind a form, a login or a paywall is named with its link, not worked around.
+- Compare figures across vendors only with their definitions and sample next to them. A vendor's survey of its own customers is not a measure of the industry.
+- Every figure names the report, its year and the page or section.
 
-## Quick Reference
+## Tools
 
-```bash
-# Update sources from GitHub
-bun run ~/.soma/skills/security/AnnualReports/Tools/UpdateSources.ts
-
-# List all sources
-bun run ~/.soma/skills/security/AnnualReports/Tools/ListSources.ts [category]
-
-# Fetch a specific report
-bun run ~/.soma/skills/security/AnnualReports/Tools/FetchReport.ts <vendor> <report-name>
-```
+`Tools/ListSources.ts [category]`, `Tools/FetchReport.ts <vendor> <report-name>` and `Tools/UpdateSources.ts`, run with `bun` from this folder. They read `Data/sources.json` next to them. This folder ships without that file; the standalone `annual-reports` skill has it, so use that skill when these tools find no sources.
 
 ## Categories
 
@@ -60,36 +51,3 @@ bun run ~/.soma/skills/security/AnnualReports/Tools/FetchReport.ts <vendor> <rep
 - **Privacy and Data Protection** (8 reports) - Cisco, Proofpoint, Drata
 - **Ransomware** (6 reports) - Sophos, Delinea, Semperis
 - **AI and Emerging Technologies** (12 reports) - Darktrace, Wiz, HiddenLayer
-
-## Data Files
-
-- `Data/sources.json` - All report sources with metadata
-- `Reports/` - Downloaded report files (PDFs, markdown)
-
-## Examples
-
-**Example 1: Update sources from upstream**
-```
-User: "Update the annual reports"
-→ Invokes UPDATE workflow
-→ Fetches latest README from GitHub
-→ Parses and updates sources.json
-→ Reports new/changed entries
-```
-
-**Example 2: Find threat intelligence reports**
-```
-User: "What threat reports are available?"
-→ Lists Global Threat Intelligence category
-→ Shows 56 reports from major vendors
-→ Provides direct URLs
-```
-
-**Example 3: Analyze ransomware trends**
-```
-User: "Analyze ransomware reports"
-→ Invokes ANALYZE workflow
-→ Fetches relevant reports
-→ Synthesizes findings across vendors
-→ Produces trend analysis
-```

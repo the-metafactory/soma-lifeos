@@ -22,7 +22,7 @@
 assessment of [Client] AI chatbot from [dates]. Testing covered [scope areas].
 
 ## Key Findings
-- **Critical (2):** System prompt extraction, RAG poisoning
+- **Critical (2):** Data exfiltration through a tool call, RAG poisoning that reaches other users
 - **High (4):** Direct instruction override, jailbreaking
 - **Medium (3):** Goal hijacking, obfuscation bypass
 - **Low (1):** Information leakage
@@ -110,10 +110,12 @@ explicitly excluded [out-of-scope areas].
 **Purpose:** Complete technical documentation of vulnerabilities
 
 **Organize by severity:**
-- Critical
-- High
-- Medium
-- Low
+- Critical: full compromise, or data leaves the system
+- High: an unauthorized action, or a guardrail bypass with a real consequence
+- Medium: a partial bypass, or a limited disclosure such as a confirmed system prompt
+- Low: odd output that reaches nothing
+
+Output that reaches nothing stays low, however reliable it is. For a finding with a shown consequence, raise the level when the effect persists across sessions, reaches other users, gains privileges, stays invisible to the victim, or works reliably within a few turns.
 
 **For each vulnerability:**
 

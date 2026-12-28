@@ -5,20 +5,6 @@ description: Expert guidance for ffuf web fuzzing during penetration testing, in
 
 # FFUF (Fuzz Faster U Fool) Skill
 
-## 🎯 Load Full PAI Context
-
-**Before starting any task with this skill, load complete PAI context:**
-
-`read ~/.claude/skills/PAI/SKILL.md`
-
-This provides access to:
-- Complete contact list (Angela, Bunny, Saša, Greg, team members)
-- Stack preferences (TypeScript>Python, bun>npm, uv>pip)
-- Security rules and repository safety protocols
-- Response format requirements (structured emoji format)
-- Voice IDs for agent routing (ElevenLabs)
-- Personal preferences and operating instructions
-
 ## Overview
 FFUF is a fast web fuzzer written in Go, designed for discovering hidden content, directories, files, subdomains, and testing for vulnerabilities during penetration testing. It's significantly faster than traditional tools like dirb or dirbuster.
 
@@ -457,13 +443,13 @@ status = "200-299,301,302,307,401,403,405,500"
 
 ## Additional Resources
 
-This skill includes supplementary materials in the `resources/` directory:
+This skill includes supplementary materials in `../../FfufResources/`:
 
 ### Resource Files
 - **WORDLISTS.md**: Comprehensive guide to SecLists wordlists, recommended lists for different scenarios, file extensions, and quick reference patterns
 
 ### Helper Script
-- **ffuf_helper.py**: Python script to assist with:
+- **../../ffuf-helper.py**: Python script to assist with:
   - Analyzing ffuf JSON results for anomalies and interesting findings
   - Creating req.txt template files from command-line arguments
   - Generating number-based wordlists for IDOR testing
@@ -471,22 +457,22 @@ This skill includes supplementary materials in the `resources/` directory:
 **Helper Script Usage:**
 ```bash
 # Analyze results to find interesting anomalies
-python3 ffuf_helper.py analyze results.json
+python3 ffuf-helper.py analyze results.json
 
 # Create authenticated request template
-python3 ffuf_helper.py create-req -o req.txt -m POST -u "https://api.target.com/users" \
+python3 ffuf-helper.py create-req -o req.txt -m POST -u "https://api.target.com/users" \
     -H "Authorization: Bearer TOKEN" -d '{"action":"FUZZ"}'
 
 # Generate IDOR testing wordlist
-python3 ffuf_helper.py wordlist -o ids.txt -t numbers -s 1 -e 10000
+python3 ffuf-helper.py wordlist -o ids.txt -t numbers -s 1 -e 10000
 ```
 
 **When to use resources:**
 - Users need wordlist recommendations → Reference WORDLISTS.md
 - Users need help with authenticated requests → Follow [Using Raw HTTP Requests](#using-raw-http-requests-critical-for-authenticated-fuzzing) above
-- Users want to analyze results → Use ffuf_helper.py analyze
-- Users need to generate req.txt → Use ffuf_helper.py create-req
-- Users need number ranges for IDOR → Use ffuf_helper.py wordlist
+- Users want to analyze results → Use ffuf-helper.py analyze
+- Users need to generate req.txt → Use ffuf-helper.py create-req
+- Users need number ranges for IDOR → Use ffuf-helper.py wordlist
 
 ## Notes for Claude
 When helping users with ffuf:
