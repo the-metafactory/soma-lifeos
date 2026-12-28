@@ -8,7 +8,7 @@ A UI chosen from first-party `/design` artboard variants and implemented in the 
 
 - Preflight held: the `/design` skill exists in the current harness build, and for sync work the `DesignSync` tool has a claude.ai login with design scopes (or `/design-login`).
 - When a design system exists, the artboards start from the project's real tokens and components, synced before generating (codebase-bound: `/design-sync` pull), not from generic defaults.
-- The artboard variants are genuinely divergent — different register, typeface, composition — because each was briefed with a different register from a brief that follows `references/InputFormats.md` (purpose, aesthetic direction, constraints, differentiation).
+- The artboard variants are genuinely divergent — different direction, typeface, composition — because each was briefed with its own direction, in a brief that follows `references/InputFormats.md` (purpose, aesthetic direction, constraints, differentiation).
 - The implemented UI is the artboard the user picked and iterated on before anything touched main, landed in the real codebase as a diff that respects existing tokens and components.
 - Code-bound work was pushed back with `/design-sync` push so the canvas stays current.
 - The rendered result was seen running through `interceptor` or `browser`, with captures and observed behavior supporting live claims.

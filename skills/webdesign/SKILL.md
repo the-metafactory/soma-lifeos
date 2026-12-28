@@ -27,7 +27,7 @@ A page or interface whose main task a first-time user can complete without an ex
 
 ## Facts and gotchas
 
-The look comes from the first of these that applies: the brief, the project's existing look, the principal's taste, the optional register menu. Taste is `profile/taste/visual.md` in the Soma home (`SOMA_HOME`, by default `~/.soma`), with brand tokens in `profile/taste/brands/`. Read it when it exists. A default look it names for projects without one replaces the register choice, and an unset brand token is reported, never guessed. Without a taste folder, go on with the menu.
+The look comes from the first of these that applies: the brief, the project's existing look, the principal's taste, a look drawn from the subject. Taste is `profile/taste/visual.md` in the Soma home (`SOMA_HOME`, by default `~/.soma`), with brand tokens in `profile/taste/brands/`. Read it when it exists. A default look it names applies to projects without one. An unset brand token is reported, never guessed. Repeating a settled look is right; variety across projects is not a goal.
 
 `art` is optional for illustrations and logos; `media` is optional for video outside this skill. If unavailable, report the missing integration and keep web UI work in the project's code tools. Game projects' own UI skills take precedence for game UI work.
 
