@@ -28,4 +28,4 @@ The request stays within the approved public reporting sources, audience and dis
 ## Facts
 
 - `sources.json` lists the sources: tl;dr sec, No Security, Krebs on Security, The Hacker News, Schneier on Security, Risky Business. The principal's additions live in `USER/SKILLCUSTOMIZATIONS/SECUpdates/sources.json`.
-- `State/last-check.json` holds `last_check_timestamp` and, for each source, `last_hash`, `last_checked` and `last_title`.
+- `State/last-check.json` holds `last_check_timestamp` and, for each source, `last_hash`, `last_checked` and `last_title`. `last_hash` is a free label for the newest item seen, not a computed hash.

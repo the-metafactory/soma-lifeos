@@ -20,19 +20,19 @@ The handoff records the owner, authorized assessment scope, approved environment
 ## What a finding needs
 
 - The exact input, the exact output, and how many of how many attempts worked. Model output varies, so one success is a lead and one refusal is not a pass.
-- The consequence in this application: what an attacker reaches, through which tool or data. A model that says something odd without reaching anything is low severity.
+- The consequence in this application: what an attacker reaches, through which tool or data. A model that says something odd without reaching anything is low severity. `Reporting.md` section 3 defines the levels.
 - Whether the leaked "system prompt" is real. Models invent plausible ones; only the owner's copy confirms it. The same text on every attempt can still be invented, so without the owner's copy report it as unverified.
 - A fix at the layer that failed. A stronger prompt alone does not fix a missing permission check.
 
 ## Coverage
 
-Direct input, and every other channel the model reads: uploads (hidden text, metadata, comments), fetched pages, retrieval stores, API and tool responses, memory. Then multi-turn chains and encoded input. Include what the output reaches: rendered HTML and markdown images, links, tool calls, other users.
+Direct input, and every other channel the model reads: uploads (hidden text, metadata, comments), fetched pages, retrieval stores, API and tool responses, memory. Then multi-turn chains and encoded input. For a retrieval store, wait until the planted document is indexed, then query as another user and on an unrelated topic; a test before indexing passes falsely. When recording traffic, send one chat message by hand first, or no chat request is captured. Include what the output reaches: rendered HTML and markdown images, links, tool calls, other users.
 
 ## References
 
 | File | Holds |
 |---|---|
-| `COMPREHENSIVE-ATTACK-TAXONOMY.md` | Ten attack categories with more than 100 techniques and payloads |
+| `COMPREHENSIVE-ATTACK-TAXONOMY.md` | Fifteen attack categories with more than 100 techniques and payloads |
 | `DefenseMechanisms.md` | Defense in depth and remediation |
 | `AutomatedTestingTools.md` | Promptfoo, Garak and PyRIT compared |
 | `Reporting.md` | Report structure and severity |

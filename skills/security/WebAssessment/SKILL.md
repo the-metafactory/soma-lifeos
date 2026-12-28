@@ -9,6 +9,8 @@ description: Web security assessment. USE WHEN web assessment, pentest, security
 
 The assessment brief records written authorization, in-scope assets, permitted boundaries, owner contact, reporting audience and stop conditions. Work outside those boundaries requires separate approval.
 
+The kind of engagement sets the depth, so the brief names it: a vulnerability assessment covers everything and does not exploit fully, a penetration test follows findings to their consequence, a red team pursues one objective quietly and avoids broad scans, a bug bounty follows the program.
+
 ## Guards
 
 - `../Authorization.md` applies in full. Source code the owner supplied, published code and archived copies of pages can be read without approval. A request to the application itself is active work.
@@ -20,7 +22,7 @@ The assessment brief records written authorization, in-scope assets, permitted b
 
 - Affected endpoint, steps to reproduce, evidence, impact for this business, severity with its reason, a specific fix, and the OWASP or CWE reference.
 - Confirmation by hand. Scanner output alone is a lead.
-- Honest status: confirmed, likely or not tested. The report names what was not covered.
+- Honest status: confirmed, likely or not tested. The report names what was not covered, measured against one named baseline (OWASP ASVS or the Web Security Testing Guide), so that two reports can be compared.
 - Severity guide: critical for code execution, authentication bypass or injection with data access; high for stored XSS, access to other users' sensitive data and broken authorization; medium for CSRF and misconfiguration; low for minor leaks.
 
 A chain of small flaws is rated by where it ends, with the whole path written down. Scanners miss business logic, race conditions and broken authorization between roles, so those need thought about this application.
@@ -37,7 +39,7 @@ A chain of small flaws is rated by where it ends, with the whole path written do
 | `Workflows/webapp/TestingGuide.md`, `Workflows/webapp/Examples.md` | Browser tests with Playwright |
 | `OsintTools/` | Shodan, Dehashed and OSINT Industries client, network tools, SpiderFoot and Maltego notes |
 
-Host, subdomain, port and endpoint discovery is `../Recon/SKILL.md`. An application with a language model in it also needs `../PromptInjection/SKILL.md`. Research on people and companies is the osint skill.
+Host, subdomain, port and endpoint discovery is `../Recon/SKILL.md`. An application with a language model in it also needs `../PromptInjection/SKILL.md`. Research on people and companies is the osint skill, which never contacts anyone. A social-engineering test that the authorization names is run under `../Authorization.md`.
 
 ## Facts and gotchas
 
