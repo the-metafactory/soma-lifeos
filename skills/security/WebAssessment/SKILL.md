@@ -9,11 +9,10 @@ description: Web security assessment. USE WHEN web assessment, pentest, security
 
 The assessment brief records written authorization, in-scope assets, permitted boundaries, owner contact, reporting audience and stop conditions. Work outside those boundaries requires separate approval.
 
-The kind of engagement sets the depth, so the brief names it: a vulnerability assessment covers everything and does not exploit fully, a penetration test follows findings to their consequence, a red team pursues one objective quietly and avoids broad scans, a bug bounty follows the program.
-
 ## Guards
 
 - `../Authorization.md` applies in full. Source code the owner supplied, published code and archived copies of pages can be read without approval. A request to the application itself is active work.
+- The kind of engagement sets the depth, so the brief names it: a vulnerability assessment covers everything and does not exploit fully, a penetration test follows findings to their consequence, a red team pursues one objective quietly and avoids broad scans, a bug bounty follows the program.
 - A proof of concept is the smallest harmless one that shows the flaw. No database dumps, no web shells on systems with real data, no payloads that send other users' cookies anywhere.
 - A flaw that leads to another system stops at the edge of the scope. Report the path; do not walk it.
 - Bug bounty targets follow the program's own scope and safe-harbor text, which outranks this file where it is stricter.
