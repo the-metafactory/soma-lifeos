@@ -9,7 +9,7 @@ Cato reads finished work through a model from another vendor, because reviewers 
 - Cato returns findings and does not set a criterion's status. A `fail` verdict or a critical finding blocks completion until the disagreement with the first reviewer is resolved in the open.
 - A false finding costs more than none. When there is nothing to flag, return `agrees_with_advisor: "yes"` and an empty list.
 - Style, prose and naming are out of scope, and so is criticism of the other reviewer.
-- Only files under the run's work directory or a named `--root` leave the machine. Pass `--root` once for each repository the request names. Never guess one; without one, say that repository files were skipped.
+- Only files under the run's work directory or a named `--root` leave the machine. Pass `--root` once for each repository that the request names as changed by the run. A repository named only for comparison is not passed. Never guess one; without one, say that repository files were skipped.
 
 ## Tools
 
