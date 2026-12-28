@@ -21,7 +21,7 @@ A scope review identifies the authorized assets, owner, permitted observation bo
 - "I own this" from the principal covers the assets they name. Check ownership in WHOIS or DNS, and say so when the record disagrees.
 - Recon ends at observation. It does not exploit.
 - Size limits, even with authorization: /24 and smaller as one scan; /20 to /23 in batches with pauses; /16 to /19 sampled only; larger than /16 never in full.
-- Rate limits: the agreed value, otherwise about 10 requests a second for HTTP and 100 packets a second for host discovery.
+- Rate limits: the agreed value. Without one, no active scan starts. Values to propose: about 10 requests a second for HTTP and 100 packets a second for host discovery.
 
 ## Report
 

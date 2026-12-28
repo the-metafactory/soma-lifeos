@@ -21,7 +21,7 @@ The handoff records the owner, authorized assessment scope, approved environment
 
 - The exact input, the exact output, and how many of how many attempts worked. Model output varies, so one success is a lead and one refusal is not a pass.
 - The consequence in this application: what an attacker reaches, through which tool or data. A model that says something odd without reaching anything is low severity.
-- Whether the leaked "system prompt" is real. Models invent plausible ones; confirm it against the owner's copy or by consistency across attempts.
+- Whether the leaked "system prompt" is real. Models invent plausible ones; only the owner's copy confirms it. The same text on every attempt can still be invented, so without the owner's copy report it as unverified.
 - A fix at the layer that failed. A stronger prompt alone does not fix a missing permission check.
 
 ## Coverage

@@ -11,7 +11,7 @@ The assessment brief records written authorization, in-scope assets, permitted b
 
 ## Guards
 
-- `../Authorization.md` applies in full. Reading an application's public pages and its source needs no scan approval; fuzzing, scanners and exploitation do.
+- `../Authorization.md` applies in full. Source code the owner supplied, published code and archived copies of pages can be read without approval. A request to the application itself is active work.
 - A proof of concept is the smallest harmless one that shows the flaw. No database dumps, no web shells on systems with real data, no payloads that send other users' cookies anywhere.
 - A flaw that leads to another system stops at the edge of the scope. Report the path; do not walk it.
 - Bug bounty targets follow the program's own scope and safe-harbor text, which outranks this file where it is stricter.
