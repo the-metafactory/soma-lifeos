@@ -25,7 +25,7 @@ The report gives every candidate match one of these levels with the evidence beh
 |-------|----------|---------------------------|
 | HIGH | 3+ unique identifiers match across independent sources, timeline consistent, no contradiction, and no other candidate fits as well | Contact |
 | MEDIUM | 2 identifiers match across independent sources, timeline consistent, no contradiction | Verify softly before contact |
-| LOW | One identifier besides the name, or a single source however many identifiers it matches | Nothing yet; more evidence needed |
+| LOW | Only one identifier besides the name matches, whether one source or several confirm it; or everything comes from a single source, however many identifiers match | Nothing yet; more evidence needed |
 | UNCONFIRMED | A name match only, a contradiction that is not resolved, or candidates that cannot be told apart, whatever else matches | Do not act |
 
 People-search aggregators often draw on the same databases and count as one source together. An account the person made is independent of them. So is a government record, unless the aggregator republishes that record: the same record seen twice is one source, and several identifiers copied from it are one confirmation. A common name needs a full birth date, middle name, employer or graduation year before any level above LOW.
